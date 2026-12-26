@@ -122,6 +122,7 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       toggleDialogStance: AltAttackDialogPF.#onToggleDialogStance,
       pivotReachStrike: AltAttackDialogPF.#onPivotReachStrike,
       enableLungePivot: AltAttackDialogPF.#onEnableLungePivot,
+      quickTargetToken: AltAttackDialogPF.#onQuickTargetToken,
       confirmAttack: AltAttackDialogPF.#onConfirmAttack,
       cancelAttack: AltAttackDialogPF.#onCancelAttack,
     },
@@ -605,6 +606,9 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       canRoll: Boolean(strike) && isOwner && !this.#rolling && !blockedByMeleeReach && !blockedByAmmo,
       isOwner,
       showManualRangeOverride: Boolean(this.#tactical.noMeleeEnemyInReach || (this.#tactical.hasTargetToken && !this.#tactical.inRange)),
+      quickTargetCandidates: this.#tactical.noMeleeEnemyInReach && Array.isArray(this.#tactical.quickTargetCandidates)
+        ? this.#tactical.quickTargetCandidates
+        : [],
       tactical: this.#tactical,
       preview,
       formState: this.#formState,
@@ -757,6 +761,24 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
     const { nextStances } = toggleStanceWithExclusivity(this.#activeStances, "self:mode:lunge");
     this.#activeStances = nextStances;
     this.#stancesDirty = true;
+    this.render({ force: false });
+  }
+
+  static #onQuickTargetToken(_event, target) {
+    const tokenId = String(target?.dataset?.tokenId ?? "").trim();
+    if (!tokenId) return;
+    const placeables = Array.from(canvas?.tokens?.placeables ?? []);
+    const tok = canvas?.tokens?.get?.(tokenId)
+      ?? placeables.find((t) => String(t?.id ?? t?.document?.id ?? "") === tokenId)
+      ?? null;
+    if (!tok) return;
+    if (typeof tok.setTarget === "function") {
+      tok.setTarget(true, { user: game?.user, releaseOthers: true, groupSelection: false });
+    }
+    else if (typeof game?.user?.updateTokenTargets === "function") {
+      game.user.updateTokenTargets([tokenId]);
+    }
+    this.#syncLiveDomInputs();
     this.render({ force: false });
   }
 

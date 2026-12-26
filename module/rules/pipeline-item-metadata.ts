@@ -529,6 +529,30 @@ export function extractArmorEnchantmentsAndMaterial(item: FoundryLikeItem): Extr
   });
   if (hasInvulnerability) enchantSet.add("invulnerability");
 
+  const explicitItemRules = [
+    ...(Array.isArray(sys.rules) ? sys.rules : []),
+    ...(Array.isArray(pf1NextFlags?.rules) ? pf1NextFlags.rules : []),
+  ];
+  const isForgeResistanceDRRule = (
+    rule: PF1RuleElementSource | undefined,
+    expectedKind: "dr" | "energy-resistance",
+  ): boolean => {
+    if (!rule || rule.ignored || rule.key !== "ResistanceDR" || rule.kind !== expectedKind) {
+      return false;
+    }
+    const id = typeof rule.id === "string" ? rule.id : "";
+    const sourceTag = typeof rule.sourceTag === "string" ? rule.sourceTag : "";
+    return id.startsWith("forge:") || sourceTag.startsWith("forge:");
+  };
+  const hasExplicitForgeDrRule = explicitItemRules.some((r) => isForgeResistanceDRRule(r, "dr"));
+  const hasExplicitForgeUnbypassedDrRule = explicitItemRules.some(
+    (r) =>
+      isForgeResistanceDRRule(r, "dr")
+      && r.key === "ResistanceDR"
+      && (!r.bypass || r.bypass.logic === "none" || r.bypass.traits.length === 0),
+  );
+  const hasExplicitForgeErRule = explicitItemRules.some((r) => isForgeResistanceDRRule(r, "energy-resistance"));
+
   const dr: Array<{
     readonly value: number;
     readonly bypassLogic: "none" | "or" | "and";
@@ -538,7 +562,7 @@ export function extractArmorEnchantmentsAndMaterial(item: FoundryLikeItem): Extr
 
   // CRB p. 154: Adamantine ARMOR grants DR 1/- (light), 2/- (medium), 3/- (heavy).
   // Adamantine shields do NOT grant DR!
-  if (kind === "armor" && materialId === "adamantine") {
+  if (!hasExplicitForgeUnbypassedDrRule && kind === "armor" && materialId === "adamantine") {
     const adamDr =
       requiredProficiencyCategory === "heavy"
         ? 3
@@ -557,7 +581,8 @@ export function extractArmorEnchantmentsAndMaterial(item: FoundryLikeItem): Extr
     }
   }
 
-  if (hasInvulnerability) {
+  // Skip fallback enchantment DR extraction when the item already carries explicit `forge:*` ResistanceDR rules.
+  if (hasInvulnerability && !hasExplicitForgeDrRule) {
     dr.push({
       value: 5,
       bypassLogic: "or",
@@ -569,7 +594,9 @@ export function extractArmorEnchantmentsAndMaterial(item: FoundryLikeItem): Extr
   const erByElement = new Map<ArmorEnergyElement, number>();
   const scanForEr = (src: string): void => {
     for (const parsed of parseEnergyResistancesFromToken(src)) {
-      erByElement.set(parsed.energyType, Math.max(erByElement.get(parsed.energyType) ?? 0, parsed.value));
+      if (!hasExplicitForgeErRule) {
+        erByElement.set(parsed.energyType, Math.max(erByElement.get(parsed.energyType) ?? 0, parsed.value));
+      }
       enchantSet.add(parsed.enchantId);
     }
   };
@@ -577,11 +604,13 @@ export function extractArmorEnchantmentsAndMaterial(item: FoundryLikeItem): Extr
   scanForEr(name);
   if (tagText) scanForEr(tagText);
 
-  const energyResistance = Array.from(erByElement, ([energyType, value]) => ({
-    energyType,
-    value,
-    sourceLabel: `ER ${value} (${energyType})`,
-  }));
+  const energyResistance = hasExplicitForgeErRule
+    ? []
+    : Array.from(erByElement, ([energyType, value]) => ({
+      energyType,
+      value,
+      sourceLabel: `ER ${value} (${energyType})`,
+    }));
 
   let sr = 0;
   for (const src of structuredTokens) {
@@ -1027,7 +1056,7 @@ export function extractPipelineItemMetadata(
   const isPhysicalGear =
     typeof item.isPhysical === "boolean"
       ? item.isPhysical
-      : type === "equipment" || type === "weapon" || type === "consumable" || type === "loot" || type === "container";
+      : type === "equipment" || type === "weapon" || type === "consumable" || type === "ammo" || type === "loot" || type === "container";
 
   const armorMeta = isArmorOrShield
     ? extractArmorEnchantmentsAndMaterial(item)
@@ -1045,7 +1074,13 @@ export function extractPipelineItemMetadata(
   const isSizeSpell = detectItemIsSizeSpell(item);
   const rules = mergeDeduplicatedItemRules(item);
 
-  const enabled =
+  const isNonPassiveItemType =
+    type === "spell"
+    || type === "consumable"
+    || type === "ammo"
+    || (type === "loot" && sub === "ammo");
+
+  const baseEnabled =
     typeof item.isActive === "boolean"
       ? item.isActive
       : type === "buff"
@@ -1053,6 +1088,14 @@ export function extractPipelineItemMetadata(
         : type === "weapon" || type === "equipment"
           ? Boolean(sys.equipped ?? true)
           : !sys.disabled;
+
+  const hasSpellEffectLink = rules.some((r) => r.key === "SpellEffectLink" && !r.ignored);
+  const enabled = isNonPassiveItemType
+    ? (hasSpellEffectLink ? baseEnabled : false)
+    : baseEnabled;
+  const pipelineRules = isNonPassiveItemType
+    ? rules.filter((r) => r.key === "SpellEffectLink")
+    : rules;
 
   const compendiumSource =
     (typeof item._stats?.compendiumSource === "string" && item._stats.compendiumSource.trim())
@@ -1076,7 +1119,7 @@ export function extractPipelineItemMetadata(
     ...(compendiumSource ? { uuid: compendiumSource, sourceUuid: compendiumSource } : item.uuid ? { uuid: item.uuid } : {}),
     ...(owningClassTag ? { classTag: owningClassTag } : {}),
     enabled,
-    rules,
+    rules: pipelineRules,
     choices: item.flags?.["pf1-next"]?.choices ?? item.flags?.pf1?.choices ?? {},
     isPhysicalGear,
     isArmorOrShield,

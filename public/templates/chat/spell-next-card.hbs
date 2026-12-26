@@ -10,7 +10,7 @@
         {{caster.name}}
         {{#if spell.school}} · L{{spell.level}} {{spell.school}}{{else}} · Level {{spell.level}}{{/if}}
         {{#if spell.metamagicSummary}} · <span class="spell-metamagic-tag">{{spell.metamagicSummary}}</span>{{/if}}
-        {{#if spell.shadowTag}} · {{spell.shadowTag}}{{/if}}
+        {{#if spell.shadowTag}} · <span class="spell-shadow-tag" data-tt-ref="ill:shadow-reality" tabindex="0">{{spell.shadowTag}}</span>{{/if}}
       </span>
     </div>
   </header>
@@ -99,7 +99,7 @@
             <div class="target-conditions">
               {{#each target.conditionActions as |cond|}}
                 <span class="pf1-next-card__condition-entry">
-                  <button type="button" class="pf1-next-card__btn pf1-next-card__btn--condition" data-action="applyConditionNext" data-condition-id="{{cond.conditionId}}" data-target-id="{{cond.targetId}}"{{#if cond.targetUuid}} data-target-uuid="{{cond.targetUuid}}"{{/if}}{{#if cond.duration}} data-duration="{{cond.duration}}"{{/if}}>
+                  <button type="button" class="pf1-next-card__btn pf1-next-card__btn--condition" data-action="applyConditionNext" data-condition-id="{{cond.conditionId}}" data-tt-ref="cond:{{#if (eq cond.conditionId "blind")}}blinded{{else if (eq cond.conditionId "deaf")}}deafened{{else if (eq cond.conditionId "flatFooted")}}flat-footed{{else if (eq cond.conditionId "sleep")}}unconscious{{else}}{{cond.conditionId}}{{/if}}" data-target-id="{{cond.targetId}}"{{#if cond.targetUuid}} data-target-uuid="{{cond.targetUuid}}"{{/if}}{{#if cond.duration}} data-duration="{{cond.duration}}"{{/if}}>
                     Apply {{cond.label}}
                   </button>
                   <span class="pf1-next-card__undo-slot" data-undo-slot="condition-{{cond.targetId}}-{{cond.conditionId}}"></span>

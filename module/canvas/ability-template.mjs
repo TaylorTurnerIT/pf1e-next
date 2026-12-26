@@ -241,8 +241,10 @@ export function countVisibleAoETargets(tokens, options = {}) {
       continue;
     }
     const disp = token?.document?.disposition ?? token?.disposition ?? 0;
-    if (disp === casterDisp) allies += 1;
-    else if (disp === 0) neutral += 1;
+    const hostileDisp = globalThis.CONST?.TOKEN_DISPOSITIONS?.HOSTILE ?? -1;
+    const secretDisp = getSecretDisposition();
+    if (disp === 0) neutral += 1;
+    else if (disp === casterDisp || (casterDisp === secretDisp && disp === hostileDisp)) allies += 1;
     else foes += 1;
   }
 
@@ -498,6 +500,18 @@ export class AbilityTemplate extends MeasuredTemplatePF {
     return null;
   }
 
+  _resolveCasterDisposition() {
+    const tokenDisp = this._resolveCasterToken()?.document?.disposition;
+    if (typeof tokenDisp === "number" && Number.isFinite(tokenDisp)) return tokenDisp;
+    const actor = this.action?.actor ?? this.action?.item?.actor ?? null;
+    const protoDisp = actor?.prototypeToken?.disposition;
+    if (typeof protoDisp === "number" && Number.isFinite(protoDisp)) return protoDisp;
+    if (actor?.type === "npc" && actor?.hasPlayerOwner !== true) {
+      return globalThis.CONST?.TOKEN_DISPOSITIONS?.HOSTILE ?? -1;
+    }
+    return getFriendlyDisposition();
+  }
+
   _ensurePreviewOverlay() {
     if (this.#previewContainer) return true;
     const PIXIRef = PIXI;
@@ -538,13 +552,15 @@ export class AbilityTemplate extends MeasuredTemplatePF {
     const rings = this.#previewRings;
     if (rings) {
       rings.clear();
-      const casterDisp = this._resolveCasterToken()?.document?.disposition ?? getFriendlyDisposition();
+      const casterDisp = this._resolveCasterDisposition();
       const gridSize = Number(globalThis.canvas?.grid?.size ?? 100);
       for (const t of visibleTokens) {
         const doc = t?.document ?? t;
         const id = String(t?.id ?? doc?.id ?? "");
         const isExcluded = this.#excludedTargetIds.has(id);
-        const isAlly = (doc?.disposition ?? 0) === casterDisp;
+        const tokDisp = doc?.disposition ?? 0;
+        const hostileDisp = globalThis.CONST?.TOKEN_DISPOSITIONS?.HOSTILE ?? -1;
+        const isAlly = tokDisp !== 0 && (tokDisp === casterDisp || (casterDisp === getSecretDisposition() && tokDisp === hostileDisp));
         const color = isExcluded
           ? AOE_PALETTE.excludedRing
           : (isAlly ? AOE_PALETTE.allyRing : AOE_PALETTE.foeRing);
@@ -638,7 +654,7 @@ export class AbilityTemplate extends MeasuredTemplatePF {
       isTokenVisibleForAoE(t, { isGM, targeting, viewerLevelId }),
     );
 
-    const casterDisp = this._resolveCasterToken()?.document?.disposition ?? getFriendlyDisposition();
+    const casterDisp = this._resolveCasterDisposition();
     const summary = countVisibleAoETargets(targets, {
       isGM,
       targeting,

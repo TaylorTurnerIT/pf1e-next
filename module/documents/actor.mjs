@@ -27,6 +27,9 @@ import {
   hasUncannyDodge,
 } from "@root/engine/deny-dex.ts";
 import {
+  BonusLedger,
+} from "@root/engine/bonus-ledger.ts";
+import {
   DEFAULT_ACTOR_PREPARATION_PIPELINE,
   abilityTypeToAuraPowerType,
   extractPipelineItemMetadata,
@@ -35,9 +38,689 @@ import {
   resolveIncomingDamage,
 } from "@root/rules/index.ts";
 
-/* Modified by PF1e-Next (2026-12-07): wired non-breaking actor.pf1eNext 5-stage preparation hook,
- * RE-006 pre-evaluated negative AC tracking, server-side resolveDamageDefenses seam, and
- * token-scoped Antimagic Field legacy `system.changes` suppression. */
+/* Modified by PF1e-Next (2026-12-25): wired non-breaking actor.pf1eNext 5-stage preparation hook,
+ * live Stage-3/Stage-4 `system.rules` delta projection onto `actor.system.*` with legacy-change
+ * deduplication and idempotent re-prepare rollback, RE-006 pre-evaluated negative AC tracking,
+ * server-side resolveDamageDefenses seam, and token-scoped Antimagic Field suppression. */
+
+const PF1_NEXT_SKILL_CODE_TO_CANON = Object.freeze({
+  acr: "acrobatics",
+  apr: "appraise",
+  art: "artistry",
+  blf: "bluff",
+  clm: "climb",
+  crf: "craft",
+  dip: "diplomacy",
+  dev: "disable_device",
+  dis: "disguise",
+  esc: "escape_artist",
+  fly: "fly",
+  han: "handle_animal",
+  hea: "heal",
+  int: "intimidate",
+  kar: "knowledge_arcana",
+  kdu: "knowledge_dungeoneering",
+  ken: "knowledge_engineering",
+  kge: "knowledge_geography",
+  khi: "knowledge_history",
+  klo: "knowledge_local",
+  kna: "knowledge_nature",
+  kno: "knowledge",
+  kpl: "knowledge_planes",
+  kre: "knowledge_religion",
+  lin: "linguistics",
+  lor: "lore",
+  per: "perception",
+  prf: "perform",
+  pro: "profession",
+  rid: "ride",
+  sen: "sense_motive",
+  slt: "sleight_of_hand",
+  spl: "spellcraft",
+  ste: "stealth",
+  sur: "survival",
+  swm: "swim",
+  umd: "use_magic_device",
+});
+
+const PF1_NEXT_LEGACY_CHANGE_TYPE_MAP = Object.freeze({
+  untyped: "untyped",
+  untypedPerm: "untyped",
+  base: "untyped",
+  enh: "enhancement",
+  enhancement: "enhancement",
+  inherent: "inherent",
+  resist: "resistance",
+  resistance: "resistance",
+  deflection: "deflection",
+  dodge: "dodge",
+  armor: "armor",
+  shield: "shield",
+  natural: "naturalArmor",
+  naturalArmor: "naturalArmor",
+  morale: "morale",
+  luck: "luck",
+  sacred: "sacred",
+  profane: "profane",
+  insight: "insight",
+  competence: "competence",
+  alchemical: "alchemical",
+  circumstance: "circumstance",
+  racial: "racial",
+  size: "size",
+  trait: "trait",
+  penalty: "penalty",
+});
+
+const PF1_NEXT_ABILITY_KEYS = ["str", "dex", "con", "int", "wis", "cha"];
+const PF1_NEXT_ABILITY_KEY_SET = new Set(PF1_NEXT_ABILITY_KEYS);
+
+function canonicalizeProjectionSelector(rawSelector) {
+  const s = String(rawSelector ?? "").trim().toLowerCase();
+  if (!s) return "";
+  if (s === "allsavingthrows" || s === "allsaves" || s === "all_saves" || s === "saves") return "all-saves";
+  if (s === "save:fort" || s === "fortitude") return "fort";
+  if (s === "save:ref" || s === "reflex") return "ref";
+  if (s === "save:will") return "will";
+  if (s === "initiative") return "init";
+  if (s === "allattacks" || s === "all-attacks" || s === "all_attacks") return "attack";
+  if (s === "mattack" || s === "melee_attack" || s === "attack:melee") return "melee-attack";
+  if (s === "rattack" || s === "ranged_attack" || s === "attack:ranged") return "ranged-attack";
+  if (s === "wdamage") return "damage";
+  if (s === "mdamage" || s === "melee_damage" || s === "damage:melee") return "melee-damage";
+  if (s === "rdamage" || s === "ranged_damage" || s === "damage:ranged") return "ranged-damage";
+  if (s === "ac:normal" || s === "ac_normal") return "ac-normal";
+  if (s === "ac:touch" || s === "touch" || s === "touchac" || s === "touch_ac") return "ac-touch";
+  if (s === "ac:ff" || s === "ac:flat-footed" || s === "flat-footed" || s === "flatfooted") return "ac-ff";
+  if (s === "cmd:ff" || s === "cmd:flat-footed" || s === "cmd_ff") return "cmd-ff";
+  if (s === "all_skills" || s === "allskills" || s === "skills") return "all-skills";
+  if (s.startsWith("skill:")) {
+    const rest = s.slice("skill:".length);
+    return `skill:${PF1_NEXT_SKILL_CODE_TO_CANON[rest] ?? rest}`;
+  }
+  if (s.startsWith("skill.")) {
+    const rest = s.slice("skill.".length);
+    return `skill:${PF1_NEXT_SKILL_CODE_TO_CANON[rest] ?? rest}`;
+  }
+  return s;
+}
+
+function getExplicitAuthoringRules(item) {
+  const flagRules = Array.isArray(item?.flags?.["pf1-next"]?.rules) ? item.flags["pf1-next"].rules : [];
+  const sysRules = Array.isArray(item?.system?.rules) ? item.system.rules : [];
+  if (flagRules.length === 0 && sysRules.length === 0) return [];
+  if (flagRules.length === 0) return sysRules;
+  if (sysRules.length === 0) return flagRules;
+
+  const merged = [];
+  const seenIds = new Set();
+  for (const r of flagRules) {
+    if (!r) continue;
+    const id = typeof r.id === "string" && r.id.length > 0 ? r.id : null;
+    if (id) {
+      if (seenIds.has(id)) continue;
+      seenIds.add(id);
+    }
+    merged.push(r);
+  }
+  for (const r of sysRules) {
+    if (!r) continue;
+    const id = typeof r.id === "string" && r.id.length > 0 ? r.id : null;
+    if (id && seenIds.has(id)) continue;
+    if (id) seenIds.add(id);
+    merged.push(r);
+  }
+  return merged;
+}
+
+function getItemLegacyChangeList(item) {
+  const raw = item?.system?.changes;
+  if (Array.isArray(raw)) return raw;
+  if (raw && typeof raw === "object") {
+    if (typeof raw[Symbol.iterator] === "function") return Array.from(raw);
+    return Object.values(raw);
+  }
+  const docChanges = item?.changes;
+  if (Array.isArray(docChanges)) return docChanges;
+  if (docChanges && typeof docChanges[Symbol.iterator] === "function") return Array.from(docChanges);
+  return [];
+}
+
+function legacyChangeTargetToSelectors(rawTarget) {
+  const t = String(rawTarget ?? "").trim();
+  if (!t) return [];
+  switch (t) {
+    case "str":
+    case "dex":
+    case "con":
+    case "int":
+    case "wis":
+    case "cha":
+      return [t];
+    case "ac":
+    case "aac":
+    case "sac":
+    case "nac":
+      return ["ac", "ac-normal", "ac-touch", "ac-ff"];
+    case "allSavingThrows":
+      return ["all-saves", "fort", "ref", "will"];
+    case "fort":
+    case "ref":
+    case "will":
+      return [t];
+    case "init":
+      return ["init"];
+    case "cmb":
+      return ["cmb"];
+    case "cmd":
+      return ["cmd", "cmd-ff"];
+    case "attack":
+      return ["attack", "melee-attack", "ranged-attack"];
+    case "mattack":
+    case "melee-attack":
+      return ["melee-attack"];
+    case "rattack":
+    case "ranged-attack":
+      return ["ranged-attack"];
+    case "damage":
+    case "wdamage":
+      return ["damage", "melee-damage", "ranged-damage"];
+    case "mdamage":
+    case "melee-damage":
+      return ["melee-damage"];
+    case "rdamage":
+    case "ranged-damage":
+      return ["ranged-damage"];
+    case "skills":
+      return ["all-skills"];
+    default:
+      if (t.startsWith("skill.")) {
+        const sub = t.slice("skill.".length).trim().toLowerCase();
+        const canon = PF1_NEXT_SKILL_CODE_TO_CANON[sub] ?? sub;
+        return canon === sub ? [`skill:${sub}`] : [`skill:${sub}`, `skill:${canon}`];
+      }
+      return [canonicalizeProjectionSelector(t)].filter(Boolean);
+  }
+}
+
+function legacyChangeToBaselineRule(item, ch, index) {
+  if (!ch || typeof ch !== "object") return null;
+  let val = Number(ch.value);
+  if (!Number.isFinite(val) && ch.formula !== undefined && ch.formula !== "") {
+    const parsed = Number(String(ch.formula).trim());
+    if (Number.isFinite(parsed)) val = parsed;
+  }
+  if (!Number.isFinite(val) || val === 0) return null;
+  val = Math.trunc(val);
+  const target = String(ch.target ?? "").trim();
+  if (!target) return null;
+  const rawType = String(ch.type ?? "untyped").trim();
+  let bonusType = PF1_NEXT_LEGACY_CHANGE_TYPE_MAP[rawType] ?? "untyped";
+  if (val < 0 && bonusType === "untyped") bonusType = "penalty";
+
+  let selector;
+  switch (target) {
+    case "str":
+    case "dex":
+    case "con":
+    case "int":
+    case "wis":
+    case "cha":
+    case "fort":
+    case "ref":
+    case "will":
+    case "init":
+    case "cmb":
+    case "cmd":
+    case "attack":
+    case "damage":
+      selector = target;
+      break;
+    case "ac":
+      selector = "ac";
+      break;
+    case "aac":
+      selector = "ac";
+      if (rawType === "base" || rawType === "untyped") bonusType = "armor";
+      else if (rawType === "enh" || rawType === "enhancement") bonusType = "armorEnhancement";
+      break;
+    case "sac":
+      selector = "ac";
+      if (rawType === "base" || rawType === "untyped") bonusType = "shield";
+      else if (rawType === "enh" || rawType === "enhancement") bonusType = "shieldEnhancement";
+      break;
+    case "nac":
+      selector = "ac";
+      bonusType = (rawType === "enh" || rawType === "enhancement") ? "naturalArmorEnhancement" : "naturalArmor";
+      break;
+    case "allSavingThrows":
+      selector = "all-saves";
+      break;
+    case "mattack":
+    case "melee-attack":
+      selector = "melee-attack";
+      break;
+    case "rattack":
+    case "ranged-attack":
+      selector = "ranged-attack";
+      break;
+    case "wdamage":
+      selector = "damage";
+      break;
+    case "mdamage":
+    case "melee-damage":
+      selector = "melee-damage";
+      break;
+    case "rdamage":
+    case "ranged-damage":
+      selector = "ranged-damage";
+      break;
+    case "skills":
+      selector = "all-skills";
+      break;
+    default:
+      if (target.startsWith("skill.")) {
+        const sub = target.slice("skill.".length).trim().toLowerCase();
+        selector = `skill:${PF1_NEXT_SKILL_CODE_TO_CANON[sub] ?? sub}`;
+      }
+      else {
+        return null;
+      }
+      break;
+  }
+
+  return {
+    key: "FlatModifier",
+    selector,
+    value: val,
+    bonusType,
+    sourceTag: `legacy-change:${item.id ?? item.name ?? "item"}:${target}:${index}`,
+    label: String(item.name ?? "Item"),
+  };
+}
+
+function revertPf1eNextSystemProjection(actor) {
+  const snapshot = actor?._pf1eNextProjectionSnapshot;
+  if (Array.isArray(snapshot)) {
+    for (let i = snapshot.length - 1; i >= 0; i -= 1) {
+      const rec = snapshot[i];
+      if (!rec?.obj) continue;
+      if (rec.hadOwn) {
+        rec.obj[rec.key] = rec.prev;
+      }
+      else {
+        delete rec.obj[rec.key];
+      }
+    }
+  }
+  actor._pf1eNextProjectionSnapshot = null;
+  actor._pf1eNextProjectedDeltas = null;
+}
+
+function projectPf1eNextRulesOntoActorSystem(actor, context) {
+  const {
+    nonSkillView,
+    rulesetVariant,
+    baseAbilities,
+    abilityDamage,
+    abilityPenalty,
+    sizeKey,
+    stature,
+    level,
+    bab,
+    baseSaves,
+    classes,
+    knownSkills,
+    energyDrain,
+    armorMaxDex,
+    equippedArmors,
+    loseDexToAC,
+    denyDexCauses,
+    hasUncannyDodgeFlag,
+    pipelineConditions,
+    inAntimagicField,
+    rollOptionToggles,
+    storedChoices,
+    baseRollContextValues,
+    legacySuppressedItemIds,
+  } = context;
+
+  const sys = actor?.system;
+  if (!sys || typeof sys !== "object") return null;
+
+  const unmirroredRuleItems = [];
+  const legacyBaselineRules = [];
+  let hasAnyProjectableRule = false;
+
+  if (actor.items) {
+    for (const item of nonSkillView.items) {
+      const extracted = extractPipelineItemMetadata(item, nonSkillView);
+      const legacyChanges = getItemLegacyChangeList(item);
+      const itemId = String(item?.id ?? item?._id ?? "");
+      const isLegacySuppressedByAmf = inAntimagicField && legacySuppressedItemIds.has(itemId);
+
+      if (extracted.enabled && !isLegacySuppressedByAmf && legacyChanges.length > 0) {
+        for (let cIdx = 0; cIdx < legacyChanges.length; cIdx += 1) {
+          const rule = legacyChangeToBaselineRule(item, legacyChanges[cIdx], cIdx);
+          if (rule) legacyBaselineRules.push(rule);
+        }
+      }
+
+      const explicitRules = getExplicitAuthoringRules(item);
+      if (explicitRules.length === 0 || !extracted.enabled) continue;
+
+      const mirroredSelectors = new Set();
+      for (const ch of legacyChanges) {
+        for (const sel of legacyChangeTargetToSelectors(ch?.target)) {
+          mirroredSelectors.add(sel);
+        }
+      }
+
+      const unmirroredRules = [];
+      for (const rule of explicitRules) {
+        if (!rule || rule.ignored) continue;
+        switch (rule.key) {
+          case "FlatModifier": {
+            const rawSels = Array.isArray(rule.selector) ? rule.selector : [rule.selector];
+            const keptSels = rawSels.filter((sel) => {
+              const canon = canonicalizeProjectionSelector(sel);
+              if (!canon) return false;
+              return !mirroredSelectors.has(canon);
+            });
+            if (keptSels.length === 0) break;
+            hasAnyProjectableRule = true;
+            unmirroredRules.push(
+              keptSels.length === rawSels.length
+                ? rule
+                : { ...rule, selector: keptSels.length === 1 ? keptSels[0] : keptSels },
+            );
+            break;
+          }
+          case "StatReplacement":
+            hasAnyProjectableRule = true;
+            unmirroredRules.push(rule);
+            break;
+          case "RollOption":
+          case "ChoiceSet":
+            unmirroredRules.push(rule);
+            break;
+          default:
+            break;
+        }
+      }
+
+      if (unmirroredRules.length > 0) {
+        unmirroredRuleItems.push({
+          ...extracted.pipelineItem,
+          rules: unmirroredRules,
+        });
+      }
+    }
+  }
+
+  if (!hasAnyProjectableRule || unmirroredRuleItems.length === 0) {
+    return null;
+  }
+
+  // Adjust baseAbilities by any active legacy ability changes so stacking between legacy
+  // `system.changes` and authored `system.rules` resolves cleanly without double-counting.
+  const legacyAbilityEntries = legacyBaselineRules
+    .filter((r) => PF1_NEXT_ABILITY_KEY_SET.has(r.selector))
+    .map((r) => ({
+      target: r.selector,
+      value: r.value,
+      bonusType: r.bonusType,
+      sourceTag: r.sourceTag,
+      sourceLabel: r.label,
+    }));
+  const legacyAblLedger = legacyAbilityEntries.length > 0 ? new BonusLedger(legacyAbilityEntries) : null;
+  const adjustedBaseAbilities = { ...baseAbilities };
+  if (legacyAblLedger) {
+    for (const abl of PF1_NEXT_ABILITY_KEYS) {
+      if (adjustedBaseAbilities[abl] === null || adjustedBaseAbilities[abl] === undefined) continue;
+      const legacyDelta = legacyAblLedger.resolve(abl).total;
+      if (legacyDelta !== 0) {
+        adjustedBaseAbilities[abl] -= legacyDelta;
+      }
+    }
+  }
+
+  const sharedInput = {
+    actorId: actor.id ?? "actor",
+    rulesetVariant,
+    rules: legacyBaselineRules,
+    baseRollContext: { options: new Set(), values: new Map(baseRollContextValues) },
+    baseAbilities: adjustedBaseAbilities,
+    abilityDamage,
+    abilityPenalty,
+    baseSize: sizeKey,
+    stature,
+    level,
+    bab,
+    baseSaves,
+    classes,
+    knownSkills,
+    energyDrain,
+    armorMaxDex,
+    equippedArmors,
+    loseDexToAC,
+    denyDexCauses,
+    hasUncannyDodge: hasUncannyDodgeFlag,
+    conditions: pipelineConditions,
+    inAntimagicField,
+    rollOptionToggles,
+    storedChoices,
+  };
+
+  const baselinePrep = DEFAULT_ACTOR_PREPARATION_PIPELINE.prepare({
+    ...sharedInput,
+    items: [],
+  });
+  const projectedPrep = DEFAULT_ACTOR_PREPARATION_PIPELINE.prepare({
+    ...sharedInput,
+    items: unmirroredRuleItems,
+  });
+
+  const snapshot = [];
+  const mutateField = (obj, key, nextValue) => {
+    if (!obj || typeof obj !== "object") return;
+    if (obj[key] === nextValue) return;
+    snapshot.push({
+      obj,
+      key,
+      hadOwn: Object.prototype.hasOwnProperty.call(obj, key),
+      prev: obj[key],
+    });
+    obj[key] = nextValue;
+  };
+  const addDelta = (obj, key, delta) => {
+    if (!delta || !obj || typeof obj !== "object") return false;
+    if (typeof obj[key] !== "number" || !Number.isFinite(obj[key])) return false;
+    mutateField(obj, key, obj[key] + delta);
+    return true;
+  };
+
+  const deltas = {
+    abilities: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 },
+    abilityMods: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 },
+    ac: { normal: 0, touch: 0, flatFooted: 0 },
+    saves: { fort: 0, ref: 0, will: 0 },
+    init: 0,
+    cmb: 0,
+    cmd: { total: 0, flatFooted: 0 },
+    attack: { general: 0, melee: 0, ranged: 0 },
+    skills: {},
+  };
+
+  // 1. Abilities
+  if (sys.abilities && typeof sys.abilities === "object") {
+    for (const abl of PF1_NEXT_ABILITY_KEYS) {
+      const entry = sys.abilities[abl];
+      if (!entry || entry.total === null || entry.value === null) continue;
+      const totalDelta = (projectedPrep.stage2.abilityTotals[abl] ?? 0) - (baselinePrep.stage2.abilityTotals[abl] ?? 0);
+      const modDelta = (projectedPrep.stage2.abilityMods[abl] ?? 0) - (baselinePrep.stage2.abilityMods[abl] ?? 0);
+      if (totalDelta !== 0 && addDelta(entry, "total", totalDelta)) {
+        deltas.abilities[abl] = totalDelta;
+      }
+      if (modDelta !== 0 && addDelta(entry, "mod", modDelta)) {
+        deltas.abilityMods[abl] = modDelta;
+      }
+    }
+  }
+
+  const attrs = sys.attributes;
+  if (attrs && typeof attrs === "object") {
+    // 2. AC (normal, touch, flatFooted + StatReplacement ability)
+    if (attrs.ac && typeof attrs.ac === "object") {
+      const acNormalDelta = projectedPrep.stage4.derived.ac.normal - baselinePrep.stage4.derived.ac.normal;
+      const acTouchDelta = projectedPrep.stage4.derived.ac.touch - baselinePrep.stage4.derived.ac.touch;
+      const acFfDelta = projectedPrep.stage4.derived.ac.flatFooted - baselinePrep.stage4.derived.ac.flatFooted;
+      if (addDelta(attrs.ac.normal, "total", acNormalDelta)) deltas.ac.normal = acNormalDelta;
+      if (addDelta(attrs.ac.touch, "total", acTouchDelta)) deltas.ac.touch = acTouchDelta;
+      if (addDelta(attrs.ac.flatFooted, "total", acFfDelta)) deltas.ac.flatFooted = acFfDelta;
+
+      const acRep = projectedPrep.stage3.statReplacements.get("ac:dex");
+      if (acRep && acRep.usedReplacement) {
+        if (attrs.ac.normal && typeof attrs.ac.normal.ability === "string") {
+          mutateField(attrs.ac.normal, "ability", acRep.effectiveAbility);
+        }
+        if (attrs.ac.touch && typeof attrs.ac.touch.ability === "string") {
+          mutateField(attrs.ac.touch, "ability", acRep.effectiveAbility);
+        }
+      }
+    }
+
+    // 3. Saving Throws
+    if (attrs.savingThrows && typeof attrs.savingThrows === "object") {
+      for (const sk of ["fort", "ref", "will"]) {
+        const saveObj = attrs.savingThrows[sk];
+        if (!saveObj) continue;
+        const saveDelta = projectedPrep.stage4.derived.saves[sk] - baselinePrep.stage4.derived.saves[sk];
+        if (addDelta(saveObj, "total", saveDelta)) {
+          deltas.saves[sk] = saveDelta;
+        }
+        const saveRep = projectedPrep.stage3.statReplacements.get(`save:${sk}`);
+        if (saveRep && saveRep.usedReplacement && typeof saveObj.ability === "string") {
+          mutateField(saveObj, "ability", saveRep.effectiveAbility);
+        }
+      }
+    }
+
+    // 4. Initiative
+    if (attrs.init && typeof attrs.init === "object") {
+      const initDelta = projectedPrep.stage4.derived.init - baselinePrep.stage4.derived.init;
+      if (addDelta(attrs.init, "total", initDelta)) {
+        deltas.init = initDelta;
+      }
+      const initRep = projectedPrep.stage3.statReplacements.get("init");
+      if (initRep && initRep.usedReplacement && typeof attrs.init.ability === "string") {
+        mutateField(attrs.init, "ability", initRep.effectiveAbility);
+      }
+    }
+
+    // 5. CMB & CMD
+    if (attrs.cmb && typeof attrs.cmb === "object") {
+      const cmbDelta = projectedPrep.stage4.derived.cmb - baselinePrep.stage4.derived.cmb;
+      if (addDelta(attrs.cmb, "total", cmbDelta)) {
+        deltas.cmb = cmbDelta;
+      }
+      const cmbRep = projectedPrep.stage3.statReplacements.get("cmb");
+      if (cmbRep && cmbRep.usedReplacement && typeof attrs.cmbAbility === "string") {
+        mutateField(attrs, "cmbAbility", cmbRep.effectiveAbility);
+      }
+    }
+    if (attrs.cmd && typeof attrs.cmd === "object") {
+      const cmdDelta = projectedPrep.stage4.derived.cmd.total - baselinePrep.stage4.derived.cmd.total;
+      const cmdFfDelta = projectedPrep.stage4.derived.cmd.flatFooted - baselinePrep.stage4.derived.cmd.flatFooted;
+      if (addDelta(attrs.cmd, "total", cmdDelta)) deltas.cmd.total = cmdDelta;
+      if (addDelta(attrs.cmd, "flatFootedTotal", cmdFfDelta)) deltas.cmd.flatFooted = cmdFfDelta;
+      const cmdRep = projectedPrep.stage3.statReplacements.get("cmd:dex");
+      if (cmdRep && cmdRep.usedReplacement && typeof attrs.cmd.dexAbility === "string") {
+        mutateField(attrs.cmd, "dexAbility", cmdRep.effectiveAbility);
+      }
+    }
+
+    // 6. Attacks (general, melee-only, ranged-only)
+    if (attrs.attack && typeof attrs.attack === "object") {
+      const baseGen = baselinePrep.stage3.totals.get("attack") ?? 0;
+      const projGen = projectedPrep.stage3.totals.get("attack") ?? 0;
+      const baseMelee = baselinePrep.stage3.totals.get("melee-attack") ?? 0;
+      const projMelee = projectedPrep.stage3.totals.get("melee-attack") ?? 0;
+      const baseRanged = baselinePrep.stage3.totals.get("ranged-attack") ?? 0;
+      const projRanged = projectedPrep.stage3.totals.get("ranged-attack") ?? 0;
+
+      const genDelta = projGen - baseGen;
+      const meleeOnlyDelta = (projMelee - projGen) - (baseMelee - baseGen);
+      const rangedOnlyDelta = (projRanged - projGen) - (baseRanged - baseGen);
+
+      if (addDelta(attrs.attack, "general", genDelta)) deltas.attack.general = genDelta;
+      if (addDelta(attrs.attack, "melee", meleeOnlyDelta)) deltas.attack.melee = meleeOnlyDelta;
+      if (addDelta(attrs.attack, "ranged", rangedOnlyDelta)) deltas.attack.ranged = rangedOnlyDelta;
+    }
+  }
+
+  // 7. Skills (deduplicated across actor.system.skills and actor.skills)
+  const patchedSkillObjects = new WeakSet();
+  const applySkillProjection = (rawKey, skillObj) => {
+    if (!skillObj || typeof skillObj !== "object" || patchedSkillObjects.has(skillObj)) return;
+    patchedSkillObjects.add(skillObj);
+
+    const lowerKey = String(rawKey ?? "").trim().toLowerCase();
+    const canonKey = PF1_NEXT_SKILL_CODE_TO_CANON[lowerKey] ?? lowerKey;
+    const baseSkill = baselinePrep.stage4.derived.skills?.[canonKey] ?? baselinePrep.stage4.derived.skills?.[lowerKey];
+    const projSkill = projectedPrep.stage4.derived.skills?.[canonKey] ?? projectedPrep.stage4.derived.skills?.[lowerKey];
+
+    const modifierDelta = (projSkill?.modifier ?? 0) - (baseSkill?.modifier ?? 0);
+    const skillRep = projectedPrep.stage3.statReplacements.get(`skill:${canonKey}`)
+      ?? projectedPrep.stage3.statReplacements.get(`skill:${lowerKey}`);
+    const currentAbl = typeof skillObj.ability === "string" && PF1_NEXT_ABILITY_KEY_SET.has(skillObj.ability)
+      ? skillObj.ability
+      : null;
+
+    let ablDelta = 0;
+    if (skillRep && skillRep.usedReplacement && currentAbl) {
+      ablDelta = (projectedPrep.stage2.abilityMods[skillRep.effectiveAbility] ?? 0)
+        - (baselinePrep.stage2.abilityMods[currentAbl] ?? 0);
+      mutateField(skillObj, "ability", skillRep.effectiveAbility);
+    }
+    else if (currentAbl) {
+      ablDelta = (projectedPrep.stage2.abilityMods[currentAbl] ?? 0)
+        - (baselinePrep.stage2.abilityMods[currentAbl] ?? 0);
+    }
+    else if (projSkill && baseSkill) {
+      ablDelta = (projSkill.abilityMod ?? 0) - (baseSkill.abilityMod ?? 0);
+    }
+
+    const totalSkillDelta = modifierDelta + ablDelta;
+    if (totalSkillDelta !== 0 && addDelta(skillObj, "mod", totalSkillDelta)) {
+      deltas.skills[rawKey] = totalSkillDelta;
+    }
+  };
+
+  if (sys.skills && typeof sys.skills === "object") {
+    for (const [skillKey, skillObj] of Object.entries(sys.skills)) {
+      applySkillProjection(skillKey, skillObj);
+      if (skillObj?.subSkills && typeof skillObj.subSkills === "object") {
+        for (const [subKey, subObj] of Object.entries(skillObj.subSkills)) {
+          applySkillProjection(`${skillKey}.${subKey}`, subObj);
+        }
+      }
+    }
+  }
+  if (actor.skills && typeof actor.skills.entries === "function") {
+    for (const [skillKey, skillObj] of actor.skills.entries()) {
+      applySkillProjection(skillKey, skillObj);
+    }
+  }
+
+  if (snapshot.length > 0) {
+    actor._pf1eNextProjectionSnapshot = snapshot;
+    actor._pf1eNextProjectedDeltas = Object.freeze(deltas);
+    actor._rollData = null;
+    return actor._pf1eNextProjectedDeltas;
+  }
+  return null;
+}
 
 const STANDARD_FRACTIONAL_CLASS_TYPES = new Set(["base", "prestige", "npc", "racial"]);
 
@@ -1869,6 +2552,8 @@ export class ActorPF extends foundry.documents.Actor {
     this.itemFlags.dictionary = Object.create(null);
     this.pf1eNext = null;
     this._preEvaluatedNegativeAc = null;
+    this._pf1eNextProjectionSnapshot = null;
+    this._pf1eNextProjectedDeltas = null;
   }
 
   /**
@@ -1990,6 +2675,11 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {{ spatialState?: any, spatialTokenRef?: { sceneId: string, tokenId: string } | null, spatialRegistry?: any, isPlayerAction?: boolean }} [spatialOptions]
    */
   _preparePf1eNext(spatialOptions = {}) {
+    // Ensure idempotency if `_preparePf1eNext()` is re-invoked without a full `reset()` / `_initData()`.
+    if (this._pf1eNextProjectionSnapshot) {
+      revertPf1eNextSystemProjection(this);
+    }
+
     let rulesetVariant = "paizo_1pp";
     try {
       const configured = globalThis.game?.settings?.get?.(PF1CONST.SYSTEM_ID, "rulesetVariant");
@@ -2205,6 +2895,41 @@ export class ActorPF extends foundry.documents.Actor {
       }
     }
 
+    const effectiveRollOptionToggles = (() => {
+      const merged = {};
+      const activeStances = this.flags?.["pf1-next"]?.activeStances;
+      if (Array.isArray(activeStances)) {
+        for (const opt of activeStances) {
+          const key = String(opt ?? "").trim();
+          if (key) merged[key] = true;
+        }
+      }
+      const explicitRollOptions = this.flags?.["pf1-next"]?.rollOptions ?? this.flags?.pf1?.rollOptions;
+      if (explicitRollOptions && typeof explicitRollOptions === "object") {
+        Object.assign(merged, explicitRollOptions);
+      }
+      return merged;
+    })();
+    const primaryStoredChoices = this.flags?.["pf1-next"]?.choices ?? this.flags?.pf1?.choices ?? {};
+    const effectiveStoredChoices = this.flags?.pf1?.choices && this.flags?.["pf1-next"]?.choices
+      ? { ...this.flags.pf1.choices, ...primaryStoredChoices }
+      : primaryStoredChoices;
+    const effectiveLoseDexToAC = typeof this.getEffectiveLoseDexToAC === "function"
+      ? this.getEffectiveLoseDexToAC()
+      : Boolean(this.changeFlags?.has?.("loseDexToAC"));
+    const effectiveDenyDexCauses = typeof this.getDenyDexCauses === "function"
+      ? this.getDenyDexCauses()
+      : collectDenyDexCauses({
+          statusIds: effectiveStatuses,
+          hasNonStatusLoseDexFlag: this._nonStatusLoseDexToAC ?? Boolean(this.changeFlags?.has?.("loseDexToAC")),
+        });
+    const effectiveHasUncannyDodge = typeof this._hasUncannyDodge === "boolean"
+      ? this._hasUncannyDodge
+      : hasUncannyDodge(nonSkillView);
+    const effectiveLevel = this.system?.details?.level?.value ?? 1;
+    const effectiveBab = this.system?.attributes?.bab?.total ?? 0;
+    const effectiveArmorMaxDex = this.system?.attributes?.maxDexBonus ?? null;
+
     const prepared = DEFAULT_ACTOR_PREPARATION_PIPELINE.prepare({
       actorId: this.id ?? "actor",
       rulesetVariant,
@@ -2216,28 +2941,21 @@ export class ActorPF extends foundry.documents.Actor {
       abilityPenalty,
       baseSize: sizeKey,
       stature,
-      level: this.system?.details?.level?.value ?? 1,
-      bab: this.system?.attributes?.bab?.total ?? 0,
+      level: effectiveLevel,
+      bab: effectiveBab,
       baseSaves,
       classes,
       knownSkills,
       energyDrain,
-      armorMaxDex: this.system?.attributes?.maxDexBonus ?? null,
+      armorMaxDex: effectiveArmorMaxDex,
       equippedArmors,
-      loseDexToAC: typeof this.getEffectiveLoseDexToAC === "function"
-        ? this.getEffectiveLoseDexToAC()
-        : Boolean(this.changeFlags?.has?.("loseDexToAC")),
-      denyDexCauses: typeof this.getDenyDexCauses === "function"
-        ? this.getDenyDexCauses()
-        : collectDenyDexCauses({
-            statusIds: effectiveStatuses,
-            hasNonStatusLoseDexFlag: this._nonStatusLoseDexToAC ?? Boolean(this.changeFlags?.has?.("loseDexToAC")),
-          }),
-      hasUncannyDodge: typeof this._hasUncannyDodge === "boolean" ? this._hasUncannyDodge : hasUncannyDodge(nonSkillView),
+      loseDexToAC: effectiveLoseDexToAC,
+      denyDexCauses: effectiveDenyDexCauses,
+      hasUncannyDodge: effectiveHasUncannyDodge,
       conditions: pipelineConditions,
       inAntimagicField,
-      rollOptionToggles: this.flags?.["pf1-next"]?.rollOptions ?? this.flags?.pf1?.rollOptions ?? {},
-      storedChoices: this.flags?.["pf1-next"]?.choices ?? this.flags?.pf1?.choices ?? {},
+      rollOptionToggles: effectiveRollOptionToggles,
+      storedChoices: effectiveStoredChoices,
     });
 
     // Merge legacy `system.changes` AMF suppression diagnostics with pipeline rule-element diagnostics
@@ -2246,6 +2964,7 @@ export class ActorPF extends foundry.documents.Actor {
     const legacySuppressed = inAntimagicField && Array.isArray(this._pf1eNextLegacySuppressedAntimagic)
       ? this._pf1eNextLegacySuppressedAntimagic
       : [];
+    const legacySuppressedItemIds = new Set(legacySuppressed.map((d) => String(d?.itemId ?? "")).filter(Boolean));
     let mergedSuppressed = pipelineSuppressed;
     if (legacySuppressed.length > 0) {
       const seenItemIds = new Set(pipelineSuppressed.map((d) => d.itemId).filter(Boolean));
@@ -2275,6 +2994,34 @@ export class ActorPF extends foundry.documents.Actor {
           suppressedAntimagicDiagnostics: mergedSuppressed,
         });
 
+    // Project non-mirrored authored `system.rules` / `flags["pf1-next"].rules` deltas onto live `actor.system.*`
+    const projectedDeltas = projectPf1eNextRulesOntoActorSystem(this, {
+      nonSkillView,
+      rulesetVariant,
+      baseAbilities,
+      abilityDamage,
+      abilityPenalty,
+      sizeKey,
+      stature,
+      level: effectiveLevel,
+      bab: effectiveBab,
+      baseSaves,
+      classes,
+      knownSkills,
+      energyDrain,
+      armorMaxDex: effectiveArmorMaxDex,
+      equippedArmors,
+      loseDexToAC: effectiveLoseDexToAC,
+      denyDexCauses: effectiveDenyDexCauses,
+      hasUncannyDodgeFlag: effectiveHasUncannyDodge,
+      pipelineConditions,
+      inAntimagicField,
+      rollOptionToggles: effectiveRollOptionToggles,
+      storedChoices: effectiveStoredChoices,
+      baseRollContextValues,
+      legacySuppressedItemIds,
+    });
+
     this.pf1eNext = Object.freeze({
       pipeline: DEFAULT_ACTOR_PREPARATION_PIPELINE,
       stage1: mergedStage1,
@@ -2286,6 +3033,7 @@ export class ActorPF extends foundry.documents.Actor {
       spatialRefusalReason,
       derived: mergedDerived,
       diagnostics: mergedDiagnostics,
+      projectedDeltas,
       evaluateRollContext: (domain, extraPredicates) =>
         DEFAULT_ACTOR_PREPARATION_PIPELINE.evaluateRollContext(prepared.stage4, domain, extraPredicates),
       resolveDamageDefenses: (instances, options) => this.resolveDamageDefenses(instances, options),

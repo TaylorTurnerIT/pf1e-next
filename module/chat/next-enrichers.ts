@@ -31,6 +31,7 @@ export interface CheckEnricherData {
   readonly dc: number | null;
   readonly dcFormula: string | null;
   readonly basic: boolean;
+  readonly secret: boolean;
   readonly traits: readonly string[];
   readonly roller: string | null;
   readonly label: string;
@@ -126,6 +127,50 @@ const CHECK_TYPE_ALIASES: Readonly<Record<string, string>> = Object.freeze({
   "caster-level": "cl",
   casterlevel: "cl",
   sr: "cl",
+  knowledge: "knowledge",
+  kar: "knowledge.arcana",
+  "knowledge.arcana": "knowledge.arcana",
+  "knowledge-arcana": "knowledge.arcana",
+  knowledge_arcana: "knowledge.arcana",
+  kdu: "knowledge.dungeoneering",
+  "knowledge.dungeoneering": "knowledge.dungeoneering",
+  "knowledge-dungeoneering": "knowledge.dungeoneering",
+  knowledge_dungeoneering: "knowledge.dungeoneering",
+  ken: "knowledge.engineering",
+  "knowledge.engineering": "knowledge.engineering",
+  "knowledge-engineering": "knowledge.engineering",
+  knowledge_engineering: "knowledge.engineering",
+  kge: "knowledge.geography",
+  "knowledge.geography": "knowledge.geography",
+  "knowledge-geography": "knowledge.geography",
+  knowledge_geography: "knowledge.geography",
+  khi: "knowledge.history",
+  "knowledge.history": "knowledge.history",
+  "knowledge-history": "knowledge.history",
+  knowledge_history: "knowledge.history",
+  klo: "knowledge.local",
+  "knowledge.local": "knowledge.local",
+  "knowledge-local": "knowledge.local",
+  knowledge_local: "knowledge.local",
+  kna: "knowledge.nature",
+  "knowledge.nature": "knowledge.nature",
+  "knowledge-nature": "knowledge.nature",
+  knowledge_nature: "knowledge.nature",
+  kno: "knowledge.nobility",
+  "knowledge.nobility": "knowledge.nobility",
+  "knowledge-nobility": "knowledge.nobility",
+  knowledge_nobility: "knowledge.nobility",
+  kpl: "knowledge.planes",
+  "knowledge.planes": "knowledge.planes",
+  "knowledge-planes": "knowledge.planes",
+  knowledge_planes: "knowledge.planes",
+  kre: "knowledge.religion",
+  "knowledge.religion": "knowledge.religion",
+  "knowledge-religion": "knowledge.religion",
+  knowledge_religion: "knowledge.religion",
+  identify: "identify-creature",
+  "identify-creature": "identify-creature",
+  "identify-monster": "identify-creature",
 });
 
 const CHECK_DISPLAY_LABELS: Readonly<Record<string, string>> = Object.freeze({
@@ -134,6 +179,18 @@ const CHECK_DISPLAY_LABELS: Readonly<Record<string, string>> = Object.freeze({
   will: "Will",
   concentration: "Concentration",
   cl: "Caster Level",
+  knowledge: "Knowledge",
+  "knowledge.arcana": "Knowledge (Arcana)",
+  "knowledge.dungeoneering": "Knowledge (Dungeoneering)",
+  "knowledge.engineering": "Knowledge (Engineering)",
+  "knowledge.geography": "Knowledge (Geography)",
+  "knowledge.history": "Knowledge (History)",
+  "knowledge.local": "Knowledge (Local)",
+  "knowledge.nature": "Knowledge (Nature)",
+  "knowledge.nobility": "Knowledge (Nobility)",
+  "knowledge.planes": "Knowledge (Planes)",
+  "knowledge.religion": "Knowledge (Religion)",
+  "identify-creature": "Identify Creature",
 });
 
 const TEMPLATE_SHAPES = new Set<TemplateShape>([
@@ -288,6 +345,10 @@ export function parseCheckEnricher(token: string): CheckEnricherData | null {
   }
 
   const basic = parseBoolOption(options.basic) || positional.some((p) => p.toLowerCase() === "basic");
+  const secret =
+    parseBoolOption(options.secret)
+    || parseBoolOption(options.blind)
+    || positional.some((p) => p.toLowerCase() === "secret" || p.toLowerCase() === "blind");
   const traits = parseCsvList(options.traits);
   const roller = options.roller ?? null;
 
@@ -306,6 +367,7 @@ export function parseCheckEnricher(token: string): CheckEnricherData | null {
     dc,
     dcFormula,
     basic,
+    secret,
     traits,
     roller,
     label: env.customLabel ?? defaultLabel,
@@ -562,6 +624,9 @@ export function renderEnricherHtml(
       }
       if (parsed.basic) {
         attrs.push('data-basic="true"');
+      }
+      if (parsed.secret) {
+        attrs.push('data-secret="true"');
       }
       if (parsed.traits.length > 0) {
         attrs.push(`data-traits="${escapeHtml(parsed.traits.join(","))}"`);

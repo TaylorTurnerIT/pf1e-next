@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
+import { assertFuzz } from "../fuzz/_fuzz-config";
 
 import {
   ABILITY_KEYS,
@@ -82,7 +83,7 @@ describe("PF1e-Next Wave 0A Scaffold Smoke Tests", () => {
     expect(PF1_BONUS_TYPE_RANK.penalty).toBe(23);
 
     const bonusTypeArb = fc.constantFrom<PF1BonusType>(...PF1_BONUS_TYPES);
-    fc.assert(
+    assertFuzz(
       fc.property(bonusTypeArb, bonusTypeArb, (a, b) => {
         if (a === b) {
           expect(PF1_BONUS_TYPE_RANK[a]).toBe(PF1_BONUS_TYPE_RANK[b]);
@@ -90,6 +91,7 @@ describe("PF1e-Next Wave 0A Scaffold Smoke Tests", () => {
           expect(PF1_BONUS_TYPE_RANK[a]).not.toBe(PF1_BONUS_TYPE_RANK[b]);
         }
       }),
+      { baseRuns: 100, fileHint: "tests/engine/scaffold.smoke.test.ts" },
     );
   });
 

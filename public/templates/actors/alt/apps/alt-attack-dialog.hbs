@@ -64,6 +64,19 @@
         </div>
       {{/if}}
 
+      {{#if quickTargetCandidates.length}}
+        <div class="pf1alt-atk-override-row pf1alt-atk-quick-targets" data-section="quick-targets">
+          {{#each quickTargetCandidates}}
+            <button
+              type="button"
+              class="pf1n-toggle pf1alt-atk-toggle-pill is-active"
+              data-action="quickTargetToken"
+              data-token-id="{{this.tokenId}}"
+            >Target {{this.name}} ({{this.distFt}} ft.)</button>
+          {{/each}}
+        </div>
+      {{/if}}
+
       {{#if showManualRangeOverride}}
         <div class="pf1alt-atk-override-row" data-section="range-override">
           <button

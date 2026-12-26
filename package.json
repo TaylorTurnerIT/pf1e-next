@@ -80,6 +80,8 @@
     "test:engine": "vitest run tests/engine",
     "test:unit": "vitest run",
     "test:invariants": "vitest run --config vitest.invariants.config.ts",
+    "test:fuzz": "vitest run --config vitest.fuzz.config.ts",
+    "test:benchmark": "vitest run tests/rules/pipeline.benchmark.test.ts --maxWorkers=1",
     "test:foundry": "node tools/foundry-harness/run-all.mjs",
     "test:visual-audit": "node tools/foundry-harness/visual-audit.mjs",
     "harness:smoke": "node tools/foundry-harness/cli.mjs smoke",

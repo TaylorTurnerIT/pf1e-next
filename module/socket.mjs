@@ -280,6 +280,20 @@ export async function runSocketFunction(msg, senderId) {
           },
         );
       }
+      case "knowledgeIdentifyRequest": {
+        if (!isPrimaryGM) return false;
+        const sourceActor = typeof msg.actorUuid === "string" && msg.actorUuid
+          ? await fromUuid(msg.actorUuid)
+          : (typeof msg.actorId === "string" ? game.actors?.get?.(msg.actorId) : null);
+        if (!isWorldActor(sourceActor)) return false;
+        if (!canControlActor(sender, sourceActor)) {
+          console.warn(`PF1 | Unauthorized knowledgeIdentifyRequest rejected for user ${senderId} on ${sourceActor.uuid}`);
+          return false;
+        }
+        const handler = pf1.applications?.knowledgeCheckUI?.handleSocketRequest;
+        if (typeof handler !== "function") return false;
+        return Boolean(await handler(msg, sender));
+      }
       case "refreshActorSheets":
         if (sender.hasPermission?.(CONST.USER_PERMISSIONS.SETTINGS_MODIFY)) {
           pf1.utils.refreshActors({ renderOnly: true });

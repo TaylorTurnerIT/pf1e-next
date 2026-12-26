@@ -83,14 +83,29 @@ jobs:
       - name: Type-check PF1e-Next TypeScript
         run: npm run typecheck:next
 
+      - name: Check UI design idioms
+        run: npm run lint:design
+
+      - name: Validate pack folder structure
+        run: npm run qa:folders
+
+      - name: Run ESLint
+        run: npm run lint
+
       - name: Run unit tests
         run: npm run test:unit
 
       - name: Run Lean-grounded invariant tests
+        env:
+          FUZZ_SEED: '20261224'
+          FUZZ_SCALE: '1'
         run: npm run test:invariants
 
-      - name: Run ESLint
-        run: npm run lint
+      - name: Run deterministic blocking fuzz suite
+        env:
+          FUZZ_SEED: '20261224'
+          FUZZ_SCALE: '1'
+        run: npm run test:fuzz
 
       - name: Stamp manifest URLs for build
         env:
@@ -106,6 +121,9 @@ jobs:
 
       - name: Build production dist and compendiums
         run: npm run build:ci
+
+      - name: Check OGL PI, UUIDs & provenance (including compiled packs)
+        run: npm run lint:packs
 
       - name: Package release archive and manifest
         env:

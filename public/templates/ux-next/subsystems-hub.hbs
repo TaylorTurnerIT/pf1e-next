@@ -80,15 +80,17 @@
               </dl>
             {{/with}}
             <div class="pf1n-action-row pf1-subsystems-actions">
+              {{#unless hasBoonCompanionFeat}}<span class="pf1n-tip-wrap" tabindex="0" data-pf1n-tooltip="{{boonCompanionDisabledReason}}">{{/unless}}
               <button
                 type="button"
                 class="pf1n-btn pf1-subsystems-btn"
                 data-action="updateCompanionConfig"
                 data-boon-companion="{{#if hasBoonCompanion}}false{{else}}true{{/if}}"
-                {{#unless hasBoonCompanionFeat}}disabled data-tooltip="{{boonCompanionDisabledReason}}"{{/unless}}
+                {{#unless hasBoonCompanionFeat}}disabled{{/unless}}
               >
                 {{#if hasBoonCompanion}}Disable Boon Companion{{else}}Enable Boon Companion{{/if}}
               </button>
+              {{#unless hasBoonCompanionFeat}}</span>{{/unless}}
             </div>
             {{#if hasLinkedActors}}
               <label class="pf1-subsystems-field">
@@ -322,7 +324,7 @@
       {{#with occult}}
         <div class="pf1-subsystems-grid pf1-subsystems-grid--occult" role="tabpanel" aria-label="Occult Subsystems">
           <article class="pf1n-card pf1-subsystems-card">
-            <h3 class="pf1n-card-title"><i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i> Kineticist Burn &amp; Gather Power</h3>
+            <h3 class="pf1n-card-title"><i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i> Kineticist Burn &amp; Gather Power <button type="button" class="pf1n-detail-tip" data-tt-ref="sub:kineticist-burn" aria-label="Kineticist Burn rules"><span aria-hidden="true">i</span></button></h3>
             <dl class="pf1n-kv pf1-subsystems-kv">
               <div><dt>Current Burn</dt><dd>{{kineticistCurrentBurn}} / {{kineticistBlast.dailyBurnCap}}</dd></div>
               <div><dt>Max Burn / Round</dt><dd>{{kineticistBlast.maxBurnPerRound}}</dd></div>
@@ -343,28 +345,32 @@
               </span>
             </label>
             <div class="pf1n-action-row pf1-subsystems-actions">
+              {{#unless canAcceptBurn}}<span class="pf1n-tip-wrap" tabindex="0" data-pf1n-tooltip="{{acceptBurnDisabledReason}}">{{/unless}}
               <button
                 type="button"
                 class="pf1n-btn pf1-subsystems-btn"
                 data-action="kineticistAcceptBurn"
                 data-gather-mode="{{kineticistGatherMode}}"
-                {{#unless canAcceptBurn}}disabled data-tooltip="{{acceptBurnDisabledReason}}"{{/unless}}
+                {{#unless canAcceptBurn}}disabled{{/unless}}
               >
                 Accept Burn
               </button>
+              {{#unless canAcceptBurn}}</span>{{/unless}}
+              {{#unless canResetBurn}}<span class="pf1n-tip-wrap" tabindex="0" data-pf1n-tooltip="{{resetBurnDisabledReason}}">{{/unless}}
               <button
                 type="button"
                 class="pf1n-btn pf1-subsystems-btn"
                 data-action="kineticistResetBurn"
-                {{#unless canResetBurn}}disabled data-tooltip="{{resetBurnDisabledReason}}"{{/unless}}
+                {{#unless canResetBurn}}disabled{{/unless}}
               >
                 Reset Burn
               </button>
+              {{#unless canResetBurn}}</span>{{/unless}}
             </div>
           </article>
 
           <article class="pf1n-card pf1-subsystems-card">
-            <h3 class="pf1n-card-title"><i class="fa-solid fa-brain" aria-hidden="true"></i> Psychic Cast &amp; Phrenic Pool</h3>
+            <h3 class="pf1n-card-title"><i class="fa-solid fa-brain" aria-hidden="true"></i> Psychic Cast &amp; Phrenic Pool <button type="button" class="pf1n-detail-tip" data-tt-ref="sub:psychic-cast" aria-label="Psychic casting rules"><span aria-hidden="true">i</span></button></h3>
             <dl class="pf1n-kv pf1-subsystems-kv">
               <div><dt>Thought DC Penalty</dt><dd>+{{psychicCast.thoughtDcPenalty}}</dd></div>
               <div><dt>Concentration DC</dt><dd>{{psychicCast.concentrationDc}}</dd></div>
@@ -383,24 +389,28 @@
               </span>
             </label>
             <div class="pf1n-action-row pf1-subsystems-actions">
+              {{#unless canSpendPhrenic}}<span class="pf1n-tip-wrap" tabindex="0" data-pf1n-tooltip="{{spendPhrenicDisabledReason}}">{{/unless}}
               <button
                 type="button"
                 class="pf1n-btn pf1-subsystems-btn"
                 data-action="psychicSpendPhrenic"
                 data-points="1"
                 data-amplification="{{psychicSelectedAmplification}}"
-                {{#unless canSpendPhrenic}}disabled data-tooltip="{{spendPhrenicDisabledReason}}"{{/unless}}
+                {{#unless canSpendPhrenic}}disabled{{/unless}}
               >
                 Spend 1 Phrenic
               </button>
+              {{#unless canSpendPhrenic}}</span>{{/unless}}
+              {{#unless canRestPhrenic}}<span class="pf1n-tip-wrap" tabindex="0" data-pf1n-tooltip="{{restPhrenicDisabledReason}}">{{/unless}}
               <button
                 type="button"
                 class="pf1n-btn pf1-subsystems-btn"
                 data-action="psychicRestPhrenic"
-                {{#unless canRestPhrenic}}disabled data-tooltip="{{restPhrenicDisabledReason}}"{{/unless}}
+                {{#unless canRestPhrenic}}disabled{{/unless}}
               >
                 Rest Phrenic
               </button>
+              {{#unless canRestPhrenic}}</span>{{/unless}}
               <button
                 type="button"
                 class="pf1n-btn pf1-subsystems-btn"
@@ -432,7 +442,7 @@
           </article>
 
           <article class="pf1n-card pf1-subsystems-card">
-            <h3 class="pf1n-card-title"><i class="fa-solid fa-eye" aria-hidden="true"></i> Mesmerist Stare &amp; Medium Spirit</h3>
+            <h3 class="pf1n-card-title"><i class="fa-solid fa-eye" aria-hidden="true"></i> Mesmerist Stare &amp; Medium Spirit <button type="button" class="pf1n-detail-tip" data-tt-ref="sub:mesmerist-medium" aria-label="Mesmerist Stare and Medium Spirit rules"><span aria-hidden="true">i</span></button></h3>
             <dl class="pf1n-kv pf1-subsystems-kv">
               <div><dt>Hypnotic Will Penalty</dt><dd>{{mesmeristStare.willSavePenalty}}</dd></div>
               <div><dt>Painful Stare</dt><dd>{{#if mesmeristAlreadyTriggeredThisRound}}Used This Round{{else}}Ready (+{{mesmeristStare.flatBonusDamage}}){{/if}}</dd></div>
@@ -460,57 +470,67 @@
               </span>
             </label>
             <div class="pf1n-action-row pf1-subsystems-actions">
+              {{#unless canTriggerStare}}<span class="pf1n-tip-wrap" tabindex="0" data-pf1n-tooltip="{{triggerStareDisabledReason}}">{{/unless}}
               <button
                 type="button"
                 class="pf1n-btn pf1-subsystems-btn"
                 data-action="mesmeristTriggerStare"
                 data-trigger-source="{{mesmeristTriggerSource}}"
-                {{#unless canTriggerStare}}disabled data-tooltip="{{triggerStareDisabledReason}}"{{/unless}}
+                {{#unless canTriggerStare}}disabled{{/unless}}
               >
                 Trigger Painful Stare
               </button>
+              {{#unless canTriggerStare}}</span>{{/unless}}
+              {{#unless canResetStareRound}}<span class="pf1n-tip-wrap" tabindex="0" data-pf1n-tooltip="{{resetStareRoundDisabledReason}}">{{/unless}}
               <button
                 type="button"
                 class="pf1n-btn pf1-subsystems-btn"
                 data-action="mesmeristTriggerStare"
                 data-reset-round="true"
-                {{#unless canResetStareRound}}disabled data-tooltip="{{resetStareRoundDisabledReason}}"{{/unless}}
+                {{#unless canResetStareRound}}disabled{{/unless}}
               >
                 Reset Round
               </button>
+              {{#unless canResetStareRound}}</span>{{/unless}}
+              {{#unless canTriggerSpiritSurge}}<span class="pf1n-tip-wrap" tabindex="0" data-pf1n-tooltip="{{triggerSpiritSurgeDisabledReason}}">{{/unless}}
               <button
                 type="button"
                 class="pf1n-btn pf1-subsystems-btn"
                 data-action="mediumSpiritSurge"
                 data-spirit="{{mediumSpirit}}"
-                {{#unless canTriggerSpiritSurge}}disabled data-tooltip="{{triggerSpiritSurgeDisabledReason}}"{{/unless}}
+                {{#unless canTriggerSpiritSurge}}disabled{{/unless}}
               >
                 Spirit Surge ({{mediumSpiritSurgeDie}})
               </button>
+              {{#unless canTriggerSpiritSurge}}</span>{{/unless}}
+              {{#unless canIncreaseInfluence}}<span class="pf1n-tip-wrap" tabindex="0" data-pf1n-tooltip="{{increaseInfluenceDisabledReason}}">{{/unless}}
               <button
                 type="button"
                 class="pf1n-btn pf1-subsystems-btn"
                 data-action="mediumAdjustInfluence"
                 data-delta="1"
-                {{#unless canIncreaseInfluence}}disabled data-tooltip="{{increaseInfluenceDisabledReason}}"{{/unless}}
+                {{#unless canIncreaseInfluence}}disabled{{/unless}}
               >
                 +1 Influence
               </button>
+              {{#unless canIncreaseInfluence}}</span>{{/unless}}
+              {{#unless canDecreaseInfluence}}<span class="pf1n-tip-wrap" tabindex="0" data-pf1n-tooltip="{{decreaseInfluenceDisabledReason}}">{{/unless}}
               <button
                 type="button"
                 class="pf1n-btn pf1-subsystems-btn"
                 data-action="mediumAdjustInfluence"
                 data-delta="-1"
-                {{#unless canDecreaseInfluence}}disabled data-tooltip="{{decreaseInfluenceDisabledReason}}"{{/unless}}
+                {{#unless canDecreaseInfluence}}disabled{{/unless}}
               >
                 -1 Influence
               </button>
+              {{#unless canDecreaseInfluence}}</span>{{/unless}}
             </div>
           </article>
 
           <article class="pf1n-card pf1-subsystems-card pf1-subsystems-card--wide">
             <div class="pf1-subsystems-card-head">
-              <h3 class="pf1n-card-title"><i class="fa-solid fa-gem" aria-hidden="true"></i> Occultist Mental Focus</h3>
+              <h3 class="pf1n-card-title"><i class="fa-solid fa-gem" aria-hidden="true"></i> Occultist Mental Focus <button type="button" class="pf1n-detail-tip" data-tt-ref="sub:occultist-focus" aria-label="Occultist Mental Focus rules"><span aria-hidden="true">i</span></button></h3>
               <span class="pf1-subsystems-muted">
                 Pool: {{occultistFocus.allocatedTotal}} / {{occultistFocus.totalFocusPool}}
                 (Generic: {{occultistFocus.remainingGenericFocus}})
@@ -524,6 +544,7 @@
                     <span class="pf1-subsystems-muted">{{resonantPowerName}}: +{{resonantBonus}}</span>
                   </span>
                   <span class="pf1-subsystems-focus-controls">
+                    {{#unless canDecrease}}<span class="pf1n-tip-wrap" tabindex="0" data-pf1n-tooltip="{{decreaseDisabledReason}}">{{/unless}}
                     <button
                       type="button"
                       class="pf1n-btn pf1n-btn--sm pf1-subsystems-btn is-mini"
@@ -531,11 +552,13 @@
                       data-school="{{school}}"
                       data-delta="-1"
                       aria-label="Decrease {{label}} focus"
-                      {{#unless canDecrease}}disabled data-tooltip="{{decreaseDisabledReason}}"{{/unless}}
+                      {{#unless canDecrease}}disabled{{/unless}}
                     >
                       -
                     </button>
+                    {{#unless canDecrease}}</span>{{/unless}}
                     <span class="pf1-subsystems-focus-pts">{{allocatedPoints}}</span>
+                    {{#unless canIncrease}}<span class="pf1n-tip-wrap" tabindex="0" data-pf1n-tooltip="{{increaseDisabledReason}}">{{/unless}}
                     <button
                       type="button"
                       class="pf1n-btn pf1n-btn--sm pf1-subsystems-btn is-mini"
@@ -543,10 +566,11 @@
                       data-school="{{school}}"
                       data-delta="1"
                       aria-label="Increase {{label}} focus"
-                      {{#unless canIncrease}}disabled data-tooltip="{{increaseDisabledReason}}"{{/unless}}
+                      {{#unless canIncrease}}disabled{{/unless}}
                     >
                       +
                     </button>
+                    {{#unless canIncrease}}</span>{{/unless}}
                   </span>
                 </li>
               {{/each}}
@@ -560,7 +584,7 @@
       {{#with mythicTech}}
         <div class="pf1n-grid-2 pf1n-grid-2--fill-odd pf1-subsystems-grid" role="tabpanel" aria-label="Mythic and Technology">
           <article class="pf1n-card pf1-subsystems-card">
-            <h3 class="pf1n-card-title"><i class="fa-solid fa-star" aria-hidden="true"></i> Mythic Path &amp; Power</h3>
+            <h3 class="pf1n-card-title"><i class="fa-solid fa-star" aria-hidden="true"></i> Mythic Path &amp; Power <button type="button" class="pf1n-detail-tip" data-tt-ref="sub:mythic-power" aria-label="Mythic Power rules"><span aria-hidden="true">i</span></button></h3>
             <label class="pf1-subsystems-field">
               <span>Mythic Path</span>
               <span class="pf1n-select-wrap">
@@ -611,44 +635,52 @@
               >
                 Tier +1
               </button>
+              {{#unless canRollMythicSurge}}<span class="pf1n-tip-wrap" tabindex="0" data-pf1n-tooltip="{{rollMythicSurgeDisabledReason}}">{{/unless}}
               <button
                 type="button"
                 class="pf1n-btn pf1-subsystems-btn"
                 data-action="mythicRollSurge"
-                {{#unless canRollMythicSurge}}disabled data-tooltip="{{rollMythicSurgeDisabledReason}}"{{/unless}}
+                {{#unless canRollMythicSurge}}disabled{{/unless}}
               >
                 Roll Surge
               </button>
+              {{#unless canRollMythicSurge}}</span>{{/unless}}
+              {{#unless canUseAmazingInitiative}}<span class="pf1n-tip-wrap" tabindex="0" data-pf1n-tooltip="{{amazingInitiativeDisabledReason}}">{{/unless}}
               <button
                 type="button"
                 class="pf1n-btn pf1-subsystems-btn"
                 data-action="mythicAmazingInitiative"
-                {{#unless canUseAmazingInitiative}}disabled data-tooltip="{{amazingInitiativeDisabledReason}}"{{/unless}}
+                {{#unless canUseAmazingInitiative}}disabled{{/unless}}
               >
                 Amazing Init (+1 Std)
               </button>
+              {{#unless canUseAmazingInitiative}}</span>{{/unless}}
+              {{#unless canSpendMythicPower}}<span class="pf1n-tip-wrap" tabindex="0" data-pf1n-tooltip="{{spendMythicPowerDisabledReason}}">{{/unless}}
               <button
                 type="button"
                 class="pf1n-btn pf1-subsystems-btn"
                 data-action="mythicSpendPower"
                 data-cost="1"
-                {{#unless canSpendMythicPower}}disabled data-tooltip="{{spendMythicPowerDisabledReason}}"{{/unless}}
+                {{#unless canSpendMythicPower}}disabled{{/unless}}
               >
                 Spend 1 Power
               </button>
+              {{#unless canSpendMythicPower}}</span>{{/unless}}
+              {{#unless canRestMythicPool}}<span class="pf1n-tip-wrap" tabindex="0" data-pf1n-tooltip="{{restMythicPoolDisabledReason}}">{{/unless}}
               <button
                 type="button"
                 class="pf1n-btn pf1-subsystems-btn"
                 data-action="mythicRestPool"
-                {{#unless canRestMythicPool}}disabled data-tooltip="{{restMythicPoolDisabledReason}}"{{/unless}}
+                {{#unless canRestMythicPool}}disabled{{/unless}}
               >
                 Rest Pool
               </button>
+              {{#unless canRestMythicPool}}</span>{{/unless}}
             </div>
           </article>
 
           <article class="pf1n-card pf1-subsystems-card">
-            <h3 class="pf1n-card-title"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Technology Charges &amp; Timeworn</h3>
+            <h3 class="pf1n-card-title"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Technology Charges &amp; Timeworn <button type="button" class="pf1n-detail-tip" data-tt-ref="sub:tech-timeworn" aria-label="Technology and Timeworn rules"><span aria-hidden="true">i</span></button></h3>
             {{#if hasTechItem}}
               {{#if hasMultipleTechDevices}}
                 <label class="pf1-subsystems-field">
@@ -677,16 +709,18 @@
               <div class="pf1n-empty-state" role="status">No technology devices equipped on this character.</div>
             {{/if}}
             <div class="pf1n-action-row pf1-subsystems-actions">
+              {{#unless canUseTechCharge}}<span class="pf1n-tip-wrap" tabindex="0" data-pf1n-tooltip="{{useTechChargeDisabledReason}}">{{/unless}}
               <button
                 type="button"
                 class="pf1n-btn pf1-subsystems-btn"
                 data-action="techUseCharge"
                 data-cost="1"
                 data-device-id="{{selectedTechDeviceId}}"
-                {{#unless canUseTechCharge}}disabled data-tooltip="{{useTechChargeDisabledReason}}"{{/unless}}
+                {{#unless canUseTechCharge}}disabled{{/unless}}
               >
                 Use 1 Charge
               </button>
+              {{#unless canUseTechCharge}}</span>{{/unless}}
               {{#if canClearTechJam}}
                 <button
                   type="button"
@@ -702,7 +736,7 @@
           </article>
 
           <article class="pf1n-card pf1-subsystems-card">
-            <h3 class="pf1n-card-title"><i class="fa-solid fa-microchip" aria-hidden="true"></i> Cybertech Implantation Load</h3>
+            <h3 class="pf1n-card-title"><i class="fa-solid fa-microchip" aria-hidden="true"></i> Cybertech Implantation Load <button type="button" class="pf1n-detail-tip" data-tt-ref="sub:cybertech-load" aria-label="Cybertech Implantation Load rules"><span aria-hidden="true">i</span></button></h3>
             <dl class="pf1n-kv pf1-subsystems-kv">
               <div><dt>Used / Max(Con, Int)</dt><dd>{{cybertechLoad.usedImplantationPoints}} / {{cybertechLoad.maxImplantationPoints}}</dd></div>
               <div><dt>Remaining</dt><dd>{{cybertechLoad.remainingImplantationPoints}}</dd></div>

@@ -29,7 +29,7 @@
           {{else}}
             <a class="compendium-entry-disabled"><i class="fa-solid fa-book compendium-icon disabled"></i></a>
           {{/if}}
-          <a class="checkbox {{#if active}}active{{/if}}{{#unless @root.play}} disabled{{/unless}}" {{#if @root.play}}data-action="toggleCondition" data-condition-id="{{id}}" role="button" tabindex="0"{{else}}aria-disabled="true"{{/if}}>
+          <a class="checkbox {{#if active}}active{{/if}}{{#unless @root.play}} disabled{{/unless}}" data-tt-ref="cond:{{#if (eq id "blind")}}blinded{{else if (eq id "deaf")}}deafened{{else if (eq id "flatFooted")}}flat-footed{{else if (eq id "sleep")}}unconscious{{else}}{{id}}{{/if}}" {{#if @root.play}}data-action="toggleCondition" data-condition-id="{{id}}" role="button" tabindex="0"{{else}}aria-disabled="true" tabindex="0"{{/if}}>
             <img src="{{img}}" alt="" />
             <span>{{label}}</span>
           </a>

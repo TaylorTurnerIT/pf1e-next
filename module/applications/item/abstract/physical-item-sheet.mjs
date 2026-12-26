@@ -48,6 +48,9 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
         // Hide tabs requiring identified state
         if (this.showIdentified === false) {
           config.tabs = config.tabs.filter((t) => t.identified !== true);
+          if (!config.tabs.some((t) => t.id === config.initial)) {
+            config.initial = config.tabs[0]?.id ?? "description";
+          }
         }
         break;
     }
@@ -64,9 +67,11 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
     const parts = super._configureRenderParts(options);
 
     // Hide some tabs if not allowed to show identified data
-    if (this.item.system.showIdentified === false) {
+    if (this.showIdentified === false) {
       delete parts.advanced;
       delete parts.changes;
+      delete parts.effects;
+      delete parts.forge;
     }
 
     return parts;

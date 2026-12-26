@@ -146,7 +146,7 @@ export class Conditions extends Registry {
    * @internal
    */
   static HUD_EXCLUDE_INANIMATE = /** @type {const} */ ({
-    exclude: ["haunt", "trap", "vehicle"],
+    exclude: ["haunt", "trap", "vehicle", "party"],
   });
 
   /**

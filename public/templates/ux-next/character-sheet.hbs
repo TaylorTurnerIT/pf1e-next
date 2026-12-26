@@ -287,6 +287,7 @@
                   class="pf1ns-cond-btn{{#if active}} is-active{{/if}}"
                   data-action="toggleCondition"
                   data-condition-id="{{id}}"
+                  data-tt-ref="cond:{{#if (eq id "blind")}}blinded{{else if (eq id "deaf")}}deafened{{else if (eq id "flatFooted")}}flat-footed{{else if (eq id "sleep")}}unconscious{{else}}{{id}}{{/if}}"
                   aria-pressed="{{#if active}}true{{else}}false{{/if}}"
                 >
                   {{label}}

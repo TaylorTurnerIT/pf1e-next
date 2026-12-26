@@ -567,6 +567,26 @@ describe("Alt Spell Bridge — Metamagic Math, Privacy Redaction, Templates & Ro
         ["nonexistent", "a1", "a2"],
       ),
     ).toEqual(["a1"]);
+    // Friendly NPC ally (e.g. Cohort/Summon) uses its actual Friendly token disposition instead of casterIsNpc -> hostile
+    expect(
+      selectSelectiveExcludedIds(
+        [{ id: "pc-1", disposition: "friendly" }, { id: "mob-1", disposition: "hostile" }],
+        true,
+        2,
+        [],
+        { casterDisposition: 1 },
+      ),
+    ).toEqual(["pc-1"]);
+    // Neutral caster has no automatic ally side for fallback exclusion
+    expect(
+      selectSelectiveExcludedIds(
+        [{ id: "pc-1", disposition: "friendly" }, { id: "mob-1", disposition: "hostile" }],
+        true,
+        2,
+        [],
+        { casterDisposition: 0 },
+      ),
+    ).toEqual([]);
 
     // 3. Spell Points: checks balance against real cost, blocks insufficient points, debits exact cost & rolls back
     const spCaster = makeCasterActor({

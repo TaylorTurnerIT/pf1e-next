@@ -296,6 +296,13 @@ export async function runShardI(port = 30109) {
         ok("party_monitor.controller_registered", Boolean(pmUi && pmUi.isRegistered === true));
         const edgeTab = document.getElementById("pf1-pm-edge-tab");
         ok("party_monitor.gm_edge_tab_present", Boolean(edgeTab));
+        const playersAnchor = document.getElementById("players-active") ?? document.getElementById("players");
+        if (edgeTab && playersAnchor) {
+          const tabRect = edgeTab.getBoundingClientRect();
+          const playersRect = playersAnchor.getBoundingClientRect();
+          ok("party_monitor.gm_button_bottom_left_of_viewport", tabRect.left < globalThis.innerWidth / 2 && tabRect.bottom > globalThis.innerHeight / 2);
+          ok("party_monitor.gm_button_next_to_players", tabRect.left >= playersRect.right && tabRect.left <= playersRect.right + 24 && Math.abs(tabRect.bottom - playersRect.bottom) <= 4);
+        }
 
         const pmApp = pmUi.open();
         ok("party_monitor.app_opened", Boolean(pmApp));
@@ -638,7 +645,7 @@ export async function runShardI(port = 30109) {
           lootEmpty,
           textHasBurn: burnText.includes("Kineticist Burn"),
           btnDisabled: Boolean(btn?.disabled),
-          btnHasTooltip: Boolean(btn?.getAttribute?.("data-tooltip")),
+          btnHasTooltip: Boolean(btn?.closest?.(".pf1n-tip-wrap")?.getAttribute?.("data-pf1n-tooltip") || btn?.getAttribute?.("data-tooltip")),
           failClosedOnFighter: dispatchRes?.ok === false && String(dispatchRes?.error ?? "").includes("invalid_kineticist_level:0"),
         };
       }, setup);

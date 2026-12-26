@@ -7,6 +7,7 @@ import type { PolymorphFormRule } from "../../module/engine/types";
 import { createActorPreparationPipeline } from "../../module/rules/index";
 import type { StrikeViewModel } from "../../module/combat-next/index";
 import {
+  DEFAULT_UNARMED_STRIKE_IMG,
   buildUnifiedStrikes,
   detectRedundantLegacyAttacks,
   type StrikeActorState,
@@ -1135,5 +1136,41 @@ describe("P1-1 Unified Strikes Factory & Sheet Part", () => {
     expect(strongStrikes[0]!.damageSummary).toBe("1d8 P");
     // Light Dagger forced to 2H still gets 1.0x Str (+4) + 1.0x PA (+4) = +8 (NOT 1.5x!)
     expect(strongStrikes[1]!.damageSummary).toBe("1d4+8 P/S");
+  });
+
+  it("assigns the bundled unarmed strike icon in buildUnifiedStrikes, prepareStrikesContext, and strikes-next.hbs", () => {
+    const actor: StrikeActorState = {
+      bab: 3,
+      abilityMods: { str: 2, dex: 1, con: 1, int: 0, wis: 0, cha: 0 },
+    };
+
+    // Exact case-sensitive asset check on disk under public/
+    const relIconPath = DEFAULT_UNARMED_STRIKE_IMG.replace(/^systems\/pf1-next\//, "");
+    const iconDir = path.join(REPO_ROOT, "public", path.dirname(relIconPath));
+    const iconBase = path.basename(relIconPath);
+    expect(fs.readdirSync(iconDir)).toContain(iconBase);
+
+    const strikes = buildUnifiedStrikes(actor, [], { includeUnarmed: true });
+    const unarmed = strikes.find((s) => s.category === "unarmed")!;
+    expect(unarmed).toBeDefined();
+    expect(unarmed.img).toBe(DEFAULT_UNARMED_STRIKE_IMG);
+
+    const ctx = prepareStrikesContext({ actorState: actor, items: [], strikes });
+    const unarmedRow = ctx.strikes.find((row) => row.category === "unarmed")!;
+    expect(unarmedRow.img).toBe(DEFAULT_UNARMED_STRIKE_IMG);
+
+    const templatePath = path.join(REPO_ROOT, "public/templates/actors/parts/strikes-next.hbs");
+    const template = fs.readFileSync(templatePath, "utf8");
+    const html = renderSimpleHandlebars(template, ctx as unknown as Record<string, unknown>);
+    expect(html).toContain(`<img class="pf1-next-strike-icon" src="${DEFAULT_UNARMED_STRIKE_IMG}"`);
+
+    // Precomputed unarmed strikes without an explicit img also fall back to DEFAULT_UNARMED_STRIKE_IMG
+    const { img: _omitted, ...unarmedWithoutImg } = unarmed;
+    const fallbackCtx = prepareStrikesContext({
+      actorState: actor,
+      items: [],
+      strikes: [unarmedWithoutImg],
+    });
+    expect(fallbackCtx.strikes[0]!.img).toBe(DEFAULT_UNARMED_STRIKE_IMG);
   });
 });

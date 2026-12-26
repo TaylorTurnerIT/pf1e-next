@@ -10,6 +10,13 @@
  */
 
 import fc from "fast-check";
+import {
+  DEFAULT_FUZZ_SEED,
+  formatFuzzReplayHint,
+  getFuzzPath,
+  getFuzzRuns,
+  getFuzzSeed,
+} from "../../tests/fuzz/_fuzz-config";
 import { isElevationWithinRegionBounds } from "../../module/combat-next/aoe-geometry";
 import {
   buildAttackChatCardContext,
@@ -1514,16 +1521,20 @@ export function runMatrixDSpellsAndMetamagic(): MatrixRunResult {
 export interface PrivacyFuzzConfig {
   readonly seed?: number;
   readonly numRuns?: number;
+  readonly path?: string;
 }
 
 export interface PrivacyFuzzResult {
   readonly seed: number;
   readonly numRuns: number;
+  readonly path?: string;
   readonly totalChecks: number;
   readonly leakedCanaries: readonly string[];
   readonly sanitizeCasterLeaks: readonly string[];
   readonly sanitizeTargetLeaks: readonly string[];
   readonly positiveControlPassed: boolean;
+  readonly fuzzErrorMessage?: string;
+  readonly replayCommand?: string;
   readonly durationMs: number;
 }
 
@@ -1565,8 +1576,9 @@ function buildMockMemoryStorage(): {
  */
 export async function runMatrixEPrivacyFuzzer(config: PrivacyFuzzConfig = {}): Promise<PrivacyFuzzResult> {
   const start = performance.now();
-  const seed = config.seed ?? (Number(process.env.FUZZ_SEED) || 20261224);
-  const numRuns = Math.max(500, config.numRuns ?? (Number(process.env.FUZZ_RUNS) || 600));
+  const seed = config.seed ?? getFuzzSeed(DEFAULT_FUZZ_SEED);
+  const numRuns = Math.max(500, config.numRuns ?? getFuzzRuns(600));
+  const path = config.path ?? getFuzzPath();
   const leakedCanaries: string[] = [];
   const sanitizeCasterLeaks: string[] = [];
   const sanitizeTargetLeaks: string[] = [];
@@ -1923,25 +1935,34 @@ export async function runMatrixEPrivacyFuzzer(config: PrivacyFuzzConfig = {}): P
 
       return true;
     }),
-    { seed, numRuns, endOnFailure: false },
+    { seed, numRuns, ...(path ? { path } : {}), endOnFailure: false },
   );
   } catch (err) {
     fuzzError = err;
   }
 
   const finalLeaks = [...new Set(leakedCanaries)];
-  if (fuzzError) {
-    finalLeaks.push(`fuzz-error:${String(fuzzError)}`);
-  }
+  const fuzzErrorMessage = fuzzError
+    ? (fuzzError instanceof Error ? fuzzError.message : String(fuzzError))
+    : undefined;
+  const replayCommand = formatFuzzReplayHint(
+    fuzzError ?? "",
+    seed,
+    path,
+    "tests/invariants/L9-pairwise-and-privacy-fuzz.invariant.test.ts",
+  );
 
   return {
     seed,
     numRuns,
+    ...(path ? { path } : {}),
     totalChecks,
     leakedCanaries: finalLeaks,
     sanitizeCasterLeaks: [...new Set(sanitizeCasterLeaks)],
     sanitizeTargetLeaks: [...new Set(sanitizeTargetLeaks)],
     positiveControlPassed,
+    ...(fuzzErrorMessage !== undefined ? { fuzzErrorMessage } : {}),
+    replayCommand,
     durationMs: performance.now() - start,
   };
 }

@@ -147,7 +147,7 @@
         <div class="pf1-next-card__damage-row">
           <div class="pf1-next-card__clustered-copy">
             <span class="pf1-next-card__damage-headline">{{this.headline}}</span>
-            <span class="pf1-next-card__clustered-meta">Clustered Shots ({{this.arrowCount}} hits)</span>
+            <span class="pf1-next-card__clustered-meta" data-tt-ref="trait:clustered-shots" tabindex="0">Clustered Shots ({{this.arrowCount}} hits)</span>
           </div>
           {{#if this.canApply}}
             <div class="pf1-next-card__actions">
@@ -211,6 +211,7 @@
             class="pf1-next-card__btn pf1-next-card__btn--condition"
             data-action="applyConditionNext"
             data-condition-id="{{this.conditionId}}"
+            data-tt-ref="cond:{{#if (eq this.conditionId "blind")}}blinded{{else if (eq this.conditionId "deaf")}}deafened{{else if (eq this.conditionId "flatFooted")}}flat-footed{{else if (eq this.conditionId "sleep")}}unconscious{{else}}{{this.conditionId}}{{/if}}"
             data-target-id="{{../targetTokenId}}"
             data-target-uuid="{{../targetTokenUuid}}"
             {{#if this.duration}}data-duration="{{this.duration}}"{{/if}}

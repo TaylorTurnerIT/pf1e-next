@@ -25,6 +25,7 @@ import {
   type UnifiedStrikeViewModel,
 } from "../../combat-next/strike-factory";
 import { crToXp } from "../../combat-next/encounter-tuner";
+import type { GmTacticalAdviceView } from "../apps/gm-tactical-advisor";
 
 export const NPC_COMPACT_TEMPLATE =
   "systems/pf1-next/templates/actors/npc-compact-next.hbs" as const;
@@ -78,6 +79,87 @@ const ORDINAL_LEVEL_LABELS: Readonly<Record<number, string>> = Object.freeze({
   8: "8th",
   9: "9th",
 });
+
+const NPC_DEFENSE_TOOLTIP_KEYS: ReadonlySet<string> = Object.freeze(new Set([
+  "dr",
+  "er",
+  "sr",
+  "immune",
+  "weak",
+  "regen",
+  "fast-healing",
+]));
+
+const NPC_UMR_TOOLTIP_KEYS: ReadonlySet<string> = Object.freeze(new Set([
+  "grab",
+  "pounce",
+  "rake",
+  "trample",
+  "incorporeal",
+  "swarm",
+  "rend",
+  "constrict",
+  "swallow-whole",
+  "breath-weapon",
+  "ferocity",
+  "frightful-presence",
+  "poison",
+  "disease",
+  "energy-drain",
+  "gaze",
+  "web",
+  "see-in-darkness",
+  "blindsight",
+  "blindsense",
+  "tremorsense",
+  "scent",
+  "telepathy",
+  "change-shape",
+  "amorphous",
+  "flight",
+]));
+
+function normalizeNpcTooltipSlug(raw: string): string {
+  const withoutParens = raw.replace(/\([^)]*\)/g, " ");
+  const beforeDashDetail = withoutParens.replace(/\s+[—–-]\s+.*$/, " ");
+  const withoutMeasures = beforeDashDetail
+    .replace(
+      /\b\d+(?:\.\d+)?\s*(?:ft\.?|feet|squares?|rounds?|min(?:utes?)?|hrs?|hours?|days?|levels?)\b/gi,
+      " ",
+    )
+    .trim()
+    .replace(/\s+\d+$/, "");
+  return withoutMeasures
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function resolveNpcUmrTooltipRef(rawName: string): string | null {
+  const slug = normalizeNpcTooltipSlug(rawName);
+  if (!slug) return null;
+  if (NPC_UMR_TOOLTIP_KEYS.has(slug)) return `umr:${slug}`;
+  if (slug === "swarm-traits") return "umr:swarm";
+  if (slug === "incorporeal-traits") return "umr:incorporeal";
+  if (slug === "regeneration" || slug === "regen") return "npc:regen";
+  if (slug === "fast-healing") return "npc:fast-healing";
+  return null;
+}
+
+function resolveNpcDefensePillTooltipRef(pill: NpcDefensePillView): string | null {
+  if (NPC_DEFENSE_TOOLTIP_KEYS.has(pill.kind)) {
+    return `npc:${pill.kind}`;
+  }
+  if (pill.kind === "defensive") {
+    const parts = pill.value.split(/[,;]/);
+    for (const part of parts) {
+      const ref = resolveNpcUmrTooltipRef(part);
+      if (ref) return ref;
+    }
+  }
+  return null;
+}
 
 /* -------------------------------------------------------------------------- */
 /*  Public Input Contracts                                                    */
@@ -203,6 +285,8 @@ export interface NpcCompactActorInput {
 export interface PrepareNpcCompactContextInput {
   readonly actor: NpcCompactActorInput;
   readonly editable?: boolean;
+  /** Optional GM-only live tactical advice (omitted when null/not GM). */
+  readonly tacticalAdvice?: GmTacticalAdviceView | null;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -271,6 +355,12 @@ export interface NpcSpecialAbilityView {
   readonly summary: string;
   readonly actionable: boolean;
   readonly actionLabel: string | null;
+  readonly tooltipRef: string | null;
+}
+
+export interface NpcSenseItemView {
+  readonly label: string;
+  readonly tooltipRef: string | null;
 }
 
 export interface NpcAbilityScoreView {
@@ -292,6 +382,7 @@ export interface NpcCompactContext {
   readonly initFormatted: string;
   readonly perceptionFormatted: string | null;
   readonly sensesLine: string | null;
+  readonly senseItems: readonly NpcSenseItemView[];
   readonly speedLine: string | null;
   readonly reachLine: string | null;
   readonly hp: {
@@ -310,6 +401,7 @@ export interface NpcCompactContext {
     readonly saves: readonly NpcSaveButtonView[];
   };
   readonly defensePills: readonly NpcDefensePillView[];
+  readonly defensePillTooltips: readonly (string | null)[];
   readonly hasDefensePills: boolean;
   readonly meleeStrikes: readonly NpcStrikeRowView[];
   readonly hasMeleeStrikes: boolean;
@@ -341,6 +433,8 @@ export interface NpcCompactContext {
   readonly languagesLine: string | null;
   readonly hasTacticsOrStats: boolean;
   readonly tacticsDefaultOpen: false;
+  readonly tacticalAdvice: GmTacticalAdviceView | null;
+  readonly hasTacticalAdvice: boolean;
   readonly bio: string | null;
   readonly hasBio: boolean;
   readonly bioDefaultOpen: false;
@@ -677,6 +771,8 @@ function toNpcSpecialAbilityView(entry: NpcSpecialAbilityInput): NpcSpecialAbili
     ?? (Boolean(entry.damageFormula) || (entry.saveDc !== undefined && entry.saveDc !== null && entry.saveDc > 0)),
   );
 
+  const tooltipRef = resolveNpcUmrTooltipRef(entry.name) ?? resolveNpcUmrTooltipRef(entry.id);
+
   return {
     id: entry.id,
     name: entry.name,
@@ -685,6 +781,7 @@ function toNpcSpecialAbilityView(entry: NpcSpecialAbilityInput): NpcSpecialAbili
     summary: entry.summary.trim(),
     actionable,
     actionLabel: actionable ? (entry.damageFormula ? "Roll" : "Trigger") : null,
+    tooltipRef,
   };
 }
 
@@ -750,6 +847,7 @@ export function prepareNpcCompactContext(
   ];
 
   const defensePills = buildDefensePills(actor, stage4);
+  const defensePillTooltips = defensePills.map(resolveNpcDefensePillTooltipRef);
 
   // Unified Strikes synthesis via `buildUnifiedStrikes`
   const synthesizedStrikes = actor.strikes
@@ -861,8 +959,12 @@ export function prepareNpcCompactContext(
     ? actor.languages.map((l) => l.trim()).filter(Boolean).join(", ") || null
     : null;
 
+  const tacticalAdvice = input.tacticalAdvice ?? null;
+  const hasTacticalAdvice = tacticalAdvice !== null;
+
   const hasTacticsOrStats = Boolean(
     hasTactics
+    || hasTacticalAdvice
     || abilityScores.length > 0
     || babVal !== null
     || cmbVal !== null
@@ -876,9 +978,12 @@ export function prepareNpcCompactContext(
   const bio = actor.bio?.trim() || null;
 
   // Senses, Speed, Reach compact line
-  const sensesLine = actor.senses && actor.senses.length > 0
-    ? actor.senses.map((s) => s.trim()).filter(Boolean).join(", ") || null
-    : null;
+  const cleanedSenses = (actor.senses ?? []).map((s) => s.trim()).filter(Boolean);
+  const senseItems: NpcSenseItemView[] = cleanedSenses.map((label) => ({
+    label,
+    tooltipRef: resolveNpcUmrTooltipRef(label),
+  }));
+  const sensesLine = cleanedSenses.length > 0 ? cleanedSenses.join(", ") : null;
   const speedLine = formatSpeedLine(actor.speeds);
   const reachParts: string[] = [];
   if (actor.spaceFt && actor.spaceFt > 5) reachParts.push(`Space ${actor.spaceFt} ft.`);
@@ -897,6 +1002,7 @@ export function prepareNpcCompactContext(
     initFormatted: formatSignedBonus(initVal),
     perceptionFormatted: actor.perception !== undefined ? formatSignedBonus(actor.perception) : null,
     sensesLine,
+    senseItems,
     speedLine,
     reachLine: reachParts.length > 0 ? reachParts.join(" · ") : null,
     hp: {
@@ -915,6 +1021,7 @@ export function prepareNpcCompactContext(
       saves,
     },
     defensePills,
+    defensePillTooltips,
     hasDefensePills: defensePills.length > 0,
     meleeStrikes,
     hasMeleeStrikes: meleeStrikes.length > 0,
@@ -946,6 +1053,8 @@ export function prepareNpcCompactContext(
     languagesLine,
     hasTacticsOrStats,
     tacticsDefaultOpen: false,
+    tacticalAdvice,
+    hasTacticalAdvice,
     bio,
     hasBio: bio !== null,
     bioDefaultOpen: false,
@@ -996,6 +1105,9 @@ export interface NpcCompactActionCallbacks {
   readonly onAdjustHp?: (params: { readonly delta: number }) => void | Promise<void>;
   readonly onOpenHpAdjust?: () => void | Promise<void>;
   readonly onInspectStat?: (params: { readonly target: string }) => void | Promise<void>;
+  readonly onSetTacticalOverride?: (params: { readonly mode: string }) => void | Promise<void>;
+  readonly onSetTacticalBeliefMode?: (params: { readonly mode: string }) => void | Promise<void>;
+  readonly onRefreshTacticalAdvice?: () => void | Promise<void>;
 }
 
 export type NpcCompactActionHandler = (
@@ -1064,6 +1176,20 @@ export function createNpcCompactActionHandlers(
       const statTarget = target.dataset?.target;
       if (!statTarget || !callbacks.onInspectStat) return;
       return callbacks.onInspectStat({ target: statTarget });
+    },
+    "set-npc-tactical-override": (_event, target) => {
+      const mode = target.dataset?.mode;
+      if (!mode || !callbacks.onSetTacticalOverride) return;
+      return callbacks.onSetTacticalOverride({ mode });
+    },
+    "set-npc-tactical-belief": (_event, target) => {
+      const mode = target.dataset?.mode;
+      if (!mode || !callbacks.onSetTacticalBeliefMode) return;
+      return callbacks.onSetTacticalBeliefMode({ mode });
+    },
+    "refresh-npc-tactical-advice": () => {
+      if (!callbacks.onRefreshTacticalAdvice) return;
+      return callbacks.onRefreshTacticalAdvice();
     },
   });
 }

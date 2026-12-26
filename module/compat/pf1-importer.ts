@@ -428,7 +428,7 @@ function isReadonlyArray(value: unknown): value is readonly unknown[] {
 function isActorDocument(doc: unknown): boolean {
   if (!isPlainRecord(doc)) return false;
   const docType = typeof doc.type === "string" ? doc.type : "";
-  if (["character", "npc", "vehicle", "haunt", "trap"].includes(docType)) {
+  if (["character", "npc", "vehicle", "haunt", "trap", "party"].includes(docType)) {
     return true;
   }
   const sys = isPlainRecord(doc.system) ? doc.system : undefined;

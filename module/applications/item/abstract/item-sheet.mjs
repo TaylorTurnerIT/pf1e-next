@@ -1,7 +1,1094 @@
 import * as PF1CONST from "../../../const.mjs";
+import {
+  BONUS_TYPE_CATALOG,
+  CHOICE_SET_QUERY_CATALOG,
+  COMMON_CONDITIONS,
+  COMMON_RESOURCE_POOLS,
+  CONDITION_PRESET_GROUPS,
+  DAMAGE_DICE_CATEGORIES,
+  DAMAGE_DICE_SELECTORS,
+  DR_BYPASS_TRAITS,
+  ENERGY_TYPES,
+  STAT_REPLACEMENT_TARGETS,
+  TARGET_CATALOG_GROUPS,
+  compileEffectDraftToRule,
+  convertLegacyChangesAtomically,
+  createDefaultSaveDCSpec,
+  createEmptyEffectDraft,
+  decompileRuleToEffectDraft,
+  formatEffectPlainEnglish,
+  validateFormulaSyntax,
+} from "../../../ux-next/item-authoring/index.ts";
+import { validateRuleElement } from "../../../rules/index.ts";
+
+/* Modified by PF1e-Next (2026-12-25): added Guided Effects Tab UI (Phase 1B), nameless draft editing, flag-rule reconciliation, and atomic legacy conversion. */
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
+
+const EFFECTS_EXCLUDED_ITEM_TYPES = new Set(["container", "spellcasting", "skill"]);
+const PASSIVE_RULES_GATED_ITEM_TYPES = new Set(["spell", "consumable", "ammo"]);
+
+export const EFFECT_PALETTE_CARDS = Object.freeze([
+  {
+    cardKind: "bonus",
+    label: "Bonus or Penalty",
+    description: "Add a typed bonus or penalty to AC, saves, attacks, skills, or abilities",
+    railClass: "rail-bonus",
+    allowedOnPassiveGated: false,
+  },
+  {
+    cardKind: "damage-dice",
+    label: "Extra Damage Dice",
+    description: "Add elemental, precision, bleed, or extra weapon damage dice",
+    railClass: "rail-bonus",
+    allowedOnPassiveGated: false,
+  },
+  {
+    cardKind: "resistance-dr",
+    label: "Resistance, DR, or Immunity",
+    description: "Damage reduction, energy resistance, immunity, vulnerability, or hardness",
+    railClass: "rail-defense",
+    allowedOnPassiveGated: false,
+  },
+  {
+    cardKind: "stat-replacement",
+    label: "Swap Ability Score",
+    description: "Use one ability modifier in place of another for AC, saves, attacks, or skills",
+    railClass: "rail-bonus",
+    allowedOnPassiveGated: false,
+  },
+  {
+    cardKind: "toggle-mode",
+    label: "Toggleable Mode / Stance",
+    description: "Add a combat stance or toggleable mode to the Combat Dock",
+    railClass: "rail-mode",
+    allowedOnPassiveGated: false,
+  },
+  {
+    cardKind: "activated-power",
+    label: "Activated Power / Spell",
+    description: "X/day power, charges, or spell link with Save DC and duration",
+    railClass: "rail-mode",
+    allowedOnPassiveGated: true,
+  },
+  {
+    cardKind: "critical-spec",
+    label: "Critical Hit Upgrade",
+    description: "Expand threat range, multiplier, confirmation bonus, or on-crit condition",
+    railClass: "rail-bonus",
+    allowedOnPassiveGated: false,
+  },
+  {
+    cardKind: "aura",
+    label: "Aura",
+    description: "Emanation or cone affecting allies or enemies within a radius",
+    railClass: "rail-defense",
+    allowedOnPassiveGated: false,
+  },
+  {
+    cardKind: "action-trigger",
+    label: "On-Hit / Reactive Trigger",
+    description: "Trigger a free maneuver, condition, extra damage, or reaction",
+    railClass: "rail-mode",
+    allowedOnPassiveGated: false,
+  },
+  {
+    cardKind: "grant-item",
+    label: "Grant Feat, Spell, or Item",
+    description: "Automatically grant a linked feat, ability, or item",
+    railClass: "rail-bonus",
+    allowedOnPassiveGated: false,
+  },
+  {
+    cardKind: "choice-prompt",
+    label: "Add Player Choice",
+    description: "Prompt for energy type, weapon, skill, or bane foe on acquire",
+    railClass: "rail-mode",
+    allowedOnPassiveGated: false,
+  },
+]);
+
+const ABILITY_OPTIONS = Object.freeze([
+  { value: "str", label: "Strength" },
+  { value: "dex", label: "Dexterity" },
+  { value: "con", label: "Constitution" },
+  { value: "int", label: "Intelligence" },
+  { value: "wis", label: "Wisdom" },
+  { value: "cha", label: "Charisma" },
+]);
+
+const ABILITY_MULTIPLIER_OPTIONS = Object.freeze([
+  { value: "0.5", label: "Half (0.5×)" },
+  { value: "1", label: "Full (1×)" },
+  { value: "1.5", label: "1.5×" },
+  { value: "2", label: "Double (2×)" },
+]);
+
+const LEVEL_SOURCE_OPTIONS = Object.freeze([
+  { value: "character", label: "Character Level" },
+  { value: "class", label: "Named Class Level" },
+  { value: "item", label: "This Item's Level" },
+  { value: "caster", label: "Caster Level" },
+  { value: "bab", label: "Base Attack Bonus" },
+]);
+
+const LEVEL_LINEAR_MULT_OPTIONS = Object.freeze([
+  { value: "0.5", label: "Half (½×)" },
+  { value: "1", label: "Direct (1×)" },
+  { value: "2", label: "Double (2×)" },
+]);
+
+const DIE_SIZE_OPTIONS = Object.freeze(["d2", "d3", "d4", "d6", "d8", "d10", "d12"]);
+
+const FORMULA_VARIABLE_CHIPS = Object.freeze([
+  { label: "Str Mod", token: "@abilities.str.mod" },
+  { label: "Dex Mod", token: "@abilities.dex.mod" },
+  { label: "Con Mod", token: "@abilities.con.mod" },
+  { label: "Int Mod", token: "@abilities.int.mod" },
+  { label: "Wis Mod", token: "@abilities.wis.mod" },
+  { label: "Cha Mod", token: "@abilities.cha.mod" },
+  { label: "Char Level", token: "@attributes.hd.total" },
+  { label: "Class Level", token: "@classes.fighter.level" },
+  { label: "BAB", token: "@attributes.bab.total" },
+  { label: "Caster Level", token: "@cl" },
+]);
+
+const SAVE_TYPE_OPTIONS = Object.freeze([
+  { value: "fort", label: "Fortitude" },
+  { value: "ref", label: "Reflex" },
+  { value: "will", label: "Will" },
+]);
+
+const SAVE_SCALING_OPTIONS = Object.freeze([
+  { value: "half-character-level", label: "Half Character Level" },
+  { value: "half-class-level", label: "Half Class Level" },
+  { value: "item-level", label: "Item Level" },
+  { value: "spell-level", label: "Spell Level" },
+  { value: "fixed", label: "Fixed DC" },
+  { value: "custom", label: "Custom Formula" },
+]);
+
+const PLACEMENT_OPTIONS = Object.freeze([
+  { value: "combat-dock", label: "Combat Dock" },
+  { value: "sheet-actions", label: "Sheet Actions" },
+  { value: "roll-dialog", label: "Roll Dialog" },
+  { value: "hidden", label: "Hidden" },
+]);
+
+const TOGGLE_ACTION_COST_OPTIONS = Object.freeze([
+  { value: "passive", label: "Passive" },
+  { value: "free", label: "Free Action" },
+  { value: "swift", label: "Swift Action" },
+  { value: "move", label: "Move Action" },
+  { value: "standard", label: "Standard Action" },
+]);
+
+const ACTIVATION_ACTION_COST_OPTIONS = Object.freeze([
+  { value: "standard", label: "Standard Action" },
+  { value: "move", label: "Move Action" },
+  { value: "swift", label: "Swift Action" },
+  { value: "free", label: "Free Action" },
+  { value: "immediate", label: "Immediate Action" },
+  { value: "full-round", label: "Full-Round Action" },
+]);
+
+const DURATION_UNIT_OPTIONS = Object.freeze([
+  { value: "round", label: "Rounds" },
+  { value: "minute", label: "Minutes" },
+  { value: "hour", label: "Hours" },
+  { value: "day", label: "Days" },
+  { value: "concentration", label: "Concentration" },
+  { value: "permanent", label: "Permanent" },
+]);
+
+const TARGET_SCOPE_OPTIONS = Object.freeze([
+  { value: "self", label: "Self" },
+  { value: "touched", label: "Touched" },
+  { value: "allies", label: "Allies" },
+  { value: "enemies", label: "Enemies" },
+  { value: "targeted", label: "Targeted Creature(s)" },
+  { value: "area", label: "Area" },
+]);
+
+const TRIGGER_EVENT_OPTIONS = Object.freeze([
+  { value: "on-attack", label: "On Attack" },
+  { value: "on-hit", label: "On Hit" },
+  { value: "on-crit", label: "On Critical Hit" },
+  { value: "on-miss", label: "On Miss" },
+  { value: "on-save-roll", label: "On Save Roll" },
+  { value: "on-save-fail", label: "On Failed Save" },
+  { value: "on-save-pass", label: "On Passed Save" },
+  { value: "on-damaged", label: "When Damaged" },
+  { value: "on-turn-start", label: "Turn Start" },
+  { value: "on-turn-end", label: "Turn End" },
+]);
+
+const TRIGGER_ACTION_COST_OPTIONS = Object.freeze([
+  { value: "none", label: "No Action" },
+  { value: "free", label: "Free Action" },
+  { value: "immediate", label: "Immediate Action" },
+  { value: "swift", label: "Swift Action" },
+]);
+
+const TRIGGER_OUTCOME_KIND_OPTIONS = Object.freeze([
+  { value: "apply-condition", label: "Apply Condition" },
+  { value: "free-maneuver", label: "Free Combat Maneuver" },
+  { value: "apply-damage", label: "Deal Extra Damage" },
+  { value: "modify-save-damage", label: "Modify Save Damage" },
+  { value: "prompt-reaction", label: "Prompt Reaction" },
+  { value: "maintain-concentration", label: "Maintain Concentration" },
+]);
+
+const MANEUVER_OPTIONS = Object.freeze([
+  { value: "grab", label: "Grab" },
+  { value: "trip", label: "Trip" },
+  { value: "bull-rush", label: "Bull Rush" },
+  { value: "disarm", label: "Disarm" },
+  { value: "sunder", label: "Sunder" },
+  { value: "dirty-trick", label: "Dirty Trick" },
+]);
+
+const AURA_AFFECTS_OPTIONS = Object.freeze([
+  { value: "self-and-allies", label: "Self & Allies" },
+  { value: "allies", label: "Allies Only" },
+  { value: "enemies", label: "Enemies Only" },
+  { value: "all", label: "All Creatures" },
+]);
+
+const AURA_POWER_TYPE_OPTIONS = Object.freeze([
+  { value: "Ex", label: "Extraordinary (Ex)" },
+  { value: "Su", label: "Supernatural (Su)" },
+  { value: "Sp", label: "Spell-Like (Sp)" },
+  { value: "spell", label: "Spell" },
+  { value: "magic-item", label: "Magic Item" },
+  { value: "mundane", label: "Mundane" },
+]);
+
+const RESISTANCE_KIND_OPTIONS = Object.freeze([
+  { value: "dr", label: "DR" },
+  { value: "energy-resistance", label: "Energy Resist" },
+  { value: "immunity", label: "Immunity" },
+  { value: "vulnerability", label: "Vulnerability" },
+  { value: "hardness", label: "Hardness" },
+]);
+
+const ABILITY_TYPE_SELECT_OPTIONS = Object.freeze([
+  { value: "na", label: "None" },
+  { value: "ex", label: "Extraordinary (Ex)" },
+  { value: "su", label: "Supernatural (Su)" },
+  { value: "sp", label: "Spell-Like (Sp)" },
+]);
+
+/**
+ * Check whether an item type is eligible for the Guided Effects tab.
+ *
+ * @param {object | null | undefined} item
+ * @returns {boolean}
+ */
+export function isItemEligibleForEffectsTab(item) {
+  const type = item?.type;
+  if (!type || EFFECTS_EXCLUDED_ITEM_TYPES.has(type)) return false;
+  return true;
+}
+
+/**
+ * Check whether passive modifier rules are gated on this item type
+ * (spell, consumable, ammo, or legacy loot ammo).
+ *
+ * @param {object | null | undefined} item
+ * @returns {boolean}
+ */
+export function isPassiveRulesGatedItem(item) {
+  const type = item?.type;
+  if (!type) return false;
+  if (PASSIVE_RULES_GATED_ITEM_TYPES.has(type)) return true;
+  if (type === "loot" && item.system?.subType === "ammo") return true;
+  return false;
+}
+
+/**
+ * Check whether an item has a Magic Item Forge tab (`weapon`, or `equipment` armor/shield).
+ *
+ * @param {object | null | undefined} item
+ * @returns {boolean}
+ */
+export function isItemForgeEligible(item) {
+  if (!item) return false;
+  if (item.type === "weapon") return true;
+  if (item.type === "equipment" && ["armor", "shield"].includes(item.system?.subType)) return true;
+  return false;
+}
+
+/**
+ * Detect whether a Rule Element was emitted by the Magic Item Forge (`forge:*`).
+ *
+ * @param {object | null | undefined} rule
+ * @returns {boolean}
+ */
+export function isForgeGeneratedRule(rule) {
+  if (!rule || typeof rule !== "object") return false;
+  if (typeof rule.id === "string" && rule.id.startsWith("forge:")) return true;
+  if (typeof rule.sourceTag === "string" && rule.sourceTag.startsWith("forge:")) return true;
+  return false;
+}
+
+/**
+ * Resolve semantic left-rail CSS class for an Effect Card row.
+ *
+ * @param {string} cardKind
+ * @param {boolean} isFromForge
+ * @returns {string}
+ */
+export function getEffectRailClass(cardKind, isFromForge) {
+  if (isFromForge) return "rail-forge";
+  switch (cardKind) {
+    case "toggle-mode":
+    case "activated-power":
+    case "action-trigger":
+    case "choice-prompt":
+      return "rail-mode";
+    case "resistance-dr":
+    case "aura":
+      return "rail-defense";
+    default:
+      return "rail-bonus";
+  }
+}
+
+/**
+ * Read effective authored rules for an item by deduplicating `flags["pf1-next"].rules`
+ * (flag precedence) with `system.rules`, mirroring `mergeDeduplicatedItemRules`.
+ *
+ * @param {object} item
+ * @returns {object[]}
+ */
+export function getItemAuthoredRules(item) {
+  const flagRules = Array.isArray(item?.flags?.["pf1-next"]?.rules) ? item.flags["pf1-next"].rules : [];
+  const sysRules = Array.isArray(item?.system?.rules) ? item.system.rules : [];
+
+  if (flagRules.length === 0) return sysRules.filter(Boolean).map((r) => structuredClone(r));
+  if (sysRules.length === 0) return flagRules.filter(Boolean).map((r) => structuredClone(r));
+
+  const merged = [];
+  const seenIds = new Set();
+
+  for (const rule of flagRules) {
+    if (!rule) continue;
+    const id = typeof rule.id === "string" && rule.id.length > 0 ? rule.id : null;
+    if (id) {
+      if (seenIds.has(id)) continue;
+      seenIds.add(id);
+    }
+    merged.push(structuredClone(rule));
+  }
+
+  for (const rule of sysRules) {
+    if (!rule) continue;
+    const id = typeof rule.id === "string" && rule.id.length > 0 ? rule.id : null;
+    if (id && seenIds.has(id)) continue;
+    if (id) seenIds.add(id);
+    merged.push(structuredClone(rule));
+  }
+
+  return merged;
+}
+
+/**
+ * Build an explicit `item.update` payload for `system.rules` that also reconciles/clears
+ * superseded `flags["pf1-next"].rules` entries so stale flag rules never shadow edits.
+ *
+ * @param {object} item
+ * @param {object[]} nextRules
+ * @returns {Record<string, unknown>}
+ */
+export function buildEffectsRulesUpdatePayload(item, nextRules) {
+  const updateData = {
+    "system.rules": nextRules.map((r) => structuredClone(r)),
+  };
+  const existingFlagRules = item?.flags?.["pf1-next"]?.rules;
+  if (Array.isArray(existingFlagRules) && existingFlagRules.length > 0) {
+    updateData["flags.pf1-next.rules"] = [];
+  }
+  return updateData;
+}
+
+/**
+ * Build an `EffectPreviewContext` for an owned item, or `undefined` when unowned (`isolated`)
+ * so unowned items render symbolic previews (`+CHA`, `Level Table`, `DC 10 + ½ Lvl + CHA`).
+ *
+ * @param {object} item
+ * @returns {object | undefined}
+ */
+export function buildItemPreviewContext(item) {
+  const actor = item?.actor;
+  if (!actor) return;
+
+  const actorSys = actor.system ?? {};
+  const abilityMods = {};
+  for (const key of ["str", "dex", "con", "int", "wis", "cha"]) {
+    const mod = Number(actorSys.abilities?.[key]?.mod);
+    if (Number.isFinite(mod)) abilityMods[key] = mod;
+  }
+
+  const classes = {};
+  const actorClasses = actor.classes ?? {};
+  for (const [tag, cls] of Object.entries(actorClasses)) {
+    const lvl = Number(cls?.level);
+    if (Number.isFinite(lvl)) classes[tag] = lvl;
+  }
+
+  const level = Number(actorSys.details?.level?.value ?? actorSys.attributes?.hd?.total ?? 1);
+  const bab = Number(actorSys.attributes?.bab?.total ?? 0);
+  const itemLevel = Number(item.system?.level ?? item.system?.cl ?? level);
+  const casterLevel = Number(item.system?.cl ?? item.system?.effectiveCL ?? level);
+  const choices = item.flags?.["pf1-next"]?.choices;
+
+  return {
+    abilityMods,
+    classes,
+    level: Number.isFinite(level) ? level : 1,
+    bab: Number.isFinite(bab) ? bab : 0,
+    itemLevel: Number.isFinite(itemLevel) ? itemLevel : 1,
+    casterLevel: Number.isFinite(casterLevel) ? casterLevel : 1,
+    ...(choices && typeof choices === "object" ? { choices } : {}),
+  };
+}
+
+/**
+ * Normalize legacy `item.system.changes` (Foundry TypedObjectField, Collection, or Array)
+ * into a flat array of legacy change objects with stable IDs.
+ *
+ * @param {object} item
+ * @returns {object[]}
+ */
+export function collectItemLegacyChanges(item) {
+  const rawChanges = item?.system?.changes;
+  if (Array.isArray(rawChanges)) {
+    return rawChanges
+      .filter((c) => c && typeof c === "object")
+      .map((c, idx) => ({
+        ...c,
+        id: c.id ?? c._id ?? `chg-${idx + 1}`,
+      }));
+  }
+  if (rawChanges && typeof rawChanges === "object") {
+    return Object.entries(rawChanges)
+      .filter(([, c]) => c && typeof c === "object")
+      .map(([key, c]) => ({
+        ...(typeof c.toObject === "function" ? c.toObject() : c),
+        id: c.id ?? c._id ?? key,
+      }));
+  }
+  if (item?.changes && typeof item.changes[Symbol.iterator] === "function") {
+    return [...item.changes].map((c, idx) => ({
+      ...(typeof c.toObject === "function" ? c.toObject() : c),
+      id: c.id ?? c._id ?? `chg-${idx + 1}`,
+    }));
+  }
+  return [];
+}
+
+/**
+ * Build a single atomic `item.update` payload converting legacy `system.changes`
+ * into validated `system.rules`, snapshotting `flags["pf1-next"].legacyBackup`,
+ * reconciling `flags["pf1-next"].rules`, and removing only converted change IDs.
+ *
+ * @param {object} item
+ * @returns {{ conversion: object, updateData: Record<string, unknown> }}
+ */
+export function buildLegacyConversionUpdatePayload(item) {
+  const legacyChanges = collectItemLegacyChanges(item);
+  const existingRules = getItemAuthoredRules(item);
+  const conversion = convertLegacyChangesAtomically({
+    id: item?.id ?? item?._id ?? null,
+    name: item?.name ?? "Unnamed Item",
+    system: {
+      tag: item?.system?.tag,
+      changes: legacyChanges,
+      rules: existingRules,
+    },
+  });
+
+  const updateData = buildEffectsRulesUpdatePayload(item, [...conversion.nextRules]);
+  updateData["flags.pf1-next.legacyBackup"] = conversion.backupSnapshot;
+
+  if (Array.isArray(item?.system?.changes)) {
+    updateData["system.changes"] = [...conversion.remainingLegacyChanges];
+  }
+  else {
+    const hasDelOperator = typeof _del !== "undefined";
+    for (const changeId of conversion.convertedChangeIds) {
+      if (hasDelOperator) {
+        updateData[`system.changes.${changeId}`] = _del;
+      }
+      else {
+        updateData[`system.changes.-=${changeId}`] = null;
+      }
+    }
+  }
+
+  return { conversion, updateData };
+}
+
+function slugifyOptionSegment(raw) {
+  return String(raw ?? "")
+    .trim()
+    .toLowerCase()
+    .replaceAll(/[^a-z0-9]+/g, "-")
+    .replaceAll(/^-+|-+$/g, "") || "custom-mode";
+}
+
+function parseOptionalNumber(raw) {
+  if (raw === "" || raw === null || raw === undefined) return null;
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : null;
+}
+
+function getDraftValueSpec(draft) {
+  switch (draft.cardKind) {
+    case "bonus":
+      return draft.value;
+    case "damage-dice":
+      return draft.diceCount ?? { kind: "fixed", value: 1 };
+    case "resistance-dr":
+      return draft.value ?? { kind: "fixed", value: 5 };
+    case "aura":
+      return draft.radiusFt;
+    default:
+      return { kind: "fixed", value: 1 };
+  }
+}
+
+function setDraftValueSpec(draft, nextValue) {
+  switch (draft.cardKind) {
+    case "bonus":
+      return { ...draft, value: nextValue };
+    case "damage-dice":
+      return { ...draft, diceCount: nextValue };
+    case "resistance-dr":
+      return { ...draft, value: nextValue };
+    case "aura":
+      return { ...draft, radiusFt: nextValue };
+    default:
+      return draft;
+  }
+}
+
+function buildDefaultValueSpecForMode(mode) {
+  switch (mode) {
+    case "ability":
+      return { kind: "ability", ability: "cha", multiplier: 1, minFloor: null, maxCap: null };
+    case "level":
+      return { kind: "level", source: "character", subMode: "linear", multiplier: 1, offset: 0 };
+    case "save-dc":
+      return createDefaultSaveDCSpec();
+    case "custom-formula":
+      return { kind: "custom-formula", formula: "1", minFloor: null, maxCap: null };
+    case "fixed":
+    default:
+      return { kind: "fixed", value: 1 };
+  }
+}
+
+function getDraftSaveRef(draft) {
+  if (draft.cardKind === "activated-power") return draft.activation?.save ?? null;
+  if (draft.cardKind === "critical-spec") return draft.onCritApplyCondition?.save ?? null;
+  if (draft.cardKind === "action-trigger" && draft.outcome?.kind === "apply-condition") {
+    return draft.outcome.save ?? null;
+  }
+  return null;
+}
+
+function setDraftSaveRef(draft, nextSave) {
+  if (draft.cardKind === "activated-power") {
+    return {
+      ...draft,
+      activation: {
+        actionCost: "standard",
+        usesMode: "per-day",
+        usesMax: 1,
+        ...draft.activation,
+        save: nextSave,
+      },
+    };
+  }
+  if (draft.cardKind === "critical-spec") {
+    if (!draft.onCritApplyCondition) return draft;
+    return {
+      ...draft,
+      onCritApplyCondition: {
+        ...draft.onCritApplyCondition,
+        save: nextSave,
+      },
+    };
+  }
+  if (draft.cardKind === "action-trigger" && draft.outcome?.kind === "apply-condition") {
+    return {
+      ...draft,
+      outcome: {
+        ...draft.outcome,
+        save: nextSave,
+      },
+    };
+  }
+  return draft;
+}
+
+/**
+ * Pure immutable field mutation helper for nameless Effects-tab draft inputs.
+ * Preserves opaque `metadata` on every edit.
+ *
+ * @param {object} draft
+ * @param {string} field
+ * @param {unknown} rawValue
+ * @param {object} [meta]
+ * @returns {object}
+ */
+export function applyEffectDraftFieldMutation(draft, field, rawValue, meta = {}) {
+  const strVal = rawValue === null || rawValue === undefined ? "" : String(rawValue);
+
+  if (field === "label") {
+    const next = { ...draft, label: strVal };
+    if (draft.cardKind === "toggle-mode" && strVal.trim().length > 0) {
+      next.option = `self:option:${slugifyOptionSegment(strVal)}`;
+    }
+    else if (draft.cardKind === "aura" && strVal.trim().length > 0) {
+      next.slug = slugifyOptionSegment(strVal);
+    }
+    return next;
+  }
+
+  // Condition spec mutations
+  if (field === "conditions.combinator") {
+    return {
+      ...draft,
+      conditions: { ...draft.conditions, combinator: strVal === "or" ? "or" : "and" },
+    };
+  }
+  if (field === "conditions.rulesetScope") {
+    return {
+      ...draft,
+      conditions: { ...draft.conditions, rulesetScope: strVal || "always" },
+    };
+  }
+  if (field.startsWith("condition.")) {
+    const clauseIdx = Number(meta.clauseIndex);
+    if (!Number.isInteger(clauseIdx) || clauseIdx < 0 || clauseIdx >= draft.conditions.clauses.length) {
+      return draft;
+    }
+    const clauses = [...draft.conditions.clauses];
+    const current = clauses[clauseIdx];
+    const sub = field.slice("condition.".length);
+    if (sub === "kind") {
+      switch (strVal) {
+        case "item-toggle":
+          clauses[clauseIdx] = { kind: "item-toggle", optionSlug: meta.defaultToggleSlug || "self:option:custom-mode", state: "on" };
+          break;
+        case "target-marked":
+          clauses[clauseIdx] = { kind: "target-marked", markSlug: "smite-evil", label: "Smite Evil" };
+          break;
+        case "target-choice":
+          clauses[clauseIdx] = { kind: "target-choice", choiceFlag: meta.defaultChoiceFlag || "foe" };
+          break;
+        case "save-against":
+          clauses[clauseIdx] = { kind: "save-against", descriptor: "fear" };
+          break;
+        case "preset":
+        default:
+          clauses[clauseIdx] = { kind: "preset", presetId: "state-flanking" };
+          break;
+      }
+    }
+    else if (sub === "presetId" && current.kind === "preset") {
+      clauses[clauseIdx] = { ...current, presetId: strVal };
+    }
+    else if (sub === "optionSlug" && current.kind === "item-toggle") {
+      clauses[clauseIdx] = { ...current, optionSlug: strVal };
+    }
+    else if (sub === "state" && current.kind === "item-toggle") {
+      clauses[clauseIdx] = { ...current, state: strVal === "off" ? "off" : "on" };
+    }
+    else if (sub === "markSlug" && current.kind === "target-marked") {
+      clauses[clauseIdx] = { ...current, markSlug: strVal };
+    }
+    else if (sub === "choiceFlag" && current.kind === "target-choice") {
+      clauses[clauseIdx] = { ...current, choiceFlag: strVal };
+    }
+    else if (sub === "descriptor" && current.kind === "save-against") {
+      clauses[clauseIdx] = { ...current, descriptor: strVal };
+    }
+    return { ...draft, conditions: { ...draft.conditions, clauses } };
+  }
+
+  // ValueSpec mutations
+  if (field.startsWith("value.")) {
+    const val = getDraftValueSpec(draft);
+    const sub = field.slice("value.".length);
+    if (sub === "fixed") {
+      const n = Number(strVal);
+      return setDraftValueSpec(draft, { kind: "fixed", value: Number.isFinite(n) ? n : 0 });
+    }
+    if (sub === "ability" && val.kind === "ability") {
+      return setDraftValueSpec(draft, { ...val, ability: strVal });
+    }
+    if (sub === "multiplier" && val.kind === "ability") {
+      const n = Number(strVal);
+      return setDraftValueSpec(draft, { ...val, multiplier: [0.5, 1, 1.5, 2].includes(n) ? n : 1 });
+    }
+    if (sub === "minFloor" && (val.kind === "ability" || val.kind === "level" || val.kind === "custom-formula")) {
+      return setDraftValueSpec(draft, { ...val, minFloor: parseOptionalNumber(strVal) });
+    }
+    if (sub === "maxCap" && (val.kind === "ability" || val.kind === "level" || val.kind === "custom-formula")) {
+      return setDraftValueSpec(draft, { ...val, maxCap: parseOptionalNumber(strVal) });
+    }
+    if (sub === "levelSource" && val.kind === "level") {
+      return setDraftValueSpec(draft, { ...val, source: strVal });
+    }
+    if (sub === "classTag" && val.kind === "level") {
+      return setDraftValueSpec(draft, { ...val, classTag: strVal.trim() });
+    }
+    if (sub === "levelMultiplier" && val.kind === "level" && val.subMode === "linear") {
+      const n = Number(strVal);
+      return setDraftValueSpec(draft, { ...val, multiplier: [0.5, 1, 2].includes(n) ? n : 1 });
+    }
+    if (sub === "levelOffset" && val.kind === "level" && val.subMode === "linear") {
+      const n = Number(strVal);
+      return setDraftValueSpec(draft, { ...val, offset: Number.isFinite(n) ? n : 0 });
+    }
+    if (sub === "baseValue" && val.kind === "level" && val.subMode === "every-n") {
+      const n = Number(strVal);
+      return setDraftValueSpec(draft, { ...val, baseValue: Number.isFinite(n) ? n : 0 });
+    }
+    if (sub === "stepValue" && val.kind === "level" && val.subMode === "every-n") {
+      const n = Number(strVal);
+      return setDraftValueSpec(draft, { ...val, stepValue: Number.isFinite(n) ? n : 1 });
+    }
+    if (sub === "everyN" && val.kind === "level" && val.subMode === "every-n") {
+      const n = Math.max(1, Math.floor(Number(strVal) || 1));
+      return setDraftValueSpec(draft, { ...val, everyN: n });
+    }
+    if (sub === "indexing" && val.kind === "level" && val.subMode === "every-n") {
+      return setDraftValueSpec(draft, { ...val, indexing: strVal === "zero-based" ? "zero-based" : "one-based" });
+    }
+    if (
+      (sub === "bracketStart" || sub === "bracketEnd" || sub === "bracketValue")
+      && val.kind === "level"
+      && val.subMode === "table"
+    ) {
+      const bIdx = Number(meta.bracketIndex);
+      if (!Number.isInteger(bIdx) || bIdx < 0 || bIdx >= val.brackets.length) return draft;
+      const brackets = val.brackets.map((b) => ({ ...b }));
+      const row = brackets[bIdx];
+      switch (sub) {
+        case "bracketStart": {
+          const parsed = parseOptionalNumber(strVal);
+          if (parsed === null) delete row.start;
+          else row.start = parsed;
+
+          break;
+        }
+        case "bracketEnd": {
+          const parsed = parseOptionalNumber(strVal);
+          if (parsed === null) delete row.end;
+          else row.end = parsed;
+
+          break;
+        }
+        case "bracketValue": {
+          const n = Number(strVal);
+          row.value = Number.isFinite(n) ? n : 0;
+
+          break;
+        }
+      // No default
+      }
+      return setDraftValueSpec(draft, { ...val, brackets });
+    }
+    if (sub === "formula") {
+      const minFloor = val.kind === "custom-formula" ? val.minFloor : null;
+      const maxCap = val.kind === "custom-formula" ? val.maxCap : null;
+      return setDraftValueSpec(draft, { kind: "custom-formula", formula: strVal, minFloor, maxCap });
+    }
+    return draft;
+  }
+
+  const boolVal = typeof meta.checked === "boolean" ? meta.checked : (rawValue === true || rawValue === "true");
+
+  // Save DC helper mutations
+  if (field.startsWith("save.")) {
+    const sub = field.slice("save.".length);
+    const currentSave = getDraftSaveRef(draft);
+    if (sub === "enabled") {
+      return setDraftSaveRef(
+        draft,
+        boolVal ? (currentSave ?? { type: "will", dc: createDefaultSaveDCSpec() }) : null,
+      );
+    }
+    if (!currentSave) return draft;
+    if (sub === "type") {
+      return setDraftSaveRef(draft, { ...currentSave, type: strVal });
+    }
+    const dc = { ...currentSave.dc };
+    switch (sub) {
+      case "scaling":
+        dc.scaling = strVal;
+        break;
+      case "ability":
+        dc.ability = strVal === "none" ? null : strVal;
+        break;
+      case "classTag":
+        dc.classTag = strVal.trim();
+        break;
+      case "fixedBonus":
+        dc.fixedBonus = Number(strVal) || 0;
+        break;
+      case "miscBonus":
+        dc.miscBonus = Number(strVal) || 0;
+        break;
+      case "customFormula":
+        dc.customFormula = strVal;
+        break;
+    }
+    return setDraftSaveRef(draft, { ...currentSave, dc });
+  }
+
+  // Card-specific mutations
+  switch (draft.cardKind) {
+    case "bonus":
+      if (field === "selector") return { ...draft, selectors: [strVal || "ac"] };
+      if (field === "bonusType") return { ...draft, bonusType: strVal };
+      return draft;
+
+    case "damage-dice":
+      if (field === "selector") return { ...draft, selectors: [strVal || "item:damage"] };
+      if (field === "dieSize") return { ...draft, dieSize: strVal };
+      if (field === "damageType") return { ...draft, damageType: strVal };
+      if (field === "category") return { ...draft, category: strVal };
+      if (field === "multiplyOnCrit") return { ...draft, multiplyOnCrit: boolVal };
+      return draft;
+
+    case "resistance-dr":
+      if (field === "bypassLogic") return { ...draft, bypassLogic: strVal };
+      if (field === "stackingMode") return { ...draft, stackingMode: strVal };
+      return draft;
+
+    case "stat-replacement":
+      if (field === "target") {
+        const def = STAT_REPLACEMENT_TARGETS.find((t) => t.target === strVal);
+        return {
+          ...draft,
+          target: strVal,
+          ...(def ? { replacesAbility: def.defaultReplaces } : {}),
+        };
+      }
+      if (field === "replacesAbility") return { ...draft, replacesAbility: strVal };
+      if (field === "withAbility") return { ...draft, withAbility: strVal };
+      if (field === "mode") return { ...draft, mode: strVal === "replace-if-higher" ? "replace-if-higher" : "replace" };
+      if (field === "respectsArmorMaxDex") return { ...draft, respectsArmorMaxDex: boolVal };
+      if (field === "denyWhenFlatFooted") return { ...draft, denyWhenFlatFooted: boolVal };
+      return draft;
+
+    case "toggle-mode":
+      if (field === "option") return { ...draft, option: strVal.trim() };
+      if (field === "placement") return { ...draft, placement: strVal };
+      if (field === "actionCost") return { ...draft, actionCost: strVal };
+      if (field === "resourcePool") {
+        if (!strVal || strVal === "none") return { ...draft, resourceCost: null };
+        return {
+          ...draft,
+          resourceCost: {
+            poolTag: strVal,
+            amount: draft.resourceCost?.amount ?? 1,
+            per: draft.resourceCost?.per ?? "round",
+          },
+        };
+      }
+      if (field === "resourceAmount" && draft.resourceCost) {
+        return { ...draft, resourceCost: { ...draft.resourceCost, amount: Math.max(1, Number(strVal) || 1) } };
+      }
+      if (field === "resourcePer" && draft.resourceCost) {
+        return { ...draft, resourceCost: { ...draft.resourceCost, per: strVal } };
+      }
+      if (field === "exclusiveGroup") {
+        const extraFields = { ...draft.metadata?.extraFields };
+        if (strVal.trim()) extraFields.exclusiveGroup = strVal.trim();
+        else delete extraFields.exclusiveGroup;
+        return { ...draft, metadata: { ...draft.metadata, extraFields } };
+      }
+      if (field === "blocksSpellcasting") {
+        const extraFields = { ...draft.metadata?.extraFields };
+        const prohibitions = { ...extraFields.prohibitions };
+        if (boolVal) prohibitions.blocksSpellcasting = true;
+        else delete prohibitions.blocksSpellcasting;
+        if (Object.keys(prohibitions).length > 0) extraFields.prohibitions = prohibitions;
+        else delete extraFields.prohibitions;
+        return { ...draft, metadata: { ...draft.metadata, extraFields } };
+      }
+      return draft;
+
+    case "activated-power":
+      if (field === "linkMode") {
+        return strVal === "compendium"
+          ? { ...draft, linkMode: "compendium", effectUuid: draft.effectUuid || "" }
+          : {
+              ...draft,
+              linkMode: "inline",
+              inlineEffect: draft.inlineEffect ?? {
+                name: draft.label || "Activated Power",
+                subType: "temp",
+                conditions: [],
+                childDrafts: [],
+              },
+            };
+      }
+      if (field === "effectUuid") return { ...draft, effectUuid: strVal.trim() };
+      if (field === "inlineEffect.name") {
+        return {
+          ...draft,
+          inlineEffect: {
+            subType: "temp",
+            conditions: [],
+            childDrafts: [],
+            ...draft.inlineEffect,
+            name: strVal,
+          },
+        };
+      }
+      if (field === "targetScope") return { ...draft, targetScope: strVal };
+      if (field === "duration.formula") return { ...draft, duration: { ...draft.duration, formula: strVal || "1" } };
+      if (field === "duration.units") return { ...draft, duration: { ...draft.duration, units: strVal } };
+      if (field === "activation.actionCost") {
+        return { ...draft, activation: { usesMode: "per-day", usesMax: 1, ...draft.activation, actionCost: strVal } };
+      }
+      if (field === "activation.usesMode") {
+        return { ...draft, activation: { actionCost: "standard", usesMax: 1, ...draft.activation, usesMode: strVal } };
+      }
+      if (field === "activation.usesMax") {
+        return { ...draft, activation: { actionCost: "standard", usesMode: "per-day", ...draft.activation, usesMax: Math.max(1, Number(strVal) || 1) } };
+      }
+      return draft;
+
+    case "critical-spec":
+      if (field === "selector") return { ...draft, selectors: [strVal || "item:attack"] };
+      if (field === "threatExpansionMode") {
+        return {
+          ...draft,
+          threatExpansionMode: strVal,
+          ...(strVal === "double" ? { threatExpansionSource: "keen" } : {}),
+          ...(strVal === "flat" ? { flatThreatExpand: draft.flatThreatExpand ?? 1 } : {}),
+        };
+      }
+      if (field === "flatThreatExpand") return { ...draft, flatThreatExpand: Math.max(1, Number(strVal) || 1) };
+      if (field === "multiplierDelta") return { ...draft, multiplierDelta: parseOptionalNumber(strVal) ?? undefined };
+      if (field === "onCritCondition") {
+        if (!strVal || strVal === "none") return { ...draft, onCritApplyCondition: null };
+        return {
+          ...draft,
+          onCritApplyCondition: {
+            conditionId: strVal,
+            duration: draft.onCritApplyCondition?.duration ?? "1 round",
+            save: draft.onCritApplyCondition?.save ?? { type: "fort", dc: createDefaultSaveDCSpec() },
+          },
+        };
+      }
+      if (field === "onCritDuration" && draft.onCritApplyCondition) {
+        return { ...draft, onCritApplyCondition: { ...draft.onCritApplyCondition, duration: strVal || "1 round" } };
+      }
+      return draft;
+
+    case "aura":
+      if (field === "slug") return { ...draft, slug: slugifyOptionSegment(strVal) };
+      if (field === "shape") return { ...draft, shape: strVal === "cone" ? "cone" : "emanation" };
+      if (field === "affects") return { ...draft, affects: strVal };
+      if (field === "powerType") return { ...draft, powerType: strVal };
+      if (field === "requiresLineOfEffect") return { ...draft, requiresLineOfEffect: boolVal };
+      if (field === "suppressesMagic") return { ...draft, suppressesMagic: boolVal };
+      return draft;
+
+    case "action-trigger":
+      if (field === "event") return { ...draft, event: strVal };
+      if (field === "actionCost") return { ...draft, actionCost: strVal };
+      if (field === "outcome.kind") {
+        switch (strVal) {
+          case "free-maneuver":
+            return { ...draft, outcome: { kind: "free-maneuver", maneuver: "trip" } };
+          case "apply-damage":
+            return { ...draft, outcome: { kind: "apply-damage", formula: "1d6", damageType: "fire" } };
+          case "modify-save-damage":
+            return { ...draft, outcome: { kind: "modify-save-damage", onPassMultiplier: 0 } };
+          case "prompt-reaction":
+            return { ...draft, outcome: { kind: "prompt-reaction", promptLabel: "Use Reaction", opposedRoll: "attack", onSuccess: "Negate hit" } };
+          case "maintain-concentration":
+            return { ...draft, outcome: { kind: "maintain-concentration", actionCostOverride: "swift" } };
+          case "apply-condition":
+          default:
+            return {
+              ...draft,
+              outcome: {
+                kind: "apply-condition",
+                conditionId: "shaken",
+                duration: "1 round",
+                save: { type: "will", dc: createDefaultSaveDCSpec() },
+              },
+            };
+        }
+      }
+      if (field === "outcome.maneuver" && draft.outcome.kind === "free-maneuver") {
+        return { ...draft, outcome: { ...draft.outcome, maneuver: strVal } };
+      }
+      if (field === "outcome.conditionId" && draft.outcome.kind === "apply-condition") {
+        return { ...draft, outcome: { ...draft.outcome, conditionId: strVal } };
+      }
+      if (field === "outcome.duration" && draft.outcome.kind === "apply-condition") {
+        return { ...draft, outcome: { ...draft.outcome, duration: strVal || "1 round" } };
+      }
+      if (field === "outcome.formula" && draft.outcome.kind === "apply-damage") {
+        return { ...draft, outcome: { ...draft.outcome, formula: strVal || "1d6" } };
+      }
+      if (field === "outcome.damageType" && draft.outcome.kind === "apply-damage") {
+        return { ...draft, outcome: { ...draft.outcome, damageType: strVal || "fire" } };
+      }
+      if (field === "outcome.onPassMultiplier" && draft.outcome.kind === "modify-save-damage") {
+        const n = Number(strVal);
+        return { ...draft, outcome: { ...draft.outcome, onPassMultiplier: Number.isFinite(n) ? n : 0 } };
+      }
+      if (field === "outcome.promptLabel" && draft.outcome.kind === "prompt-reaction") {
+        return { ...draft, outcome: { ...draft.outcome, promptLabel: strVal } };
+      }
+      if (field === "outcome.onSuccess" && draft.outcome.kind === "prompt-reaction") {
+        return { ...draft, outcome: { ...draft.outcome, onSuccess: strVal } };
+      }
+      return draft;
+
+    case "grant-item":
+      if (field === "uuid") return { ...draft, uuid: strVal.trim() };
+      if (field === "minLevel") return { ...draft, minLevel: parseOptionalNumber(strVal) ?? undefined };
+      if (field === "maxLevel") return { ...draft, maxLevel: parseOptionalNumber(strVal) ?? undefined };
+      if (field === "trackAsBonusFeat") return { ...draft, trackAsBonusFeat: boolVal };
+      if (field === "onDeleteActions.grantee") {
+        return { ...draft, onDeleteActions: { ...draft.onDeleteActions, grantee: strVal } };
+      }
+      if (field === "onDeleteActions.granter") {
+        return { ...draft, onDeleteActions: { ...draft.onDeleteActions, granter: strVal } };
+      }
+      return draft;
+
+    case "choice-prompt":
+      if (field === "flag") return { ...draft, flag: slugifyOptionSegment(strVal) };
+      if (field === "prompt") return { ...draft, prompt: strVal };
+      if (field === "choiceQuery" && draft.choiceSource.kind === "query") {
+        return { ...draft, choiceSource: { ...draft.choiceSource, query: strVal } };
+      }
+      if (field === "adjustName") return { ...draft, adjustName: boolVal };
+      if (field === "rollOptionPrefix") return { ...draft, rollOptionPrefix: strVal.trim() || undefined };
+      if (field === "eitrGroupUpgrade") return { ...draft, eitrGroupUpgrade: boolVal };
+      return draft;
+
+    default:
+      return draft;
+  }
+}
 
 /**
  * Override and extend the core ItemSheet implementation to handle game system specific item types
@@ -112,6 +1199,27 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       createActiveEffect: this.#onCreateActiveEffect,
       deleteActiveEffect: this.#onDeleteActiveEffect,
 
+      // Guided Effects Tab (PF1e-Next)
+      toggleEffectPalette: this._onToggleEffectPalette,
+      addEffectCard: this._onAddEffectCard,
+      toggleEffectRow: this._onToggleEffectRow,
+      toggleEffectMute: this._onToggleEffectMute,
+      duplicateEffect: this._onDuplicateEffect,
+      deleteEffect: this._onDeleteEffect,
+      saveEffect: this._onSaveEffect,
+      discardEffectDraft: this._onDiscardEffectDraft,
+      setEffectValueMode: this._onSetEffectValueMode,
+      setEffectLevelSubMode: this._onSetEffectLevelSubMode,
+      addEffectBracketRow: this._onAddEffectBracketRow,
+      removeEffectBracketRow: this._onRemoveEffectBracketRow,
+      insertFormulaToken: this._onInsertFormulaToken,
+      toggleEffectChip: this._onToggleEffectChip,
+      setResistanceKind: this._onSetResistanceKind,
+      addEffectCondition: this._onAddEffectCondition,
+      removeEffectCondition: this._onRemoveEffectCondition,
+      editInForge: this._onEditInForge,
+      convertLegacyChanges: this._onConvertLegacyChanges,
+
       // Utility & Tools
       browse: this._onCompendiumBrowser,
       help: this._onHelpBrowser,
@@ -164,6 +1272,11 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     description: {
       scrollable: [".description-sections"],
     },
+    effects: {
+      template: "systems/pf1-next/templates/items/parts/item-effects.hbs",
+      scrollable: [""],
+      identified: true,
+    },
     changes: {
       template: "systems/pf1-next/templates/items/parts/item-changes.hbs",
       templates: [
@@ -197,6 +1310,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       tabs: [
         { id: "description", label: "PF1.Description" },
         { id: "details", label: "PF1.Details" },
+        { id: "effects", label: "Effects", identified: true },
         { id: "changes", label: "PF1.Changes.many", identified: true },
         { id: "links", label: "PF1.Links.Label" },
         { id: "advanced", label: "PF1.Advanced", identified: true },
@@ -209,6 +1323,30 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       ],
     },
   };
+
+  /**
+   * Whether this item type is eligible for the Guided Effects tab.
+   *
+   * @type {boolean}
+   */
+  get supportsEffectsTab() {
+    return isItemEligibleForEffectsTab(this.item);
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  _configureRenderParts(options) {
+    const parts = super._configureRenderParts(options);
+
+    if (!this.supportsEffectsTab) {
+      delete parts.effects;
+    }
+
+    return parts;
+  }
 
   /**
    * @override
@@ -235,10 +1373,25 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       case "primary": {
         config.initial = "description";
 
+        // Drop effects on ineligible item types (container, spellcasting, skill)
+        if (!this.supportsEffectsTab) {
+          config.tabs = config.tabs.filter((t) => t.id !== "effects");
+        }
+
         // Drop changes if item doesn't support them
         const hasChanges = "changes" in this.item.system.schema.fields;
         if (!hasChanges) {
-          config.tabs.findSplice((t) => t.id === "changes");
+          config.tabs = config.tabs.filter((t) => t.id !== "changes");
+        }
+
+        // Support optional initialTab option (e.g., from Quick Create)
+        const requestedInitial = this.options?.initialTab;
+        if (typeof requestedInitial === "string" && requestedInitial.length > 0) {
+          const tabExists = config.tabs.some((t) => t.id === requestedInitial);
+          const isForgeTarget = requestedInitial === "forge" && isItemForgeEligible(this.item);
+          if (tabExists || isForgeTarget) {
+            config.initial = requestedInitial;
+          }
         }
         break;
       }
@@ -492,6 +1645,9 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       case "sidebar":
         this._prepareSidebarContext(context, options);
         break;
+      case "effects":
+        this._prepareEffectsContext(context, options);
+        break;
       case "changes":
         this._prepareChangesContext(context, options);
         break;
@@ -658,6 +1814,1102 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     this._addSidebarFields(context);
     context.sidebarFields.sort((a, b) => a.sort - b.sort);
+  }
+
+  /**
+   * Get or lazily initialize per-sheet Effects Tab UI draft state.
+   *
+   * @protected
+   * @returns {object}
+   */
+  _getEffectsUiState() {
+    if (!this._effectsUiState) {
+      this._effectsUiState = {
+        paletteOpen: false,
+        expandedIndex: null,
+        draftsByIndex: new Map(),
+        errorsByIndex: new Map(),
+        rawJsonByIndex: new Map(),
+        legacyNotice: null,
+      };
+    }
+    return this._effectsUiState;
+  }
+
+  /**
+   * Prepare Guided Effects Tab Context (Phase 1B).
+   *
+   * @protected
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   * @param {object} options
+   */
+  _prepareEffectsContext(context, options) {
+    const item = this.item;
+    const state = this._getEffectsUiState();
+    const editable = this.isSafeEditable;
+    const isolated = !item.actor;
+    const isPassiveGated = isPassiveRulesGatedItem(item);
+    const canOpenForge = isItemForgeEligible(item);
+    const previewContext = buildItemPreviewContext(item);
+    const rules = getItemAuthoredRules(item);
+
+    // Clamp stale expandedIndex if rule list shrank externally
+    if (state.expandedIndex !== null && (state.expandedIndex < 0 || state.expandedIndex >= rules.length)) {
+      state.expandedIndex = null;
+    }
+
+    // Collect item-level ChoiceSet flags and RollOption toggles for cross-referencing
+    const itemChoiceFlags = [];
+    const itemToggleOptions = [];
+    for (const r of rules) {
+      if (r?.key === "ChoiceSet" && typeof r.flag === "string" && r.flag.trim()) {
+        itemChoiceFlags.push({
+          flag: r.flag.trim(),
+          token: `{choice:${r.flag.trim()}}`,
+          label: `Player's Choice (${r.flag.trim()})`,
+        });
+      }
+      if (r?.key === "RollOption" && typeof r.option === "string" && r.option.trim()) {
+        itemToggleOptions.push({
+          option: r.option.trim(),
+          label: (typeof r.label === "string" && r.label.trim()) ? r.label.trim() : r.option.trim(),
+        });
+      }
+    }
+
+    const damageTypeOptions = [
+      ...ENERGY_TYPES.map((e) => ({ value: e.value, label: e.label })),
+      ...itemChoiceFlags.map((c) => ({ value: c.token, label: c.label })),
+    ];
+
+    const rows = rules.map((rule, index) => {
+      const isFromForge = isForgeGeneratedRule(rule);
+      const bufferedDraft = state.draftsByIndex.get(index);
+      const draft = bufferedDraft ?? decompileRuleToEffectDraft(rule);
+      const isExpanded = !isFromForge && state.expandedIndex === index;
+      const summary = formatEffectPlainEnglish(draft, previewContext);
+      const errors = state.errorsByIndex.get(index) ?? [];
+      const railClass = getEffectRailClass(draft.cardKind, isFromForge);
+      const compiledPreview = compileEffectDraftToRule(draft);
+      const compiledJsonPreview = JSON.stringify(
+        compiledPreview.rule ?? rule,
+        null,
+        2,
+      );
+
+      // Build ValueSpec view helper for cards with structured values
+      const valSpec = getDraftValueSpec(draft);
+      const valueView = {
+        kind: valSpec.kind,
+        isFixed: valSpec.kind === "fixed",
+        isAbility: valSpec.kind === "ability",
+        isLevel: valSpec.kind === "level",
+        isCustomFormula: valSpec.kind === "custom-formula",
+        fixedValue: valSpec.kind === "fixed" ? valSpec.value : 1,
+        ability: valSpec.kind === "ability" ? valSpec.ability : "cha",
+        multiplier: valSpec.kind === "ability" ? String(valSpec.multiplier) : "1",
+        minFloor: valSpec.minFloor ?? "",
+        maxCap: valSpec.maxCap ?? "",
+        levelSource: valSpec.kind === "level" ? valSpec.source : "character",
+        isNamedClass: valSpec.kind === "level" && valSpec.source === "class",
+        classTag: valSpec.kind === "level" ? (valSpec.classTag ?? "") : "",
+        levelSubMode: valSpec.kind === "level" ? valSpec.subMode : "linear",
+        isLevelLinear: valSpec.kind === "level" && valSpec.subMode === "linear",
+        isLevelEveryN: valSpec.kind === "level" && valSpec.subMode === "every-n",
+        isLevelTable: valSpec.kind === "level" && valSpec.subMode === "table",
+        levelMultiplier: valSpec.kind === "level" && valSpec.subMode === "linear" ? String(valSpec.multiplier) : "1",
+        levelOffset: valSpec.kind === "level" && valSpec.subMode === "linear" ? (valSpec.offset ?? 0) : 0,
+        baseValue: valSpec.kind === "level" && valSpec.subMode === "every-n" ? valSpec.baseValue : 1,
+        stepValue: valSpec.kind === "level" && valSpec.subMode === "every-n" ? valSpec.stepValue : 1,
+        everyN: valSpec.kind === "level" && valSpec.subMode === "every-n" ? valSpec.everyN : 4,
+        indexing: valSpec.kind === "level" && valSpec.subMode === "every-n" ? valSpec.indexing : "one-based",
+        brackets: valSpec.kind === "level" && valSpec.subMode === "table"
+          ? valSpec.brackets.map((b, bIdx) => ({
+              index: bIdx,
+              start: b.start ?? "",
+              end: b.end ?? "",
+              value: b.value,
+            }))
+          : [],
+        formula: valSpec.kind === "custom-formula" ? valSpec.formula : "",
+        abilityOptions: ABILITY_OPTIONS.map((o) => ({
+          ...o,
+          selected: valSpec.kind === "ability" && valSpec.ability === o.value,
+        })),
+        multiplierOptions: ABILITY_MULTIPLIER_OPTIONS.map((o) => ({
+          ...o,
+          selected: valSpec.kind === "ability" && String(valSpec.multiplier) === o.value,
+        })),
+        levelSourceOptions: LEVEL_SOURCE_OPTIONS.map((o) => ({
+          ...o,
+          selected: valSpec.kind === "level" && valSpec.source === o.value,
+        })),
+        levelLinearMultOptions: LEVEL_LINEAR_MULT_OPTIONS.map((o) => ({
+          ...o,
+          selected: valSpec.kind === "level" && valSpec.subMode === "linear" && String(valSpec.multiplier) === o.value,
+        })),
+      };
+
+      // Save DC helper view for cards that support a Save DC
+      const saveRef = getDraftSaveRef(draft);
+      const saveView = {
+        enabled: Boolean(saveRef),
+        typeOptions: SAVE_TYPE_OPTIONS.map((o) => ({ ...o, selected: saveRef?.type === o.value })),
+        scalingOptions: SAVE_SCALING_OPTIONS.map((o) => ({ ...o, selected: saveRef?.dc?.scaling === o.value })),
+        abilityOptions: [
+          { value: "none", label: "None", selected: !saveRef?.dc?.ability },
+          ...ABILITY_OPTIONS.map((o) => ({ ...o, selected: saveRef?.dc?.ability === o.value })),
+        ],
+        isHalfClass: saveRef?.dc?.scaling === "half-class-level",
+        isFixedOrSpell: saveRef?.dc?.scaling === "fixed" || saveRef?.dc?.scaling === "spell-level",
+        isCustom: saveRef?.dc?.scaling === "custom",
+        classTag: saveRef?.dc?.classTag ?? "",
+        fixedBonus: saveRef?.dc?.fixedBonus ?? 0,
+        miscBonus: saveRef?.dc?.miscBonus ?? 0,
+        customFormula: saveRef?.dc?.customFormula ?? "",
+      };
+
+      // Condition clauses view
+      const conditionClauses = (draft.conditions?.clauses ?? []).map((clause, clauseIndex) => ({
+        clauseIndex,
+        kind: clause.kind,
+        isPreset: clause.kind === "preset",
+        isItemToggle: clause.kind === "item-toggle",
+        isTargetMarked: clause.kind === "target-marked",
+        isTargetChoice: clause.kind === "target-choice",
+        isSaveAgainst: clause.kind === "save-against",
+        isRawPredicate: clause.kind === "raw-predicate",
+        presetGroups: CONDITION_PRESET_GROUPS.map((g) => ({
+          label: g.label,
+          presets: g.presets.map((p) => ({
+            id: p.id,
+            label: p.label,
+            selected: clause.kind === "preset" && clause.presetId === p.id,
+          })),
+        })),
+        optionSlug: clause.kind === "item-toggle" ? clause.optionSlug : "",
+        isToggleOn: clause.kind === "item-toggle" && clause.state !== "off",
+        isToggleOff: clause.kind === "item-toggle" && clause.state === "off",
+        toggleOptions: itemToggleOptions.map((t) => ({
+          ...t,
+          selected: clause.kind === "item-toggle" && clause.optionSlug === t.option,
+        })),
+        markSlug: clause.kind === "target-marked" ? clause.markSlug : "",
+        choiceFlag: clause.kind === "target-choice" ? clause.choiceFlag : "",
+        choiceOptions: itemChoiceFlags.map((c) => ({
+          ...c,
+          selected: clause.kind === "target-choice" && clause.choiceFlag === c.flag,
+        })),
+        descriptor: clause.kind === "save-against" ? clause.descriptor : "",
+      }));
+
+      const primarySelector = Array.isArray(draft.selectors) && draft.selectors.length > 0 ? draft.selectors[0] : "";
+      const selectedBypass = new Set(draft.cardKind === "resistance-dr" ? draft.bypassTraits : []);
+      const selectedEnergies = new Set(draft.cardKind === "resistance-dr" ? draft.energyTypes : []);
+      const selectedConditions = new Set(draft.cardKind === "resistance-dr" ? draft.conditionOrTraitImmunities : []);
+
+      return {
+        index,
+        id: rule.id ?? `rule-${index}`,
+        cardKind: draft.cardKind,
+        railClass,
+        isFromForge,
+        canEdit: editable && !isFromForge,
+        canOpenForge: isFromForge && canOpenForge,
+        isExpanded,
+        ignored: Boolean(draft.ignored),
+        enabled: !draft.ignored,
+        hasDraftChanges: state.draftsByIndex.has(index),
+        sentence: summary.sentence,
+        badgeText: summary.badgeText,
+        isSymbolic: summary.isSymbolic,
+        warnings: summary.warnings,
+        hasWarnings: summary.warnings.length > 0,
+        errors,
+        hasErrors: errors.length > 0,
+        label: draft.label ?? "",
+        compiledJsonPreview,
+        rawJsonText: state.rawJsonByIndex.get(index) ?? JSON.stringify(draft.cardKind === "raw-rule" ? draft.rawRule : rule, null, 2),
+        valueView,
+        saveView,
+        conditions: {
+          hasClauses: conditionClauses.length > 0,
+          showCombinator: conditionClauses.length > 1,
+          isAnd: draft.conditions?.combinator !== "or",
+          isOr: draft.conditions?.combinator === "or",
+          rulesetAlways: (draft.conditions?.rulesetScope ?? "always") === "always",
+          ruleset1pp: draft.conditions?.rulesetScope === "paizo_1pp",
+          rulesetEitr: draft.conditions?.rulesetScope === "eitr_2021",
+          clauses: conditionClauses,
+        },
+        // Card kind discriminators for Handlebars
+        isBonus: draft.cardKind === "bonus",
+        isDamageDice: draft.cardKind === "damage-dice",
+        isResistanceDr: draft.cardKind === "resistance-dr",
+        isStatReplacement: draft.cardKind === "stat-replacement",
+        isToggleMode: draft.cardKind === "toggle-mode",
+        isActivatedPower: draft.cardKind === "activated-power",
+        isCriticalSpec: draft.cardKind === "critical-spec",
+        isAura: draft.cardKind === "aura",
+        isActionTrigger: draft.cardKind === "action-trigger",
+        isGrantItem: draft.cardKind === "grant-item",
+        isChoicePrompt: draft.cardKind === "choice-prompt",
+        isRawRule: draft.cardKind === "raw-rule",
+        // Card-specific precomputed option lists
+        targetGroups: TARGET_CATALOG_GROUPS.map((g) => ({
+          label: g.label,
+          entries: g.entries.map((e) => ({
+            selector: e.selector,
+            label: e.label,
+            selected: primarySelector === e.selector,
+          })),
+        })),
+        bonusTypeOptions: BONUS_TYPE_CATALOG.map((b) => ({
+          value: b.type,
+          label: b.label,
+          selected: draft.cardKind === "bonus" && draft.bonusType === b.type,
+        })),
+        damageSelectorOptions: DAMAGE_DICE_SELECTORS.map((s) => ({
+          ...s,
+          selected: primarySelector === s.value,
+        })),
+        dieSizeOptions: DIE_SIZE_OPTIONS.map((d) => ({
+          value: d,
+          label: d,
+          selected: draft.cardKind === "damage-dice" && draft.dieSize === d,
+        })),
+        damageTypeOptions: damageTypeOptions.map((dt) => ({
+          ...dt,
+          selected: draft.cardKind === "damage-dice" && draft.damageType === dt.value,
+        })),
+        damageCategoryOptions: DAMAGE_DICE_CATEGORIES.map((c) => ({
+          value: c.value,
+          label: c.label,
+          selected: draft.cardKind === "damage-dice" && draft.category === c.value,
+        })),
+        multiplyOnCrit: draft.cardKind === "damage-dice" ? Boolean(draft.multiplyOnCrit) : false,
+        resistanceKindOptions: RESISTANCE_KIND_OPTIONS.map((k) => ({
+          ...k,
+          active: draft.cardKind === "resistance-dr" && draft.kind === k.value,
+        })),
+        resistanceHasAmount: draft.cardKind === "resistance-dr" && ["dr", "energy-resistance", "hardness"].includes(draft.kind),
+        resistanceIsDr: draft.cardKind === "resistance-dr" && draft.kind === "dr",
+        resistanceNeedsEnergy: draft.cardKind === "resistance-dr" && ["energy-resistance", "immunity", "vulnerability"].includes(draft.kind),
+        resistanceIsImmunity: draft.cardKind === "resistance-dr" && draft.kind === "immunity",
+        bypassLogicNone: draft.cardKind === "resistance-dr" && draft.bypassLogic === "none",
+        bypassLogicOr: draft.cardKind === "resistance-dr" && draft.bypassLogic === "or",
+        bypassLogicAnd: draft.cardKind === "resistance-dr" && draft.bypassLogic === "and",
+        drBypassChips: DR_BYPASS_TRAITS.map((t) => ({
+          value: t.value,
+          label: t.label,
+          pressed: selectedBypass.has(t.value),
+        })),
+        energyChips: damageTypeOptions.map((e) => ({
+          value: e.value,
+          label: e.label,
+          pressed: selectedEnergies.has(e.value),
+        })),
+        conditionImmunityChips: COMMON_CONDITIONS.map((c) => ({
+          value: c.value,
+          label: c.label,
+          pressed: selectedConditions.has(c.value),
+        })),
+        statTargetOptions: STAT_REPLACEMENT_TARGETS.map((t) => ({
+          value: t.target,
+          label: t.label,
+          selected: draft.cardKind === "stat-replacement" && draft.target === t.target,
+        })),
+        replacesAbilityOptions: ABILITY_OPTIONS.map((o) => ({
+          ...o,
+          selected: draft.cardKind === "stat-replacement" && draft.replacesAbility === o.value,
+        })),
+        withAbilityOptions: ABILITY_OPTIONS.map((o) => ({
+          ...o,
+          selected: draft.cardKind === "stat-replacement" && draft.withAbility === o.value,
+        })),
+        statReplaceAlways: draft.cardKind === "stat-replacement" && draft.mode === "replace",
+        statReplaceIfHigher: draft.cardKind === "stat-replacement" && draft.mode === "replace-if-higher",
+        respectsArmorMaxDex: draft.cardKind === "stat-replacement" ? Boolean(draft.respectsArmorMaxDex) : false,
+        denyWhenFlatFooted: draft.cardKind === "stat-replacement" ? Boolean(draft.denyWhenFlatFooted) : false,
+        toggleOption: draft.cardKind === "toggle-mode" ? draft.option : "",
+        placementOptions: PLACEMENT_OPTIONS.map((o) => ({
+          ...o,
+          selected: draft.cardKind === "toggle-mode" && draft.placement === o.value,
+        })),
+        toggleActionCostOptions: TOGGLE_ACTION_COST_OPTIONS.map((o) => ({
+          ...o,
+          selected: draft.cardKind === "toggle-mode" && draft.actionCost === o.value,
+        })),
+        resourcePoolOptions: [
+          { value: "none", label: "No Resource Cost", selected: draft.cardKind === "toggle-mode" && !draft.resourceCost },
+          ...COMMON_RESOURCE_POOLS.map((p) => ({
+            ...p,
+            selected: draft.cardKind === "toggle-mode" && draft.resourceCost?.poolTag === p.value,
+          })),
+        ],
+        hasResourceCost: draft.cardKind === "toggle-mode" && Boolean(draft.resourceCost),
+        resourceAmount: draft.cardKind === "toggle-mode" ? (draft.resourceCost?.amount ?? 1) : 1,
+        resourcePerRound: draft.cardKind === "toggle-mode" && draft.resourceCost?.per === "round",
+        resourcePerUse: draft.cardKind === "toggle-mode" && draft.resourceCost?.per === "use",
+        resourcePerMinute: draft.cardKind === "toggle-mode" && draft.resourceCost?.per === "minute",
+        exclusiveGroup: draft.cardKind === "toggle-mode" ? (draft.metadata?.extraFields?.exclusiveGroup ?? "") : "",
+        blocksSpellcasting: draft.cardKind === "toggle-mode" ? Boolean(draft.metadata?.extraFields?.prohibitions?.blocksSpellcasting) : false,
+        isLinkInline: draft.cardKind === "activated-power" && draft.linkMode === "inline",
+        isLinkCompendium: draft.cardKind === "activated-power" && draft.linkMode === "compendium",
+        effectUuid: draft.cardKind === "activated-power" ? (draft.effectUuid ?? "") : "",
+        inlineEffectName: draft.cardKind === "activated-power" ? (draft.inlineEffect?.name ?? "") : "",
+        targetScopeOptions: TARGET_SCOPE_OPTIONS.map((o) => ({
+          ...o,
+          selected: draft.cardKind === "activated-power" && draft.targetScope === o.value,
+        })),
+        durationFormula: draft.cardKind === "activated-power" ? (draft.duration?.formula ?? "1") : "1",
+        durationUnitOptions: DURATION_UNIT_OPTIONS.map((o) => ({
+          ...o,
+          selected: draft.cardKind === "activated-power" && draft.duration?.units === o.value,
+        })),
+        activationActionOptions: ACTIVATION_ACTION_COST_OPTIONS.map((o) => ({
+          ...o,
+          selected: draft.cardKind === "activated-power" && (draft.activation?.actionCost ?? "standard") === o.value,
+        })),
+        usesModeAtWill: draft.cardKind === "activated-power" && draft.activation?.usesMode === "at-will",
+        usesModePerDay: draft.cardKind === "activated-power" && (draft.activation?.usesMode ?? "per-day") === "per-day",
+        usesModeCharges: draft.cardKind === "activated-power" && draft.activation?.usesMode === "charges",
+        usesMax: draft.cardKind === "activated-power" ? (draft.activation?.usesMax ?? 1) : 1,
+        critThreatNone: draft.cardKind === "critical-spec" && draft.threatExpansionMode === "none",
+        critThreatDouble: draft.cardKind === "critical-spec" && draft.threatExpansionMode === "double",
+        critThreatFlat: draft.cardKind === "critical-spec" && draft.threatExpansionMode === "flat",
+        flatThreatExpand: draft.cardKind === "critical-spec" ? (draft.flatThreatExpand ?? 1) : 1,
+        multiplierDelta: draft.cardKind === "critical-spec" ? (draft.multiplierDelta ?? "") : "",
+        onCritConditionOptions: [
+          { value: "none", label: "None", selected: draft.cardKind === "critical-spec" && !draft.onCritApplyCondition },
+          ...COMMON_CONDITIONS.map((c) => ({
+            ...c,
+            selected: draft.cardKind === "critical-spec" && draft.onCritApplyCondition?.conditionId === c.value,
+          })),
+        ],
+        hasOnCritCondition: draft.cardKind === "critical-spec" && Boolean(draft.onCritApplyCondition),
+        onCritDuration: draft.cardKind === "critical-spec" ? (draft.onCritApplyCondition?.duration ?? "1 round") : "1 round",
+        auraSlug: draft.cardKind === "aura" ? draft.slug : "",
+        auraShapeEmanation: draft.cardKind === "aura" && draft.shape !== "cone",
+        auraShapeCone: draft.cardKind === "aura" && draft.shape === "cone",
+        auraAffectsOptions: AURA_AFFECTS_OPTIONS.map((o) => ({
+          ...o,
+          selected: draft.cardKind === "aura" && draft.affects === o.value,
+        })),
+        auraPowerTypeOptions: AURA_POWER_TYPE_OPTIONS.map((o) => ({
+          ...o,
+          selected: draft.cardKind === "aura" && draft.powerType === o.value,
+        })),
+        requiresLineOfEffect: draft.cardKind === "aura" ? Boolean(draft.requiresLineOfEffect) : true,
+        suppressesMagic: draft.cardKind === "aura" ? Boolean(draft.suppressesMagic) : false,
+        triggerEventOptions: TRIGGER_EVENT_OPTIONS.map((o) => ({
+          ...o,
+          selected: draft.cardKind === "action-trigger" && draft.event === o.value,
+        })),
+        triggerActionOptions: TRIGGER_ACTION_COST_OPTIONS.map((o) => ({
+          ...o,
+          selected: draft.cardKind === "action-trigger" && draft.actionCost === o.value,
+        })),
+        triggerOutcomeOptions: TRIGGER_OUTCOME_KIND_OPTIONS.map((o) => ({
+          ...o,
+          selected: draft.cardKind === "action-trigger" && draft.outcome.kind === o.value,
+        })),
+        triggerOutcomeIsCondition: draft.cardKind === "action-trigger" && draft.outcome.kind === "apply-condition",
+        triggerOutcomeIsManeuver: draft.cardKind === "action-trigger" && draft.outcome.kind === "free-maneuver",
+        triggerOutcomeIsDamage: draft.cardKind === "action-trigger" && draft.outcome.kind === "apply-damage",
+        triggerOutcomeIsSaveDamage: draft.cardKind === "action-trigger" && draft.outcome.kind === "modify-save-damage",
+        triggerOutcomeIsReaction: draft.cardKind === "action-trigger" && draft.outcome.kind === "prompt-reaction",
+        triggerConditionOptions: COMMON_CONDITIONS.map((c) => ({
+          ...c,
+          selected: draft.cardKind === "action-trigger" && draft.outcome.kind === "apply-condition" && draft.outcome.conditionId === c.value,
+        })),
+        triggerDuration: draft.cardKind === "action-trigger" && draft.outcome.kind === "apply-condition" ? draft.outcome.duration : "1 round",
+        triggerManeuverOptions: MANEUVER_OPTIONS.map((m) => ({
+          ...m,
+          selected: draft.cardKind === "action-trigger" && draft.outcome.kind === "free-maneuver" && draft.outcome.maneuver === m.value,
+        })),
+        triggerDamageFormula: draft.cardKind === "action-trigger" && draft.outcome.kind === "apply-damage" ? draft.outcome.formula : "1d6",
+        triggerDamageTypeOptions: damageTypeOptions.map((dt) => ({
+          ...dt,
+          selected: draft.cardKind === "action-trigger" && draft.outcome.kind === "apply-damage" && draft.outcome.damageType === dt.value,
+        })),
+        triggerSaveMultiplier: draft.cardKind === "action-trigger" && draft.outcome.kind === "modify-save-damage" ? draft.outcome.onPassMultiplier : 0,
+        triggerPromptLabel: draft.cardKind === "action-trigger" && draft.outcome.kind === "prompt-reaction" ? draft.outcome.promptLabel : "",
+        triggerOnSuccess: draft.cardKind === "action-trigger" && draft.outcome.kind === "prompt-reaction" ? draft.outcome.onSuccess : "",
+        grantUuid: draft.cardKind === "grant-item" ? draft.uuid : "",
+        grantMinLevel: draft.cardKind === "grant-item" ? (draft.minLevel ?? "") : "",
+        grantMaxLevel: draft.cardKind === "grant-item" ? (draft.maxLevel ?? "") : "",
+        trackAsBonusFeat: draft.cardKind === "grant-item" ? Boolean(draft.trackAsBonusFeat) : false,
+        granteeDetach: draft.cardKind === "grant-item" && draft.onDeleteActions.grantee === "detach",
+        granteeCascade: draft.cardKind === "grant-item" && draft.onDeleteActions.grantee === "cascade",
+        granteeRestrict: draft.cardKind === "grant-item" && draft.onDeleteActions.grantee === "restrict",
+        granterCascade: draft.cardKind === "grant-item" && draft.onDeleteActions.granter === "cascade",
+        granterDetach: draft.cardKind === "grant-item" && draft.onDeleteActions.granter === "detach",
+        choiceFlag: draft.cardKind === "choice-prompt" ? draft.flag : "",
+        choicePrompt: draft.cardKind === "choice-prompt" ? draft.prompt : "",
+        choiceQueryOptions: CHOICE_SET_QUERY_CATALOG.map((q) => ({
+          ...q,
+          selected: draft.cardKind === "choice-prompt" && draft.choiceSource.kind === "query" && draft.choiceSource.query === q.value,
+        })),
+        choiceAdjustName: draft.cardKind === "choice-prompt" ? Boolean(draft.adjustName) : true,
+        choiceRollOptionPrefix: draft.cardKind === "choice-prompt" ? (draft.rollOptionPrefix ?? "") : "",
+        choiceEitrGroupUpgrade: draft.cardKind === "choice-prompt" ? Boolean(draft.eitrGroupUpgrade) : false,
+      };
+    });
+
+    const legacyChanges = collectItemLegacyChanges(item);
+    const paletteCards = EFFECT_PALETTE_CARDS.filter((card) => !isPassiveGated || card.allowedOnPassiveGated);
+    const showAbilityTypePicker = item.type === "feat";
+    const currentAbilityType = item.system?.abilityType || "na";
+
+    context.effectsTab = {
+      editable,
+      isolated,
+      isPassiveGated,
+      paletteOpen: editable && state.paletteOpen,
+      paletteCards,
+      rows,
+      hasRows: rows.length > 0,
+      formulaChips: FORMULA_VARIABLE_CHIPS,
+      showAbilityTypePicker,
+      abilityTypeOptions: ABILITY_TYPE_SELECT_OPTIONS.map((o) => ({
+        ...o,
+        selected: currentAbilityType === o.value,
+      })),
+      hasLegacyChanges: legacyChanges.length > 0,
+      legacyChangesCount: legacyChanges.length,
+      legacyChanges: legacyChanges.map((c) => ({
+        id: c.id,
+        target: c.target || "Unknown target",
+        type: c.type || "untyped",
+        formula: c.formula || "0",
+      })),
+      legacyNotice: state.legacyNotice,
+    };
+  }
+
+  /**
+   * Commit a validated rules array to `item.system.rules`, reconciling any superseded
+   * `flags["pf1-next"].rules` entries.
+   *
+   * @protected
+   * @param {object[]} nextRules
+   * @returns {Promise<unknown>}
+   */
+  async _commitEffectsRules(nextRules) {
+    if (!this.isSafeEditable) return null;
+    const updateData = buildEffectsRulesUpdatePayload(this.item, nextRules);
+    return this.item.update(updateData);
+  }
+
+  /**
+   * Read or lazily decompile the editable EffectDraft for a given row index.
+   *
+   * @protected
+   * @param {number} index
+   * @returns {object | null}
+   */
+  _getOrCreateEffectDraft(index) {
+    const state = this._getEffectsUiState();
+    const existing = state.draftsByIndex.get(index);
+    if (existing) return existing;
+    const rules = getItemAuthoredRules(this.item);
+    const rule = rules[index];
+    if (!rule || isForgeGeneratedRule(rule)) return null;
+    const draft = decompileRuleToEffectDraft(rule);
+    state.draftsByIndex.set(index, draft);
+    return draft;
+  }
+
+  /**
+   * Render only the Effects part cleanly (preserving expanded/draft state).
+   *
+   * @protected
+   */
+  _rerenderEffectsPart() {
+    if (typeof this.render === "function") {
+      this.render({ parts: ["effects"] });
+    }
+  }
+
+  /**
+   * Toggle the "+ Add Effect" categorized palette.
+   *
+   * @protected
+   * @this {ItemSheetPF}
+   */
+  static _onToggleEffectPalette(event, target) {
+    if (!this.isSafeEditable) return;
+    const state = this._getEffectsUiState();
+    state.paletteOpen = !state.paletteOpen;
+    this._rerenderEffectsPart();
+  }
+
+  /**
+   * Add a new Effect Card (or Player Choice Prompt) to `item.system.rules`.
+   *
+   * @protected
+   * @this {ItemSheetPF}
+   */
+  static async _onAddEffectCard(event, target) {
+    if (!this.isSafeEditable) return;
+    const cardKind = target?.dataset?.cardKind;
+    if (!cardKind) return;
+    if (isPassiveRulesGatedItem(this.item) && cardKind !== "activated-power") return;
+
+    const draft = createEmptyEffectDraft(cardKind);
+    const compiled = compileEffectDraftToRule(draft);
+    if (!compiled.valid || !compiled.rule) return;
+
+    const uniqueId = `eff-${foundry.utils.randomID()}`;
+    const nextRule = { ...compiled.rule, id: uniqueId };
+    const validated = validateRuleElement(nextRule);
+    if (!validated.valid || !validated.rule) return;
+
+    const rules = getItemAuthoredRules(this.item);
+    const nextRules = [...rules, validated.rule];
+
+    const state = this._getEffectsUiState();
+    state.paletteOpen = false;
+    state.expandedIndex = nextRules.length - 1;
+    state.draftsByIndex.delete(state.expandedIndex);
+    state.errorsByIndex.delete(state.expandedIndex);
+
+    await this._commitEffectsRules(nextRules);
+    this._rerenderEffectsPart();
+  }
+
+  /**
+   * Expand or collapse an effect card row.
+   *
+   * @protected
+   * @this {ItemSheetPF}
+   */
+  static _onToggleEffectRow(event, target) {
+    const index = Number(target?.dataset?.effectIndex);
+    if (!Number.isInteger(index) || index < 0) return;
+
+    const rules = getItemAuthoredRules(this.item);
+    const rule = rules[index];
+    if (!rule || isForgeGeneratedRule(rule)) return;
+
+    const state = this._getEffectsUiState();
+    state.expandedIndex = state.expandedIndex === index ? null : index;
+    this._rerenderEffectsPart();
+  }
+
+  /**
+   * Toggle `ignored: true/false` on an effect row via its accessible switch.
+   *
+   * @protected
+   * @this {ItemSheetPF}
+   */
+  static async _onToggleEffectMute(event, target) {
+    if (!this.isSafeEditable) return;
+    const index = Number(target?.dataset?.effectIndex);
+    if (!Number.isInteger(index) || index < 0) return;
+
+    const rules = getItemAuthoredRules(this.item);
+    const rule = rules[index];
+    if (!rule || isForgeGeneratedRule(rule)) return;
+
+    const nextIgnored = !rule.ignored;
+    const updatedRule = { ...rule, ignored: nextIgnored };
+    if (!nextIgnored) delete updatedRule.ignored;
+
+    const validated = validateRuleElement(updatedRule);
+    if (!validated.valid || !validated.rule) return;
+
+    const nextRules = [...rules];
+    nextRules[index] = validated.rule;
+
+    const state = this._getEffectsUiState();
+    const buffered = state.draftsByIndex.get(index);
+    if (buffered) {
+      state.draftsByIndex.set(index, { ...buffered, ignored: nextIgnored });
+    }
+
+    await this._commitEffectsRules(nextRules);
+    this._rerenderEffectsPart();
+  }
+
+  /**
+   * Duplicate an effect row (assigning a fresh unique rule ID).
+   *
+   * @protected
+   * @this {ItemSheetPF}
+   */
+  static async _onDuplicateEffect(event, target) {
+    if (!this.isSafeEditable) return;
+    const index = Number(target?.dataset?.effectIndex);
+    if (!Number.isInteger(index) || index < 0) return;
+
+    const rules = getItemAuthoredRules(this.item);
+    const rule = rules[index];
+    if (!rule || isForgeGeneratedRule(rule)) return;
+
+    const clone = structuredClone(rule);
+    clone.id = `eff-${foundry.utils.randomID()}`;
+    const validated = validateRuleElement(clone);
+    if (!validated.valid || !validated.rule) return;
+
+    const nextRules = [...rules];
+    nextRules.splice(index + 1, 0, validated.rule);
+
+    const state = this._getEffectsUiState();
+    state.draftsByIndex.clear();
+    state.errorsByIndex.clear();
+    state.rawJsonByIndex.clear();
+    state.expandedIndex = index + 1;
+
+    await this._commitEffectsRules(nextRules);
+    this._rerenderEffectsPart();
+  }
+
+  /**
+   * Delete an effect row from `system.rules`.
+   *
+   * @protected
+   * @this {ItemSheetPF}
+   */
+  static async _onDeleteEffect(event, target) {
+    if (!this.isSafeEditable) return;
+    const index = Number(target?.dataset?.effectIndex);
+    if (!Number.isInteger(index) || index < 0) return;
+
+    const rules = getItemAuthoredRules(this.item);
+    const rule = rules[index];
+    if (!rule || isForgeGeneratedRule(rule)) return;
+
+    const nextRules = rules.filter((_, i) => i !== index);
+    const state = this._getEffectsUiState();
+    state.draftsByIndex.clear();
+    state.errorsByIndex.clear();
+    state.rawJsonByIndex.clear();
+    if (state.expandedIndex === index) state.expandedIndex = null;
+    else if (state.expandedIndex !== null && state.expandedIndex > index) state.expandedIndex -= 1;
+
+    await this._commitEffectsRules(nextRules);
+    this._rerenderEffectsPart();
+  }
+
+  /**
+   * Validate and commit a buffered nameless draft to `item.system.rules`.
+   *
+   * @protected
+   * @this {ItemSheetPF}
+   */
+  static async _onSaveEffect(event, target) {
+    if (!this.isSafeEditable) return;
+    const index = Number(target?.dataset?.effectIndex);
+    if (!Number.isInteger(index) || index < 0) return;
+
+    const rules = getItemAuthoredRules(this.item);
+    const currentRule = rules[index];
+    if (!currentRule || isForgeGeneratedRule(currentRule)) return;
+
+    const state = this._getEffectsUiState();
+    const draft = this._getOrCreateEffectDraft(index);
+    if (!draft) return;
+
+    let validatedRule = null;
+    let errors = [];
+
+    if (draft.cardKind === "raw-rule") {
+      const rawText = state.rawJsonByIndex.get(index);
+      if (typeof rawText === "string") {
+        try {
+          const parsed = JSON.parse(rawText);
+          const check = validateRuleElement(parsed);
+          if (check.valid && check.rule) {
+            validatedRule = check.rule;
+          }
+          else {
+            errors = check.errors.length > 0 ? [...check.errors] : ["Invalid Rule Element JSON."];
+          }
+        }
+        catch (err) {
+          errors = [`Invalid JSON syntax: ${err.message}`];
+        }
+      }
+      else {
+        const check = validateRuleElement(draft.rawRule);
+        if (check.valid && check.rule) validatedRule = check.rule;
+        else errors = [...check.errors];
+      }
+    }
+    else {
+      const compiled = compileEffectDraftToRule(draft);
+      if (!compiled.valid || !compiled.rule) {
+        errors = compiled.errors.length > 0 ? [...compiled.errors] : ["Effect configuration is invalid."];
+      }
+      else {
+        const check = validateRuleElement(compiled.rule);
+        if (check.valid && check.rule) {
+          validatedRule = check.rule;
+        }
+        else {
+          errors = check.errors.length > 0 ? [...check.errors] : ["Effect failed Rule Element validation."];
+        }
+      }
+    }
+
+    if (errors.length > 0 || !validatedRule) {
+      state.errorsByIndex.set(index, errors);
+      this._rerenderEffectsPart();
+      return;
+    }
+
+    const nextRules = [...rules];
+    nextRules[index] = validatedRule;
+
+    state.draftsByIndex.delete(index);
+    state.errorsByIndex.delete(index);
+    state.rawJsonByIndex.delete(index);
+    state.expandedIndex = null;
+
+    await this._commitEffectsRules(nextRules);
+    this._rerenderEffectsPart();
+  }
+
+  /**
+   * Discard unsaved draft edits for an effect row and collapse it.
+   *
+   * @protected
+   * @this {ItemSheetPF}
+   */
+  static _onDiscardEffectDraft(event, target) {
+    const index = Number(target?.dataset?.effectIndex);
+    if (!Number.isInteger(index) || index < 0) return;
+
+    const state = this._getEffectsUiState();
+    state.draftsByIndex.delete(index);
+    state.errorsByIndex.delete(index);
+    state.rawJsonByIndex.delete(index);
+    if (state.expandedIndex === index) state.expandedIndex = null;
+    this._rerenderEffectsPart();
+  }
+
+  /**
+   * Switch structured ValueSpec mode (`fixed`, `ability`, `level`, `custom-formula`).
+   *
+   * @protected
+   * @this {ItemSheetPF}
+   */
+  static _onSetEffectValueMode(event, target) {
+    if (!this.isSafeEditable) return;
+    const index = Number(target?.dataset?.effectIndex);
+    const mode = target?.dataset?.valueMode;
+    if (!Number.isInteger(index) || index < 0 || !mode) return;
+
+    const draft = this._getOrCreateEffectDraft(index);
+    if (!draft) return;
+
+    const state = this._getEffectsUiState();
+    const nextDraft = setDraftValueSpec(draft, buildDefaultValueSpecForMode(mode));
+    state.draftsByIndex.set(index, nextDraft);
+    state.errorsByIndex.delete(index);
+    this._rerenderEffectsPart();
+  }
+
+  /**
+   * Switch Level scaling sub-mode (`linear`, `every-n`, `table`).
+   *
+   * @protected
+   * @this {ItemSheetPF}
+   */
+  static _onSetEffectLevelSubMode(event, target) {
+    if (!this.isSafeEditable) return;
+    const index = Number(target?.dataset?.effectIndex);
+    const subMode = target?.dataset?.levelSubMode;
+    if (!Number.isInteger(index) || index < 0 || !subMode) return;
+
+    const draft = this._getOrCreateEffectDraft(index);
+    if (!draft) return;
+
+    const currentVal = getDraftValueSpec(draft);
+    const source = currentVal.kind === "level" ? currentVal.source : "character";
+    const classTag = currentVal.kind === "level" ? currentVal.classTag : undefined;
+
+    let nextVal;
+    if (subMode === "every-n") {
+      nextVal = { kind: "level", source, ...(classTag ? { classTag } : {}), subMode: "every-n", baseValue: 1, stepValue: 1, everyN: 4, indexing: "one-based" };
+    }
+    else if (subMode === "table") {
+      nextVal = {
+        kind: "level",
+        source,
+        ...(classTag ? { classTag } : {}),
+        subMode: "table",
+        brackets: [
+          { start: 1, end: 4, value: 1 },
+          { start: 5, end: 10, value: 2 },
+          { start: 11, value: 3 },
+        ],
+      };
+    }
+    else {
+      nextVal = { kind: "level", source, ...(classTag ? { classTag } : {}), subMode: "linear", multiplier: 1, offset: 0 };
+    }
+
+    const state = this._getEffectsUiState();
+    state.draftsByIndex.set(index, setDraftValueSpec(draft, nextVal));
+    state.errorsByIndex.delete(index);
+    this._rerenderEffectsPart();
+  }
+
+  /**
+   * Add a row to the Level Breakpoint Table.
+   *
+   * @protected
+   * @this {ItemSheetPF}
+   */
+  static _onAddEffectBracketRow(event, target) {
+    if (!this.isSafeEditable) return;
+    const index = Number(target?.dataset?.effectIndex);
+    if (!Number.isInteger(index) || index < 0) return;
+
+    const draft = this._getOrCreateEffectDraft(index);
+    if (!draft) return;
+    const val = getDraftValueSpec(draft);
+    if (val.kind !== "level" || val.subMode !== "table") return;
+
+    const last = val.brackets.at(-1);
+    const nextStart = (last?.end ?? last?.start ?? 0) + 1;
+    const nextValue = (last?.value ?? 0) + 1;
+    const nextBrackets = [...val.brackets, { start: nextStart, value: nextValue }];
+
+    const state = this._getEffectsUiState();
+    state.draftsByIndex.set(index, setDraftValueSpec(draft, { ...val, brackets: nextBrackets }));
+    this._rerenderEffectsPart();
+  }
+
+  /**
+   * Remove a row from the Level Breakpoint Table.
+   *
+   * @protected
+   * @this {ItemSheetPF}
+   */
+  static _onRemoveEffectBracketRow(event, target) {
+    if (!this.isSafeEditable) return;
+    const index = Number(target?.dataset?.effectIndex);
+    const bracketIndex = Number(target?.dataset?.bracketIndex);
+    if (!Number.isInteger(index) || !Number.isInteger(bracketIndex)) return;
+
+    const draft = this._getOrCreateEffectDraft(index);
+    if (!draft) return;
+    const val = getDraftValueSpec(draft);
+    if (val.kind !== "level" || val.subMode !== "table" || val.brackets.length <= 1) return;
+
+    const nextBrackets = val.brackets.filter((_, i) => i !== bracketIndex);
+    const state = this._getEffectsUiState();
+    state.draftsByIndex.set(index, setDraftValueSpec(draft, { ...val, brackets: nextBrackets }));
+    this._rerenderEffectsPart();
+  }
+
+  /**
+   * Append a clickable semantic variable chip token to a Custom Formula draft.
+   *
+   * @protected
+   * @this {ItemSheetPF}
+   */
+  static _onInsertFormulaToken(event, target) {
+    if (!this.isSafeEditable) return;
+    const index = Number(target?.dataset?.effectIndex);
+    const token = target?.dataset?.formulaToken;
+    if (!Number.isInteger(index) || !token) return;
+
+    const draft = this._getOrCreateEffectDraft(index);
+    if (!draft) return;
+
+    const val = getDraftValueSpec(draft);
+    const existing = val.kind === "custom-formula" ? String(val.formula ?? "").trim() : "";
+    const nextFormula = existing ? `${existing} + ${token}` : token;
+
+    const state = this._getEffectsUiState();
+    state.draftsByIndex.set(index, setDraftValueSpec(draft, {
+      kind: "custom-formula",
+      formula: nextFormula,
+      minFloor: val.kind === "custom-formula" ? val.minFloor : null,
+      maxCap: val.kind === "custom-formula" ? val.maxCap : null,
+    }));
+    state.errorsByIndex.delete(index);
+    this._rerenderEffectsPart();
+  }
+
+  /**
+   * Toggle a chip in multi-select chip groups (DR bypass, energy types, condition immunities).
+   *
+   * @protected
+   * @this {ItemSheetPF}
+   */
+  static _onToggleEffectChip(event, target) {
+    if (!this.isSafeEditable) return;
+    const index = Number(target?.dataset?.effectIndex);
+    const chipGroup = target?.dataset?.chipGroup;
+    const chipValue = target?.dataset?.chipValue;
+    if (!Number.isInteger(index) || !chipGroup || !chipValue) return;
+
+    const draft = this._getOrCreateEffectDraft(index);
+    if (!draft || draft.cardKind !== "resistance-dr") return;
+
+    const toggleList = (list) => (list.includes(chipValue) ? list.filter((v) => v !== chipValue) : [...list, chipValue]);
+
+    let nextDraft = draft;
+    switch (chipGroup) {
+      case "bypassTraits":
+        nextDraft = { ...draft, bypassTraits: toggleList(draft.bypassTraits) };
+
+        break;
+      case "energyTypes":
+        nextDraft = { ...draft, energyTypes: toggleList(draft.energyTypes) };
+
+        break;
+      case "conditionOrTraitImmunities":
+        nextDraft = { ...draft, conditionOrTraitImmunities: toggleList(draft.conditionOrTraitImmunities) };
+
+        break;
+    // No default
+    }
+
+    const state = this._getEffectsUiState();
+    state.draftsByIndex.set(index, nextDraft);
+    state.errorsByIndex.delete(index);
+    this._rerenderEffectsPart();
+  }
+
+  /**
+   * Switch `ResistanceDR` kind (`dr`, `energy-resistance`, `immunity`, `vulnerability`, `hardness`).
+   *
+   * @protected
+   * @this {ItemSheetPF}
+   */
+  static _onSetResistanceKind(event, target) {
+    if (!this.isSafeEditable) return;
+    const index = Number(target?.dataset?.effectIndex);
+    const resistanceKind = target?.dataset?.resistanceKind;
+    if (!Number.isInteger(index) || !resistanceKind) return;
+
+    const draft = this._getOrCreateEffectDraft(index);
+    if (!draft || draft.cardKind !== "resistance-dr") return;
+
+    const needsValue = ["dr", "energy-resistance", "hardness"].includes(resistanceKind);
+    const nextDraft = {
+      ...draft,
+      kind: resistanceKind,
+      value: needsValue ? (draft.value ?? { kind: "fixed", value: 5 }) : null,
+      energyTypes: ["energy-resistance", "vulnerability"].includes(resistanceKind) && draft.energyTypes.length === 0
+        ? ["fire"]
+        : draft.energyTypes,
+    };
+
+    const state = this._getEffectsUiState();
+    state.draftsByIndex.set(index, nextDraft);
+    state.errorsByIndex.delete(index);
+    this._rerenderEffectsPart();
+  }
+
+  /**
+   * Add a condition clause to an effect draft.
+   *
+   * @protected
+   * @this {ItemSheetPF}
+   */
+  static _onAddEffectCondition(event, target) {
+    if (!this.isSafeEditable) return;
+    const index = Number(target?.dataset?.effectIndex);
+    if (!Number.isInteger(index)) return;
+
+    const draft = this._getOrCreateEffectDraft(index);
+    if (!draft) return;
+
+    const rules = getItemAuthoredRules(this.item);
+    const toggleRule = rules.find((r) => r?.key === "RollOption" && typeof r.option === "string" && r.option.trim());
+    const newClause = toggleRule
+      ? { kind: "item-toggle", optionSlug: toggleRule.option, state: "on", label: toggleRule.label }
+      : { kind: "preset", presetId: "state-flanking" };
+
+    const nextDraft = {
+      ...draft,
+      conditions: {
+        ...draft.conditions,
+        clauses: [...draft.conditions.clauses, newClause],
+      },
+    };
+
+    const state = this._getEffectsUiState();
+    state.draftsByIndex.set(index, nextDraft);
+    this._rerenderEffectsPart();
+  }
+
+  /**
+   * Remove a condition clause from an effect draft.
+   *
+   * @protected
+   * @this {ItemSheetPF}
+   */
+  static _onRemoveEffectCondition(event, target) {
+    if (!this.isSafeEditable) return;
+    const index = Number(target?.dataset?.effectIndex);
+    const clauseIndex = Number(target?.dataset?.clauseIndex);
+    if (!Number.isInteger(index) || !Number.isInteger(clauseIndex)) return;
+
+    const draft = this._getOrCreateEffectDraft(index);
+    if (!draft) return;
+
+    const nextClauses = draft.conditions.clauses.filter((_, i) => i !== clauseIndex);
+    const nextDraft = {
+      ...draft,
+      conditions: { ...draft.conditions, clauses: nextClauses },
+    };
+
+    const state = this._getEffectsUiState();
+    state.draftsByIndex.set(index, nextDraft);
+    this._rerenderEffectsPart();
+  }
+
+  /**
+   * Jump from a read-only `From Forge` row to the Magic Item Forge tab.
+   *
+   * @protected
+   * @this {ItemSheetPF}
+   */
+  static _onEditInForge(event, target) {
+    if (!isItemForgeEligible(this.item)) return;
+    this.changeTab("forge", "primary");
+  }
+
+  /**
+   * Atomically convert legacy `system.changes` into validated `system.rules`,
+   * deleting converted change IDs and snapshotting `flags["pf1-next"].legacyBackup`.
+   *
+   * @protected
+   * @this {ItemSheetPF}
+   */
+  static async _onConvertLegacyChanges(event, target) {
+    if (!this.isSafeEditable) return;
+
+    const legacyChanges = collectItemLegacyChanges(this.item);
+    if (legacyChanges.length === 0) return;
+
+    const { conversion, updateData } = buildLegacyConversionUpdatePayload(this.item);
+    if (conversion.convertedChangeIds.length === 0) {
+      const state = this._getEffectsUiState();
+      state.legacyNotice = conversion.warnings.join(" ") || "No legacy changes could be converted automatically.";
+      this._rerenderEffectsPart();
+      return;
+    }
+
+    const state = this._getEffectsUiState();
+    state.draftsByIndex.clear();
+    state.errorsByIndex.clear();
+    state.rawJsonByIndex.clear();
+    state.legacyNotice = conversion.remainingLegacyChanges.length > 0
+      ? `Converted ${conversion.convertedChangeIds.length} change(s); ${conversion.remainingLegacyChanges.length} kept in Legacy Changes.`
+      : null;
+
+    await this.item.update(updateData);
+    this._rerenderEffectsPart();
   }
 
   /**
@@ -1238,7 +3490,63 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @returns {boolean} - True if the change was handled, false otherwise.
    */
   async _onChange(event, target) {
-    return false;
+    const effectField = target?.dataset?.effectField;
+    if (!effectField) return false;
+
+    if (!this.isSafeEditable) return true;
+
+    // Toolbar ability type selector for feat items
+    if (effectField === "item.abilityType") {
+      await this.item.update({ "system.abilityType": target.value || "na" });
+      return true;
+    }
+
+    const index = Number(target.dataset.effectIndex);
+    if (!Number.isInteger(index) || index < 0) return true;
+
+    const state = this._getEffectsUiState();
+
+    // Raw JSON textarea editing
+    if (effectField === "rawJson") {
+      state.rawJsonByIndex.set(index, target.value);
+      state.errorsByIndex.delete(index);
+      return true;
+    }
+
+    const draft = this._getOrCreateEffectDraft(index);
+    if (!draft) return true;
+
+    const rawValue = target.type === "checkbox" ? target.checked : target.value;
+    const rules = getItemAuthoredRules(this.item);
+    const defaultToggle = rules.find((r) => r?.key === "RollOption" && typeof r.option === "string");
+    const defaultChoice = rules.find((r) => r?.key === "ChoiceSet" && typeof r.flag === "string");
+
+    const nextDraft = applyEffectDraftFieldMutation(draft, effectField, rawValue, {
+      checked: target.type === "checkbox" ? target.checked : undefined,
+      bracketIndex: target.dataset.bracketIndex,
+      clauseIndex: target.dataset.clauseIndex,
+      defaultToggleSlug: defaultToggle?.option,
+      defaultChoiceFlag: defaultChoice?.flag,
+    });
+
+    state.draftsByIndex.set(index, nextDraft);
+
+    // Live formula syntax validation on custom formula input
+    if (effectField === "value.formula") {
+      const check = validateFormulaSyntax(String(rawValue ?? ""));
+      if (check.valid) {
+        state.errorsByIndex.delete(index);
+      }
+      else {
+        state.errorsByIndex.set(index, [check.error || "Invalid formula syntax."]);
+      }
+    }
+    else {
+      state.errorsByIndex.delete(index);
+    }
+
+    this._rerenderEffectsPart();
+    return true;
   }
 
   /** Pending events */

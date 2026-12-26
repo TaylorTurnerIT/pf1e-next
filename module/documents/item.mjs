@@ -1,5 +1,647 @@
 import { RollPF } from "@dice/roll.mjs";
 import { ActionUse } from "@components/action-use.mjs";
+import {
+  evaluateChoiceSet,
+  evaluateGrantItem,
+  evaluatePredicates,
+  mergeDeduplicatedItemRules,
+} from "@root/rules/index.ts";
+import { CANONICAL_CREATURE_TYPE_OPTIONS } from "@root/rules/elements/choice-set.ts";
+import { normalizeGrantUuid } from "@root/rules/elements/grant-item.ts";
+
+/* Modified by PF1e-Next (2026-12-25): wired GrantItem and ChoiceSet CRUD lifecycle hooks
+ * (`_onCreateOperation`, `_preDeleteOperation`, `_onDeleteOperation`) and exported pure testable helpers. */
+
+const CHOICE_SET_QUERY_OPTION_MAP = Object.freeze({
+  "energy-types": Object.freeze([
+    { value: "acid", label: "Acid" },
+    { value: "cold", label: "Cold" },
+    { value: "electricity", label: "Electricity" },
+    { value: "fire", label: "Fire" },
+    { value: "sonic", label: "Sonic" },
+  ]),
+  "spell-schools": Object.freeze([
+    { value: "abjuration", label: "Abjuration" },
+    { value: "conjuration", label: "Conjuration" },
+    { value: "divination", label: "Divination" },
+    { value: "enchantment", label: "Enchantment" },
+    { value: "evocation", label: "Evocation" },
+    { value: "illusion", label: "Illusion" },
+    { value: "necromancy", label: "Necromancy" },
+    { value: "transmutation", label: "Transmutation" },
+  ]),
+  "weapon-groups": Object.freeze([
+    { value: "axes", label: "Axes" },
+    { value: "blades_heavy", label: "Blades, Heavy" },
+    { value: "blades_light", label: "Blades, Light" },
+    { value: "bows", label: "Bows" },
+    { value: "close", label: "Close" },
+    { value: "crossbows", label: "Crossbows" },
+    { value: "double", label: "Double" },
+    { value: "firearms", label: "Firearms" },
+    { value: "flails", label: "Flails" },
+    { value: "hammers", label: "Hammers" },
+    { value: "monk", label: "Monk" },
+    { value: "natural", label: "Natural" },
+    { value: "polearms", label: "Polearms" },
+    { value: "spears", label: "Spears" },
+    { value: "thrown", label: "Thrown" },
+  ]),
+  "creature-types": CANONICAL_CREATURE_TYPE_OPTIONS,
+  skills: Object.freeze([
+    { value: "acrobatics", label: "Acrobatics" },
+    { value: "appraise", label: "Appraise" },
+    { value: "bluff", label: "Bluff" },
+    { value: "climb", label: "Climb" },
+    { value: "diplomacy", label: "Diplomacy" },
+    { value: "disable_device", label: "Disable Device" },
+    { value: "disguise", label: "Disguise" },
+    { value: "escape_artist", label: "Escape Artist" },
+    { value: "fly", label: "Fly" },
+    { value: "handle_animal", label: "Handle Animal" },
+    { value: "heal", label: "Heal" },
+    { value: "intimidate", label: "Intimidate" },
+    { value: "knowledge_arcana", label: "Knowledge (Arcana)" },
+    { value: "knowledge_dungeoneering", label: "Knowledge (Dungeoneering)" },
+    { value: "knowledge_local", label: "Knowledge (Local)" },
+    { value: "knowledge_nature", label: "Knowledge (Nature)" },
+    { value: "knowledge_planes", label: "Knowledge (Planes)" },
+    { value: "knowledge_religion", label: "Knowledge (Religion)" },
+    { value: "linguistics", label: "Linguistics" },
+    { value: "perception", label: "Perception" },
+    { value: "ride", label: "Ride" },
+    { value: "sense_motive", label: "Sense Motive" },
+    { value: "sleight_of_hand", label: "Sleight of Hand" },
+    { value: "spellcraft", label: "Spellcraft" },
+    { value: "stealth", label: "Stealth" },
+    { value: "survival", label: "Survival" },
+    { value: "swim", label: "Swim" },
+    { value: "use_magic_device", label: "Use Magic Device" },
+  ]),
+  weapons: Object.freeze([
+    { value: "dagger", label: "Dagger" },
+    { value: "greatsword", label: "Greatsword" },
+    { value: "longbow", label: "Longbow" },
+    { value: "longsword", label: "Longsword" },
+    { value: "rapier", label: "Rapier" },
+    { value: "scimitar", label: "Scimitar" },
+    { value: "shortbow", label: "Shortbow" },
+    { value: "shortsword", label: "Shortsword" },
+    { value: "spear", label: "Spear" },
+    { value: "unarmed_strike", label: "Unarmed Strike" },
+  ]),
+});
+
+function escapeChoiceHtml(raw) {
+  return String(raw ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function resolveLifecycleRulesetVariant(explicitVariant) {
+  if (explicitVariant === "eitr_2021" || explicitVariant === "paizo_1pp") return explicitVariant;
+  try {
+    const val = globalThis.game?.settings?.get?.("pf1-next", "rulesetVariant");
+    if (val === "eitr_2021" || val === "paizo_1pp") return val;
+  }
+  catch {
+    // Setting not registered in headless environment
+  }
+  return "paizo_1pp";
+}
+
+function getItemCanonicalSourceUuid(item) {
+  const pf1Next = item?.flags?.["pf1-next"];
+  const core = item?.flags?.core;
+  const raw = (typeof pf1Next?.grantSourceUuid === "string" && pf1Next.grantSourceUuid)
+    || (typeof item?._stats?.compendiumSource === "string" && item._stats.compendiumSource)
+    || (typeof pf1Next?.sourceUuid === "string" && pf1Next.sourceUuid)
+    || (typeof core?.sourceId === "string" && core.sourceId)
+    || (typeof item?.uuid === "string" && item.uuid)
+    || "";
+  return normalizeGrantUuid(raw);
+}
+
+function getGrantParentId(item) {
+  const pf1Next = item?.flags?.["pf1-next"];
+  if (!pf1Next || typeof pf1Next !== "object") return null;
+  if (typeof pf1Next.grantedBy === "string" && pf1Next.grantedBy.trim()) return pf1Next.grantedBy.trim();
+  if (typeof pf1Next.grantedByItemId === "string" && pf1Next.grantedByItemId.trim()) return pf1Next.grantedByItemId.trim();
+  return null;
+}
+
+/**
+ * Returns true when Rule Element CRUD automation (`GrantItem` / `ChoiceSet`) should be skipped
+ * (e.g., during character-builder batches, migrations, or `_pf1NoSupplements` operations).
+ *
+ * @param {object} [operation]
+ * @param {object|null} [actor]
+ * @returns {boolean}
+ */
+export function isRuleLifecycleSuppressed(operation = {}, actor = null) {
+  return (
+    operation?._pf1NoSupplements === true
+    || operation?._pf1SkipRuleGrants === true
+    || operation?.pf1NextSkipRuleLifecycle === true
+    || operation?.pf1BuilderBatch === true
+    || operation?._pf1BuilderBatch === true
+    || operation?.pf1?.action === "migration"
+    || operation?.pf1?.action === "builder-batch"
+    || operation?.pf1?.builderBatch === true
+    || actor?.flags?.["pf1-next"]?.builderBatchActive === true
+  );
+}
+
+/**
+ * Resolve selectable `{ value, label }` options for a `ChoiceSet` rule under the active ruleset variant.
+ *
+ * @param {object} rule
+ * @param {"paizo_1pp"|"eitr_2021"} [rulesetVariant="paizo_1pp"]
+ * @param {{ options: Set<string>, values: Map<string, number|string> }} [rollContext]
+ * @returns {Array<{ value: string, label: string }>}
+ */
+export function resolveChoiceSetPromptOptions(
+  rule,
+  rulesetVariant = "paizo_1pp",
+  rollContext = null,
+) {
+  if (!rule || rule.key !== "ChoiceSet") return [];
+  const effectiveContext = rollContext ?? { options: new Set(), values: new Map() };
+  if (Array.isArray(rule.choices)) {
+    return rule.choices
+      .filter((c) => c && typeof c.value === "string" && evaluatePredicates(c.predicate, effectiveContext))
+      .map((c) => ({ value: c.value.trim(), label: String(c.label ?? c.value).trim() }));
+  }
+  if (rule.choices && typeof rule.choices === "object" && typeof rule.choices.query === "string") {
+    let query = rule.choices.query;
+    if (rulesetVariant === "eitr_2021" && rule.eitrGroupUpgrade && query === "weapons") {
+      query = "weapon-groups";
+    }
+    const preset = CHOICE_SET_QUERY_OPTION_MAP[query];
+    return preset ? preset.map((c) => ({ value: c.value, label: c.label })) : [];
+  }
+  return [];
+}
+
+async function promptChoiceWithDialogV2({ item, rule, choices }) {
+  const DialogV2 = globalThis.foundry?.applications?.api?.DialogV2;
+  if (typeof DialogV2?.prompt !== "function" || typeof document === "undefined") {
+    return null;
+  }
+  const optionsHtml = choices
+    .map((c) => `<option value="${escapeChoiceHtml(c.value)}">${escapeChoiceHtml(c.label)}</option>`)
+    .join("");
+  const content = `<div class="form-group"><label>${escapeChoiceHtml(rule.prompt ?? item?.name ?? "Choose an option")}</label><select name="choiceValue">${optionsHtml}</select></div>`;
+  try {
+    const selected = await DialogV2.prompt({
+      window: { title: String(item?.name ?? "Select Option") },
+      content,
+      ok: {
+        label: "Confirm",
+        callback: (_event, button) => button?.form?.elements?.choiceValue?.value ?? null,
+      },
+      rejectClose: false,
+    });
+    return typeof selected === "string" && selected.trim() ? selected.trim() : null;
+  }
+  catch {
+    return null;
+  }
+}
+
+/**
+ * Resolve unresolved `ChoiceSet` rules when embedded items are added to an actor.
+ * Never prompts for world/compendium items, preselected choices, builder batches,
+ * or non-interactive/headless environments without an explicit `promptChoice` callback.
+ *
+ * @param {Array<object>} documents
+ * @param {object|null} actor
+ * @param {object} [options]
+ * @returns {Promise<{ resolved: Array<object>, skipped: Array<object>, choicesByItemId: Map<string, Record<string, string>> }>}
+ */
+export async function processChoiceSetRulesOnCreate(documents, actor, options = {}) {
+  const resolved = [];
+  const skipped = [];
+  const choicesByItemId = new Map();
+
+  if (!actor || typeof actor !== "object") {
+    return { resolved, skipped, choicesByItemId };
+  }
+  if (isRuleLifecycleSuppressed(options.operation, actor)) {
+    return { resolved, skipped, choicesByItemId };
+  }
+
+  const rulesetVariant = resolveLifecycleRulesetVariant(options.rulesetVariant);
+  const rollContext = options.rollContext ?? { options: new Set(), values: new Map() };
+  const promptChoiceFn = typeof options.promptChoice === "function"
+    ? options.promptChoice
+    : (typeof globalThis.foundry?.applications?.api?.DialogV2?.prompt === "function" && typeof document !== "undefined"
+        ? promptChoiceWithDialogV2
+        : null);
+
+  for (const item of Array.from(documents ?? [])) {
+    if (!item || item.pack) {
+      skipped.push({ itemId: item?.id ?? null, reason: "not-embedded" });
+      continue;
+    }
+    const itemRules = mergeDeduplicatedItemRules(item);
+    const choiceRules = itemRules.filter((r) => r?.key === "ChoiceSet" && !r.ignored);
+    if (choiceRules.length === 0) continue;
+
+    const existingItemChoices = {
+      ...item.flags?.pf1?.choices,
+      ...item.flags?.["pf1-next"]?.choices,
+    };
+    const mergedChoices = {
+      ...actor.flags?.pf1?.choices,
+      ...actor.flags?.["pf1-next"]?.choices,
+      ...existingItemChoices,
+    };
+
+    const newItemChoices = {};
+    let nextAdjustedName = null;
+
+    for (const rule of choiceRules) {
+      const evaluated = evaluateChoiceSet(rule, mergedChoices, rulesetVariant, rollContext, item.name);
+      if (!evaluated) continue;
+      if (!evaluated.unresolved) {
+        skipped.push({ itemId: item.id, flag: rule.flag, reason: "preselected", value: evaluated.selection });
+        continue;
+      }
+      if (!promptChoiceFn) {
+        skipped.push({ itemId: item.id, flag: rule.flag, reason: "non-interactive" });
+        continue;
+      }
+
+      const choices = resolveChoiceSetPromptOptions(rule, rulesetVariant, rollContext);
+      if (choices.length === 0) {
+        skipped.push({ itemId: item.id, flag: rule.flag, reason: "no-options" });
+        continue;
+      }
+
+      const picked = await promptChoiceFn({ item, actor, rule, choices });
+      if (typeof picked !== "string" || !picked.trim()) {
+        skipped.push({ itemId: item.id, flag: rule.flag, reason: "cancelled" });
+        continue;
+      }
+
+      const trimmedPicked = picked.trim();
+      const verified = evaluateChoiceSet(
+        rule,
+        { ...mergedChoices, [rule.flag]: trimmedPicked },
+        rulesetVariant,
+        rollContext,
+        nextAdjustedName ?? item.name,
+      );
+      if (!verified || verified.unresolved) {
+        skipped.push({ itemId: item.id, flag: rule.flag, reason: "invalid-selection" });
+        continue;
+      }
+
+      mergedChoices[rule.flag] = verified.selection;
+      newItemChoices[rule.flag] = verified.selection;
+      if (verified.adjustedItemName) {
+        nextAdjustedName = verified.adjustedItemName;
+      }
+      resolved.push({
+        itemId: item.id,
+        flag: rule.flag,
+        value: verified.selection,
+        adjustedItemName: verified.adjustedItemName,
+      });
+    }
+
+    if (Object.keys(newItemChoices).length > 0) {
+      const combinedItemChoices = { ...existingItemChoices, ...newItemChoices };
+      choicesByItemId.set(String(item.id ?? ""), combinedItemChoices);
+      const updatePatch = {
+        "flags.pf1-next.choices": combinedItemChoices,
+      };
+      if (nextAdjustedName && nextAdjustedName !== item.name) {
+        updatePatch.name = nextAdjustedName;
+      }
+      if (typeof item.update === "function") {
+        await item.update(updatePatch);
+      }
+    }
+  }
+
+  return { resolved, skipped, choicesByItemId };
+}
+
+/**
+ * Materialize embedded items granted by `GrantItem` rules when embedded items are created on an actor.
+ * Enforces cycle guards (self, ancestor chain, and cross-create recursion stack), duplicate guards,
+ * and builder-batch suppression, stamping `flags["pf1-next"].grantedBy = parent.id` (plus `grantedByItemId`).
+ *
+ * @param {Array<object>} documents
+ * @param {object|null} actor
+ * @param {object} [options]
+ * @returns {Promise<{ created: Array<object>, payloads: Array<object>, skipped: Array<object>, blockedCycles: Array<object> }>}
+ */
+export async function processGrantItemRulesOnCreate(documents, actor, options = {}) {
+  const payloads = [];
+  const skipped = [];
+  const blockedCycles = [];
+
+  if (!actor || typeof actor !== "object") {
+    return { created: [], payloads, skipped, blockedCycles };
+  }
+  if (isRuleLifecycleSuppressed(options.operation, actor)) {
+    return { created: [], payloads, skipped, blockedCycles };
+  }
+
+  const actorItems = actor.items ? Array.from(actor.items) : [];
+  const itemsById = new Map(actorItems.map((i) => [String(i?.id ?? ""), i]));
+  const existingUuids = new Set();
+  const normalizedExistingUuids = new Set();
+
+  for (const existing of actorItems) {
+    const cUuid = getItemCanonicalSourceUuid(existing);
+    if (cUuid) {
+      existingUuids.add(cUuid);
+      normalizedExistingUuids.add(cUuid);
+    }
+  }
+
+  const opAncestors = new Set();
+  const rawAncestors = options.operation?._pf1GrantAncestors;
+  if (rawAncestors && typeof rawAncestors[Symbol.iterator] === "function") {
+    for (const entry of rawAncestors) {
+      const norm = normalizeGrantUuid(String(entry ?? ""));
+      if (norm) opAncestors.add(norm);
+    }
+  }
+
+  const hasAncestorCycle = (granterItem, targetCanonicalUuid) => {
+    if (!targetCanonicalUuid) return false;
+    if (opAncestors.has(targetCanonicalUuid)) return true;
+    const granterUuid = getItemCanonicalSourceUuid(granterItem);
+    if (granterUuid && granterUuid === targetCanonicalUuid) return true;
+    const visited = new Set();
+    let cursorId = getGrantParentId(granterItem);
+    while (cursorId && !visited.has(cursorId)) {
+      visited.add(cursorId);
+      const ancestor = itemsById.get(cursorId);
+      if (!ancestor) break;
+      if (getItemCanonicalSourceUuid(ancestor) === targetCanonicalUuid) return true;
+      cursorId = getGrantParentId(ancestor);
+    }
+    return false;
+  };
+
+  const rulesetVariant = resolveLifecycleRulesetVariant(options.rulesetVariant);
+  const rollContext = options.rollContext ?? { options: new Set(), values: new Map() };
+  const actorLevel = Number(actor.system?.details?.level?.value ?? 1) || 1;
+  const fromUuidFn = typeof options.fromUuid === "function"
+    ? options.fromUuid
+    : (typeof fromUuid === "function" ? fromUuid : null);
+  const choicesByItemId = options.choicesByItemId instanceof Map ? options.choicesByItemId : new Map();
+
+  const queuedCanonicalUuids = new Set();
+  const nextAncestors = new Set(opAncestors);
+
+  for (const parent of Array.from(documents ?? [])) {
+    if (!parent || parent.pack) continue;
+    const parentId = String(parent.id ?? "");
+    const parentSourceUuid = getItemCanonicalSourceUuid(parent);
+    if (parentSourceUuid) nextAncestors.add(parentSourceUuid);
+
+    const rules = mergeDeduplicatedItemRules(parent);
+    const grantRules = rules.filter((r) => r?.key === "GrantItem" && !r.ignored && !r.inMemoryOnly);
+    if (grantRules.length === 0) continue;
+
+    const mergedChoices = {
+      ...actor.flags?.pf1?.choices,
+      ...actor.flags?.["pf1-next"]?.choices,
+      ...parent.flags?.pf1?.choices,
+      ...parent.flags?.["pf1-next"]?.choices,
+      ...choicesByItemId.get(parentId),
+    };
+
+    for (const rule of grantRules) {
+      const evaluated = evaluateGrantItem(
+        rule,
+        actorLevel,
+        mergedChoices,
+        existingUuids,
+        rollContext,
+        rulesetVariant,
+        {
+          granterItemId: parentId || null,
+          granterSourceUuid: parentSourceUuid || null,
+          normalizedExistingUuids,
+        },
+      );
+      if (!evaluated || evaluated.inMemoryOnly) continue;
+
+      if (evaluated.skippedReason === "cycle" || hasAncestorCycle(parent, evaluated.canonicalUuid)) {
+        blockedCycles.push({ uuid: evaluated.uuid, granterItemId: parentId || null });
+        continue;
+      }
+      if (evaluated.skippedReason !== null) {
+        skipped.push({ uuid: evaluated.uuid, granterItemId: parentId || null, reason: evaluated.skippedReason });
+        continue;
+      }
+      if (!rule.allowDuplicate && queuedCanonicalUuids.has(evaluated.canonicalUuid)) {
+        skipped.push({ uuid: evaluated.uuid, granterItemId: parentId || null, reason: "duplicate" });
+        continue;
+      }
+
+      queuedCanonicalUuids.add(evaluated.canonicalUuid);
+      if (!rule.allowDuplicate) {
+        normalizedExistingUuids.add(evaluated.canonicalUuid);
+      }
+
+      const labelFromUuid = evaluated.uuid.split(".").pop() ?? evaluated.sourceTag;
+      const fallbackName = labelFromUuid
+        .replaceAll(/[_-]+/g, " ")
+        .replaceAll(/\b\w/g, (c) => c.toUpperCase());
+
+      const grantFlags = {
+        grantManaged: true,
+        grantedBy: parentId || null,
+        grantedByItemId: parentId || null,
+        grantSourceUuid: evaluated.canonicalUuid,
+        sourceUuid: evaluated.uuid,
+        grantOnDeleteActions: evaluated.onDeleteActions,
+        trackAsBonusFeat: evaluated.trackAsBonusFeat,
+        ...(Object.keys(evaluated.preselectChoices).length > 0 ? { choices: { ...evaluated.preselectChoices } } : {}),
+        original_book_verified: false,
+      };
+
+      let itemData = {
+        name: fallbackName,
+        type: "feat",
+        system: {
+          subType: evaluated.trackAsBonusFeat ? "feat" : "classFeat",
+          tag: evaluated.sourceTag,
+        },
+        flags: {
+          "pf1-next": grantFlags,
+        },
+      };
+
+      if (evaluated.uuid && typeof fromUuidFn === "function") {
+        try {
+          const doc = await fromUuidFn(evaluated.uuid);
+          if (doc && typeof doc.toObject === "function") {
+            const obj = structuredClone(doc.toObject());
+            delete obj._id;
+            const existingFlags = (obj.flags && typeof obj.flags === "object") ? obj.flags : {};
+            const existingNext = (existingFlags["pf1-next"] && typeof existingFlags["pf1-next"] === "object")
+              ? existingFlags["pf1-next"]
+              : {};
+            itemData = {
+              ...obj,
+              flags: {
+                ...existingFlags,
+                "pf1-next": {
+                  ...existingNext,
+                  ...grantFlags,
+                },
+              },
+            };
+          }
+        }
+        catch {
+          // Keep structured fallback payload when compendium lookup fails
+        }
+      }
+
+      payloads.push(itemData);
+    }
+  }
+
+  let created = [];
+  if (payloads.length > 0 && typeof actor.createEmbeddedDocuments === "function") {
+    const result = await actor.createEmbeddedDocuments("Item", payloads, {
+      _pf1GrantAncestors: Array.from(nextAncestors),
+    });
+    created = Array.isArray(result) ? result : [];
+  }
+
+  return { created, payloads, skipped, blockedCycles };
+}
+
+/**
+ * Pure planner for `GrantItem` deletion semantics (`onDeleteActions.grantee`: `cascade` | `detach` | `restrict`,
+ * and `onDeleteActions.granter`: `cascade` | `detach`) across a deletion batch.
+ *
+ * @param {Array<object>} documents
+ * @param {object|null} actor
+ * @param {object} [operation]
+ * @returns {{ allowed: boolean, reason: string|null, blockedIds: string[], cascadeDeleteIds: string[], detachUpdates: Array<object> }}
+ */
+export function planItemGrantDeletionEffects(documents, actor, operation = {}) {
+  if (!actor || typeof actor !== "object") {
+    return { allowed: true, reason: null, blockedIds: [], cascadeDeleteIds: [], detachUpdates: [] };
+  }
+
+  const deletedList = Array.from(documents ?? []).filter(Boolean);
+  const deletedIds = new Set(deletedList.map((d) => String(d.id ?? "")).filter(Boolean));
+  const actorItems = actor.items ? Array.from(actor.items) : [];
+  const itemsById = new Map(actorItems.map((i) => [String(i?.id ?? ""), i]));
+  const forceDelete = operation?._pf1ForceGrantDelete === true;
+
+  const blockedIds = [];
+  let blockReason = null;
+  const cascadeSet = new Set();
+  const detachUpdates = [];
+
+  // 1. Check grantee deletion rules (`onDeleteActions.grantee`) when a granted item is being deleted
+  for (const doc of deletedList) {
+    const parentId = getGrantParentId(doc);
+    if (!parentId || deletedIds.has(parentId)) continue;
+    const granter = itemsById.get(parentId);
+    if (!granter) continue;
+
+    const actions = doc.flags?.["pf1-next"]?.grantOnDeleteActions ?? {};
+    const granteeAction = actions.grantee ?? "detach";
+    if (granteeAction === "restrict" && !forceDelete) {
+      blockedIds.push(String(doc.id));
+      blockReason ??= `Cannot delete '${doc.name}' while its granting item '${granter.name}' is active.`;
+    }
+    else if (granteeAction === "cascade") {
+      cascadeSet.add(parentId);
+    }
+    // "detach" allows deleting the grantee while leaving its granter intact.
+  }
+
+  if (blockedIds.length > 0) {
+    return {
+      allowed: false,
+      reason: blockReason,
+      blockedIds,
+      cascadeDeleteIds: [],
+      detachUpdates: [],
+    };
+  }
+
+  // 2. BFS over all deleted & cascaded items to cascade or detach their child grantees
+  const queue = [...deletedIds, ...cascadeSet];
+  const visited = new Set();
+  while (queue.length > 0) {
+    const curId = queue.shift();
+    if (!curId || visited.has(curId)) continue;
+    visited.add(curId);
+
+    for (const child of actorItems) {
+      const childId = String(child?.id ?? "");
+      if (!childId || deletedIds.has(childId) || cascadeSet.has(childId)) continue;
+      if (getGrantParentId(child) !== curId) continue;
+
+      const childActions = child.flags?.["pf1-next"]?.grantOnDeleteActions ?? {};
+      const granterAction = childActions.granter ?? "cascade";
+      if (granterAction === "detach") {
+        detachUpdates.push({
+          _id: childId,
+          "flags.pf1-next.grantManaged": false,
+          "flags.pf1-next.-=grantedBy": null,
+          "flags.pf1-next.-=grantedByItemId": null,
+        });
+      }
+      else {
+        cascadeSet.add(childId);
+        queue.push(childId);
+      }
+    }
+  }
+
+  // Only return IDs still present on actor.items and not already in the original deletion batch
+  const cascadeDeleteIds = Array.from(cascadeSet).filter((id) => !deletedIds.has(id) && itemsById.has(id));
+  return {
+    allowed: true,
+    reason: null,
+    blockedIds: [],
+    cascadeDeleteIds,
+    detachUpdates,
+  };
+}
+
+/**
+ * Execute planned `GrantItem` cascade deletes and detach updates after item deletion.
+ *
+ * @param {Array<object>} documents
+ * @param {object|null} actor
+ * @param {object} [operation]
+ * @returns {Promise<{ allowed: boolean, reason: string|null, blockedIds: string[], cascadeDeleteIds: string[], detachUpdates: Array<object> }>}
+ */
+export async function processGrantItemRulesOnDelete(documents, actor, operation = {}) {
+  const plan = planItemGrantDeletionEffects(documents, actor, operation);
+  if (!plan.allowed) return plan;
+
+  if (plan.detachUpdates.length > 0 && typeof actor.updateEmbeddedDocuments === "function") {
+    await actor.updateEmbeddedDocuments("Item", plan.detachUpdates);
+  }
+  if (plan.cascadeDeleteIds.length > 0 && typeof actor.deleteEmbeddedDocuments === "function") {
+    await actor.deleteEmbeddedDocuments("Item", plan.cascadeDeleteIds, { _pf1ForceGrantDelete: true });
+  }
+  return plan;
+}
 
 /**
  * Item document extension
@@ -338,6 +980,19 @@ export class ItemPF extends foundry.documents.Item {
       promises.push(p);
     }
 
+    // PF1e-Next ChoiceSet acquisition prompts (before GrantItem so `{choice:...}` templates resolve)
+    // followed by GrantItem materialization.
+    if (!isRuleLifecycleSuppressed(operation, actor)) {
+      const ruleLifecyclePromise = (async () => {
+        const choiceRes = await processChoiceSetRulesOnCreate(documents, actor, { operation });
+        await processGrantItemRulesOnCreate(documents, actor, {
+          operation,
+          choicesByItemId: choiceRes.choicesByItemId,
+        });
+      })();
+      promises.push(ruleLifecyclePromise);
+    }
+
     await Promise.all(promises);
   }
 
@@ -453,6 +1108,33 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
+   * Pre-Delete Operation
+   *
+   * Blocks deletion of granted items whose `onDeleteActions.grantee === "restrict"` while their
+   * granting parent item remains active on the actor.
+   *
+   * @override
+   * @hidden
+   * @category CRUD
+   * @param {pf1.documents.ItemPF[]} documents - Documents
+   * @param {*} operation - Operations and context data
+   * @param {User} user - Triggering user
+   */
+  static async _preDeleteOperation(documents, operation, user) {
+    const allowed = await super._preDeleteOperation?.(documents, operation, user);
+    if (allowed === false) return false;
+
+    const actor = operation.parent?.syntheticActor ?? operation.parent;
+    if (!actor || (typeof Actor !== "undefined" && !(actor instanceof Actor))) return;
+
+    const plan = planItemGrantDeletionEffects(documents, actor, operation);
+    if (!plan.allowed) {
+      globalThis.ui?.notifications?.warn?.(plan.reason);
+      return false;
+    }
+  }
+
+  /**
    * On-Delete Operation
    *
    * Post-delete processing so awaiting the original operation has all secondary updates completed when it returns.
@@ -514,6 +1196,9 @@ export class ItemPF extends foundry.documents.Item {
         }
       }
     }
+
+    // PF1e-Next GrantItem cascade / detach deletion handling
+    promises.push(processGrantItemRulesOnDelete(documents, actor, operation));
 
     await Promise.all(promises);
   }

@@ -540,11 +540,13 @@ export interface ReachRingResult {
 
 function collectAdjacentThreatSources(token: TacticalToken): AdjacentThreatSource[] {
   const sources = new Set<AdjacentThreatSource>();
+  const canUseShortHaft = token.isReachWeapon === true && token.rangedOnly !== true;
   if (token.hasArmorSpikes) sources.add("armor-spikes");
   if (token.hasBite) sources.add("bite");
-  if (token.hasShortHaft) sources.add("short-haft");
+  if (token.hasShortHaft && canUseShortHaft) sources.add("short-haft");
   if (token.adjacentThreatSources) {
     for (const src of token.adjacentThreatSources) {
+      if (src === "short-haft" && !canUseShortHaft) continue;
       sources.add(src);
     }
   }

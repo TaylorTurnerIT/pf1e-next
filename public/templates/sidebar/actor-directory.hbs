@@ -1,0 +1,179 @@
+<ol class="directory-list plain">
+  {{#if partyFolder.visible}}
+  <li class="pf1n-party-folder {{#unless partyFolder.collapsed}}expanded{{/unless}}"
+      data-party-folder="true"
+      {{#if partyFolder.activeParty}}
+      data-party-id="{{partyFolder.activeParty.id}}"
+      data-party-uuid="{{partyFolder.activeParty.uuid}}"
+      {{/if}}>
+    {{#if partyFolder.hasActiveParty}}
+    <header class="pf1n-party-folder__header flexrow"
+            draggable="{{partyFolder.isGm}}"
+            data-party-drag-header="true"
+            data-party-id="{{partyFolder.activeParty.id}}"
+            data-party-uuid="{{partyFolder.activeParty.uuid}}">
+      <button type="button"
+              class="pf1n-party-folder__toggle icon-btn"
+              data-action="togglePartyFolder"
+              data-tooltip="{{localize 'PF1.Party.ToggleFolder'}}"
+              aria-label="{{localize 'PF1.Party.ToggleFolder'}}"
+              aria-expanded="{{#if partyFolder.collapsed}}false{{else}}true{{/if}}">
+        <i class="fa-solid {{#if partyFolder.collapsed}}fa-caret-right{{else}}fa-caret-down{{/if}}" inert></i>
+      </button>
+      {{#if partyFolder.activeParty.img}}
+      <img class="pf1n-party-folder__crest"
+           src="{{partyFolder.activeParty.img}}"
+           alt="{{partyFolder.activeParty.name}}"
+           loading="lazy">
+      {{/if}}
+      <a class="pf1n-party-folder__title ellipsis"
+         data-action="openPartySheet"
+         data-party-id="{{partyFolder.activeParty.id}}"
+         data-tooltip="{{localize 'PF1.Party.OpenSheet'}}">
+        <span class="pf1n-party-folder__name">{{partyFolder.activeParty.name}}</span>
+        <span class="pf1n-party-folder__count">({{partyFolder.activeParty.memberCount}})</span>
+      </a>
+      <div class="pf1n-party-folder__controls">
+        <button type="button"
+                class="pf1n-party-folder__ctrl icon-btn"
+                data-action="openPartySheet"
+                data-party-id="{{partyFolder.activeParty.id}}"
+                data-tooltip="{{localize 'PF1.Party.OpenSheet'}}"
+                aria-label="{{localize 'PF1.Party.OpenSheet'}}">
+          <i class="fa-solid fa-users" inert></i>
+        </button>
+        {{#if partyFolder.canCreateParty}}
+        <button type="button"
+                class="pf1n-party-folder__ctrl icon-btn"
+                data-action="createParty"
+                data-tooltip="{{localize 'PF1.Party.CreateNew'}}"
+                aria-label="{{localize 'PF1.Party.CreateNew'}}">
+          <i class="fa-solid fa-plus" inert></i>
+        </button>
+        {{/if}}
+      </div>
+    </header>
+
+    <div class="pf1n-party-folder__body">
+      {{#if partyFolder.isGm}}
+      <div class="pf1n-party-folder__toolbar">
+        <button type="button"
+                class="pf1n-party-folder__tool-btn"
+                data-action="deployParty"
+                data-party-id="{{partyFolder.activeParty.id}}"
+                data-tooltip="{{localize 'PF1.Party.DeployToScene'}}">
+          <i class="fa-solid fa-map-pin" inert></i>
+          <span>{{localize "PF1.Party.DeployShort"}}</span>
+        </button>
+        <button type="button"
+                class="pf1n-party-folder__tool-btn"
+                data-action="restParty"
+                data-party-id="{{partyFolder.activeParty.id}}"
+                data-tooltip="{{localize 'PF1.Party.RestParty'}}">
+          <i class="fa-solid fa-campground" inert></i>
+          <span>{{localize "PF1.Party.RestShort"}}</span>
+        </button>
+      </div>
+      {{/if}}
+      {{#if partyFolder.members.length}}
+      <ol class="pf1n-party-folder__members plain">
+        {{#each partyFolder.members}}
+        <li class="directory-item entry document actor pf1n-party-member flexrow"
+            data-entry-id="{{id}}"
+            data-uuid="{{uuid}}"
+            data-party-member="true">
+          {{#if img}}
+          <img class="thumbnail" src="{{img}}" alt="{{name}}" loading="lazy">
+          {{/if}}
+          <a class="entry-name pf1n-party-member__link" data-action="activateEntry">
+            <span class="pf1n-party-member__name ellipsis">{{name}}</span>
+            {{#if subtitle}}
+            <span class="pf1n-party-member__sub ellipsis">{{subtitle}}</span>
+            {{/if}}
+          </a>
+          {{#if roleLabel}}
+          <span class="pf1n-party-member__role" data-tooltip="{{roleLabel}}">{{roleLabel}}</span>
+          {{/if}}
+        </li>
+        {{/each}}
+      </ol>
+      {{else}}
+      <p class="pf1n-party-folder__empty">{{localize "PF1.Party.DropHint"}}</p>
+      {{/if}}
+
+      {{#if partyFolder.hasOtherParties}}
+      <details class="pf1n-party-folder__others">
+        <summary>{{localize "PF1.Party.OtherParties"}} ({{partyFolder.otherParties.length}})</summary>
+        <ul class="pf1n-party-folder__other-list plain">
+          {{#each partyFolder.otherParties}}
+          <li class="pf1n-party-folder__other-item flexrow" data-party-id="{{id}}" data-party-uuid="{{uuid}}">
+            <a class="pf1n-party-folder__other-name ellipsis"
+               data-action="openPartySheet"
+               data-party-id="{{id}}">
+              {{name}} ({{memberCount}})
+            </a>
+            {{#if @root.partyFolder.isGm}}
+            <button type="button"
+                    class="pf1n-party-folder__activate"
+                    data-action="activateParty"
+                    data-party-id="{{id}}"
+                    data-tooltip="{{localize 'PF1.Party.SetActive'}}">
+              <i class="fa-solid fa-star" inert></i>
+            </button>
+            {{/if}}
+          </li>
+          {{/each}}
+        </ul>
+      </details>
+      {{/if}}
+    </div>
+    {{else}}
+    <header class="pf1n-party-folder__header pf1n-party-folder__header--empty flexrow">
+      <span class="pf1n-party-folder__title">
+        <i class="fa-solid fa-users" inert></i>
+        <span class="pf1n-party-folder__name">{{localize "PF1.Party.FolderLabel"}}</span>
+      </span>
+      {{#if partyFolder.canCreateParty}}
+      <button type="button"
+              class="pf1n-party-folder__create-btn"
+              data-action="createParty">
+        <i class="fa-solid fa-plus" inert></i>
+        {{localize "PF1.Party.CreateNew"}}
+      </button>
+      {{/if}}
+    </header>
+    {{#if partyFolder.hasOtherParties}}
+    <div class="pf1n-party-folder__body">
+      <ul class="pf1n-party-folder__other-list plain">
+        {{#each partyFolder.otherParties}}
+        <li class="pf1n-party-folder__other-item flexrow" data-party-id="{{id}}" data-party-uuid="{{uuid}}">
+          <a class="pf1n-party-folder__other-name ellipsis"
+             data-action="openPartySheet"
+             data-party-id="{{id}}">
+            {{name}} ({{memberCount}})
+          </a>
+          {{#if @root.partyFolder.isGm}}
+          <button type="button"
+                  class="pf1n-party-folder__activate"
+                  data-action="activateParty"
+                  data-party-id="{{id}}"
+                  data-tooltip="{{localize 'PF1.Party.SetActive'}}">
+            <i class="fa-solid fa-star" inert></i>
+          </button>
+          {{/if}}
+        </li>
+        {{/each}}
+      </ul>
+    </div>
+    {{/if}}
+    {{/if}}
+  </li>
+  {{/if}}
+
+  {{#each tree.children}}
+  {{> (lookup @root "folderPartial") node=this folder=folder }}
+  {{/each}}
+  {{#each tree.entries}}
+  {{> (lookup @root "entryPartial") }}
+  {{/each}}
+</ol>

@@ -3,6 +3,7 @@
 @import "foundry-theme.css";
 @import "primitives.css";
 @import "ux-core.css" layer(pf1n.components);
+@import "tooltips.css" layer(pf1n.components);
 @import "strikes.css" layer(pf1n.components);
 @import "chat-cards.css" layer(pf1n.components);
 @import "turn-strip.css" layer(pf1n.components);
@@ -11,7 +12,10 @@
 @import "gm-cockpit.css" layer(pf1n.surfaces);
 @import "builder.css" layer(pf1n.surfaces);
 @import "party-monitor.css" layer(pf1n.surfaces);
+@import "party-sheet.css" layer(pf1n.surfaces);
 @import "migration-workbench.css" layer(pf1n.surfaces);
 @import "resource-history.css" layer(pf1n.surfaces);
 @import "polymorph-manager.css" layer(pf1n.surfaces);
 @import "subsystems-hub.css" layer(pf1n.surfaces);
+@import "knowledge-check.css" layer(pf1n.surfaces);
+@import "item-authoring.css" layer(pf1n.surfaces);

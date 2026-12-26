@@ -45,6 +45,7 @@ import {
   type PipelineStage5Result,
   type PreparedActorState,
 } from "../../rules/pipeline";
+import { buildStanceTooltip } from "../components/tooltip-catalog";
 
 export const ROLL_OPTIONS_DOCK_TEMPLATE =
   "systems/pf1-next/templates/actors/parts/roll-options-dock.hbs" as const;
@@ -111,6 +112,9 @@ export interface RollOptionToggleView {
   readonly maxActiveSuboptions?: number;
   readonly resourceTransaction?: ResourcePoolTransaction | null;
   readonly bridgedOptions: readonly string[];
+  readonly tooltipTitle: string;
+  readonly tooltipDesc: string;
+  readonly tooltipMeta: string | null;
 }
 
 export interface RollOptionsDockViewModel {
@@ -447,7 +451,13 @@ const CANONICAL_OWNED_TOGGLES: readonly CanonicalToggleDescriptor[] = Object.fre
     rulesetScope: "always",
     matchKeys: ["inspire_courage", "bardic_performance_inspire_courage", "self:mode:inspire-courage"],
     featureTag: "inspire_courage",
-    mutuallyExclusiveWith: ["self:mode:inspire-competence", "self:mode:dirge-of-doom", "self:mode:inspired-rage"],
+    mutuallyExclusiveWith: [
+      "self:mode:inspire-competence",
+      "self:mode:inspire-greatness",
+      "self:mode:inspire-heroics",
+      "self:mode:dirge-of-doom",
+      "self:mode:inspired-rage",
+    ],
   },
   {
     option: "self:mode:inspire-competence",
@@ -459,7 +469,49 @@ const CANONICAL_OWNED_TOGGLES: readonly CanonicalToggleDescriptor[] = Object.fre
     rulesetScope: "always",
     matchKeys: ["inspire_competence", "bardic_performance_inspire_competence", "self:mode:inspire-competence"],
     featureTag: "inspire_competence",
-    mutuallyExclusiveWith: ["self:mode:inspire-courage", "self:mode:dirge-of-doom", "self:mode:inspired-rage"],
+    mutuallyExclusiveWith: [
+      "self:mode:inspire-courage",
+      "self:mode:inspire-greatness",
+      "self:mode:inspire-heroics",
+      "self:mode:dirge-of-doom",
+      "self:mode:inspired-rage",
+    ],
+  },
+  {
+    option: "self:mode:inspire-greatness",
+    label: "Inspire Greatness",
+    group: "class-modes",
+    category: "class-mode",
+    domain: "all",
+    actionCost: "move",
+    rulesetScope: "always",
+    matchKeys: ["inspire_greatness", "bardic_performance_inspire_greatness", "self:mode:inspire-greatness"],
+    featureTag: "inspire_greatness",
+    mutuallyExclusiveWith: [
+      "self:mode:inspire-courage",
+      "self:mode:inspire-competence",
+      "self:mode:inspire-heroics",
+      "self:mode:dirge-of-doom",
+      "self:mode:inspired-rage",
+    ],
+  },
+  {
+    option: "self:mode:inspire-heroics",
+    label: "Inspire Heroics",
+    group: "class-modes",
+    category: "class-mode",
+    domain: "all",
+    actionCost: "swift",
+    rulesetScope: "always",
+    matchKeys: ["inspire_heroics", "bardic_performance_inspire_heroics", "self:mode:inspire-heroics"],
+    featureTag: "inspire_heroics",
+    mutuallyExclusiveWith: [
+      "self:mode:inspire-courage",
+      "self:mode:inspire-competence",
+      "self:mode:inspire-greatness",
+      "self:mode:dirge-of-doom",
+      "self:mode:inspired-rage",
+    ],
   },
   {
     option: "self:mode:dirge-of-doom",
@@ -471,7 +523,13 @@ const CANONICAL_OWNED_TOGGLES: readonly CanonicalToggleDescriptor[] = Object.fre
     rulesetScope: "always",
     matchKeys: ["dirge_of_doom", "bardic_performance_dirge_of_doom", "self:mode:dirge-of-doom"],
     featureTag: "dirge_of_doom",
-    mutuallyExclusiveWith: ["self:mode:inspire-courage", "self:mode:inspire-competence", "self:mode:inspired-rage"],
+    mutuallyExclusiveWith: [
+      "self:mode:inspire-courage",
+      "self:mode:inspire-competence",
+      "self:mode:inspire-greatness",
+      "self:mode:inspire-heroics",
+      "self:mode:inspired-rage",
+    ],
   },
   {
     option: "self:mode:inspired-rage",
@@ -483,7 +541,118 @@ const CANONICAL_OWNED_TOGGLES: readonly CanonicalToggleDescriptor[] = Object.fre
     rulesetScope: "always",
     matchKeys: ["inspired_rage", "raging_song", "class_feature:skald:inspired_rage", "self:mode:inspired-rage"],
     featureTag: "inspired_rage",
-    mutuallyExclusiveWith: ["self:mode:inspire-courage", "self:mode:inspire-competence", "self:mode:dirge-of-doom"],
+    mutuallyExclusiveWith: [
+      "self:mode:inspire-courage",
+      "self:mode:inspire-competence",
+      "self:mode:inspire-greatness",
+      "self:mode:inspire-heroics",
+      "self:mode:dirge-of-doom",
+    ],
+  },
+  {
+    option: "self:mode:banner",
+    label: "Banner",
+    group: "class-modes",
+    category: "class-mode",
+    domain: "all",
+    actionCost: "passive",
+    rulesetScope: "always",
+    matchKeys: ["banner", "cavalier_banner", "samurai_banner", "self:mode:banner"],
+    featureTag: "banner",
+  },
+  {
+    option: "self:mode:flagbearer",
+    label: "Flagbearer",
+    group: "class-modes",
+    category: "class-mode",
+    domain: "all",
+    actionCost: "passive",
+    rulesetScope: "always",
+    matchKeys: ["flagbearer", "feat:flagbearer", "self:mode:flagbearer"],
+    featureTag: "flagbearer",
+  },
+  {
+    option: "self:mode:aura-of-justice",
+    label: "Aura of Justice",
+    group: "class-modes",
+    category: "class-mode",
+    domain: "all",
+    actionCost: "standard",
+    rulesetScope: "always",
+    matchKeys: ["aura_of_justice", "class_feature:paladin:aura_of_justice", "self:mode:aura-of-justice"],
+    featureTag: "aura_of_justice",
+  },
+  {
+    option: "self:ability:destructive-aura",
+    label: "Destructive Aura",
+    group: "class-modes",
+    category: "class-mode",
+    domain: "all",
+    actionCost: "standard",
+    rulesetScope: "always",
+    matchKeys: ["destructive_aura", "self:ability:destructive-aura"],
+    featureTag: "destructive_aura",
+  },
+  {
+    option: "self:ability:deflection-aura",
+    label: "Deflection Aura",
+    group: "class-modes",
+    category: "class-mode",
+    domain: "all",
+    actionCost: "standard",
+    rulesetScope: "always",
+    matchKeys: ["deflection_aura", "self:ability:deflection-aura"],
+    featureTag: "deflection_aura",
+  },
+  {
+    option: "self:ability:aura-of-protection-domain-power",
+    label: "Aura of Protection",
+    group: "class-modes",
+    category: "class-mode",
+    domain: "all",
+    actionCost: "standard",
+    rulesetScope: "always",
+    matchKeys: [
+      "aura_of_protection",
+      "aura_of_protection_domain_power",
+      "aura_of_protection_blessing",
+      "self:ability:aura-of-protection-domain-power",
+      "self:ability:aura-of-protection-blessing",
+    ],
+    featureTag: "aura_of_protection",
+  },
+  {
+    option: "self:ability:aura-of-heroism",
+    label: "Aura of Heroism",
+    group: "class-modes",
+    category: "class-mode",
+    domain: "all",
+    actionCost: "swift",
+    rulesetScope: "always",
+    matchKeys: ["aura_of_heroism", "self:ability:aura-of-heroism"],
+    featureTag: "aura_of_heroism",
+  },
+  {
+    option: "self:ability:aura-of-menace",
+    label: "Aura of Menace",
+    group: "class-modes",
+    category: "class-mode",
+    domain: "all",
+    actionCost: "standard",
+    rulesetScope: "always",
+    matchKeys: ["aura_of_menace", "self:ability:aura-of-menace"],
+    featureTag: "aura_of_menace",
+  },
+  {
+    option: "self:ability:protective-ward",
+    label: "Protective Ward",
+    group: "class-modes",
+    category: "class-mode",
+    domain: "all",
+    actionCost: "standard",
+    rulesetScope: "always",
+    matchKeys: ["protective_ward", "self:ability:protective-ward"],
+    featureTag: "protective_ward",
   },
   {
     option: "self:mode:sacred-weapon",
@@ -1167,6 +1336,7 @@ export function buildCharacterScopedToggles(
     suboptions: RollOptionSuboptionView[];
     selectedSuboption: string | null;
     bridgedOptions: string[];
+    resourceCost?: RollOptionRule["resourceCost"];
   }
 
   const byOption = new Map<string, MutableCandidate>();
@@ -1281,6 +1451,9 @@ export function buildCharacterScopedToggles(
           }
         }
       }
+      if (rule.resourceCost && !existing.resourceCost) {
+        existing.resourceCost = rule.resourceCost;
+      }
       return;
     }
 
@@ -1305,6 +1478,7 @@ export function buildCharacterScopedToggles(
       suboptions,
       selectedSuboption: selectedSub,
       bridgedOptions: bridged,
+      ...(rule.resourceCost ? { resourceCost: rule.resourceCost } : {}),
     });
   };
 
@@ -1467,8 +1641,9 @@ export function buildCharacterScopedToggles(
   }
   // Gate Brawler's Flurry to Brawler L2+ when no Monk levels are present (ACG p. 24).
   const brawlerLvl = getNormalizedStage1ClassLevel(stage1, context, "brawler");
-  const monkLvl = getNormalizedStage1ClassLevel(stage1, context, "monk")
-    + getNormalizedStage1ClassLevel(stage1, context, "unchained_monk");
+  const chainedMonkLvl = getNormalizedStage1ClassLevel(stage1, context, "monk");
+  const unchainedMonkLvl = getNormalizedStage1ClassLevel(stage1, context, "unchained_monk");
+  const monkLvl = chainedMonkLvl + unchainedMonkLvl;
   const flurryCand = byOption.get("self:mode:flurry-of-blows");
   if (flurryCand && brawlerLvl > 0 && monkLvl === 0) {
     if (brawlerLvl < 2) {
@@ -1482,6 +1657,57 @@ export function buildCharacterScopedToggles(
   if (invLvl > 0 && invLvl < 4) {
     byOption.delete("self:mode:studied-combat");
   }
+  // Resolve additional class levels & variant flags for live stance tooltip copy.
+  const chainedBarbLvl = getNormalizedStage1ClassLevel(stage1, context, "barbarian");
+  const unchainedBarbLvl = getNormalizedStage1ClassLevel(stage1, context, "unchained_barbarian");
+  const slayerLvl = getNormalizedStage1ClassLevel(stage1, context, "slayer");
+  const rangerLvl = getNormalizedStage1ClassLevel(stage1, context, "ranger");
+  let hasUnchainedRageItem = false;
+  let hasBrawlerFlurryItem = false;
+  let hasImprovedQuarryItem = false;
+  for (let i = 0; i < ownedItems.length; i += 1) {
+    const item = ownedItems[i]!;
+    if (!isItemEnabled(item)) continue;
+    const tagKey = normalizeLookupKey(getItemTag(item) ?? "");
+    const baseNameKey = normalizeLookupKey(String(item.name ?? "").replace(/\s*\([^)]*\)\s*$/, ""));
+    if (tagKey === "unchained_rage" || baseNameKey === "unchained_rage") {
+      hasUnchainedRageItem = true;
+    }
+    if (
+      tagKey === "brawler_s_flurry"
+      || tagKey === "brawlers_flurry"
+      || baseNameKey === "brawler_s_flurry"
+      || baseNameKey === "brawlers_flurry"
+    ) {
+      hasBrawlerFlurryItem = true;
+    }
+    if (tagKey === "improved_quarry" || baseNameKey === "improved_quarry") {
+      hasImprovedQuarryItem = true;
+    }
+  }
+  if (!hasImprovedQuarryItem) {
+    hasImprovedQuarryItem = stage1.activeClassFeatures.some(
+      (f) => normalizeLookupKey(f.featureTag) === "improved_quarry",
+    );
+  }
+  const isUnchainedBarbarian = (unchainedBarbLvl > 0 || hasUnchainedRageItem)
+    ? true
+    : (chainedBarbLvl > 0 ? false : undefined);
+  const barbarianLevel = unchainedBarbLvl > 0
+    ? unchainedBarbLvl
+    : (chainedBarbLvl > 0 ? chainedBarbLvl : undefined);
+  const isBrawlerFlurry = (brawlerLvl >= 2 && monkLvl === 0) || (hasBrawlerFlurryItem && monkLvl === 0)
+    ? true
+    : (monkLvl > 0 ? false : undefined);
+  const isUnchainedMonk = unchainedMonkLvl > 0
+    ? true
+    : (chainedMonkLvl > 0 ? false : undefined);
+  const resolvedMonkLevel = unchainedMonkLvl > 0
+    ? unchainedMonkLvl
+    : (chainedMonkLvl > 0 ? chainedMonkLvl : undefined);
+  const hasImprovedQuarry = hasImprovedQuarryItem || rangerLvl >= 19 || slayerLvl >= 19
+    ? true
+    : (rangerLvl > 0 || slayerLvl > 0 ? false : undefined);
   // Populate Unchained Rogue Debilitating Injury modes (PU p. 21; L4+ unlock).
   const ucRogueLvl = getNormalizedStage1ClassLevel(stage1, context, "unchained_rogue");
   const debilCand = byOption.get("self:mode:debilitating-injury");
@@ -1535,10 +1761,24 @@ export function buildCharacterScopedToggles(
   }
 
   const stage1SuppressedBy = new Map<string, string>();
+  const stage1EntryByOption = new Map<string, EvaluatedRollOption>();
   for (let i = 0; i < stage1.rollOptions.length; i += 1) {
     const entry = stage1.rollOptions[i]!;
+    if (!stage1EntryByOption.has(entry.option)) {
+      stage1EntryByOption.set(entry.option, entry);
+    }
     if (entry.suppressedBy) {
       stage1SuppressedBy.set(entry.option, entry.suppressedBy);
+    }
+  }
+
+  const ruleResourceCostByOption = new Map<string, RollOptionRule["resourceCost"]>();
+  for (let i = 0; i < stage1._envelopes.length; i += 1) {
+    const env = stage1._envelopes[i]!;
+    if (env.rule.key !== "RollOption") continue;
+    const ro = env.rule as RollOptionRule;
+    if (ro.resourceCost && !ruleResourceCostByOption.has(ro.option)) {
+      ruleResourceCostByOption.set(ro.option, ro.resourceCost);
     }
   }
 
@@ -1570,10 +1810,40 @@ export function buildCharacterScopedToggles(
     const showInTopBar = candidate.isUniversal ? active : true;
     const surface: RollOptionDockSurface = showInTopBar ? "top-bar" : "situational-menu";
 
-    const resourceTransaction = getCanonicalStanceResourceTransaction(candidate.option);
+    const stage1Entry = stage1EntryByOption.get(candidate.option);
+    const ruleRc = candidate.resourceCost ?? ruleResourceCostByOption.get(candidate.option) ?? null;
+    const resourceTransaction =
+      stage1Entry?.resourceTransaction
+      ?? (ruleRc ? normalizeResourcePoolTransaction(ruleRc) : getCanonicalStanceResourceTransaction(candidate.option));
     const maxActiveSuboptions = candidate.option === "self:mode:judgment"
       ? getMaxSimultaneousJudgments(inqLvl > 0 ? inqLvl : 1)
       : undefined;
+    const suppressedByLabel = suppressedBy
+      ? (byOption.get(suppressedBy)?.label ?? DESCRIPTOR_BY_OPTION.get(suppressedBy)?.label ?? formatOptionAsLabel(suppressedBy))
+      : null;
+    const tooltip = buildStanceTooltip({
+      option: candidate.option,
+      label: candidate.label,
+      bab,
+      actionCost: candidate.actionCost,
+      suppressedBy,
+      suppressedByLabel,
+      resourceTransaction,
+      maxActiveSuboptions,
+      ...(isUnchainedBarbarian !== undefined ? { isUnchainedBarbarian } : {}),
+      ...(barbarianLevel !== undefined ? { barbarianLevel } : {}),
+      ...(isBrawlerFlurry !== undefined ? { isBrawlerFlurry } : {}),
+      ...(isUnchainedMonk !== undefined ? { isUnchainedMonk } : {}),
+      ...(resolvedMonkLevel !== undefined ? { monkLevel: resolvedMonkLevel } : {}),
+      ...(brawlerLvl > 0 ? { brawlerLevel: brawlerLvl } : {}),
+      ...(bardLvl > 0 ? { bardLevel: bardLvl } : {}),
+      ...(skaldLvl > 0 ? { skaldLevel: skaldLvl } : {}),
+      ...(slayerLvl > 0 ? { slayerLevel: slayerLvl } : {}),
+      ...(invLvl > 0 ? { investigatorLevel: invLvl } : {}),
+      ...(rangerLvl > 0 ? { rangerLevel: rangerLvl } : {}),
+      ...(ucRogueLvl > 0 ? { unchainedRogueLevel: ucRogueLvl } : {}),
+      ...(hasImprovedQuarry !== undefined ? { hasImprovedQuarry } : {}),
+    });
 
     views.push(
       Object.freeze({
@@ -1596,6 +1866,9 @@ export function buildCharacterScopedToggles(
         ...(maxActiveSuboptions !== undefined ? { maxActiveSuboptions } : {}),
         ...(resourceTransaction ? { resourceTransaction } : {}),
         bridgedOptions: Object.freeze(dedupeStrings(candidate.bridgedOptions)),
+        tooltipTitle: tooltip.title,
+        tooltipDesc: tooltip.desc,
+        tooltipMeta: tooltip.meta,
       }),
     );
   }

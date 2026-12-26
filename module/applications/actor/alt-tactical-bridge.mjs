@@ -17,9 +17,18 @@ import { BonusLedger } from "../../engine/bonus-ledger.ts";
 import { normalizeClassTag } from "../../engine/class-tags.ts";
 import { DEFAULT_TOKEN_SPATIAL_REGISTRY } from "../../combat-next/aura-manager.ts";
 import {
+  detectActorDemoralizeModifiers,
+  evaluateAreaDemoralize,
+  evaluateDemoralizeTarget,
+  getDemoralizeActionsForActorItems,
+} from "../../combat-next/demoralize-and-area-effects.ts";
+import {
   DEFAULT_ABP_RULES_CONFIG,
   DEFAULT_ACTOR_PREPARATION_PIPELINE,
+  evaluateFlatModifier,
   extractPipelineItemMetadata,
+  isDeferredFlatModifier,
+  mergeDeduplicatedItemRules,
   normalizeAbpConfig,
   scaleDamageDieBySize,
   stepDamageDie,
@@ -1148,7 +1157,7 @@ function extractFoundryWeaponChoiceFeats(items) {
   for (const item of items) {
     if (item.system?.disabled) continue;
     if (item.type !== "feat") continue;
-    const itemRules = Array.isArray(item.flags?.["pf1-next"]?.rules) ? item.flags["pf1-next"].rules : [];
+    const itemRules = mergeDeduplicatedItemRules(item);
     if (itemRules.length > 0) continue;
     const name = String(item.name ?? "");
     const lower = name.toLowerCase();
@@ -1217,7 +1226,7 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}, s
 
   const hasCustomRuleFor = (optionKey) =>
     items.some((item) => {
-      const itemRules = Array.isArray(item.flags?.["pf1-next"]?.rules) ? item.flags["pf1-next"].rules : [];
+      const itemRules = mergeDeduplicatedItemRules(item);
       return itemRules.some((r) => r?.option === optionKey || (Array.isArray(r?.predicate) && r.predicate.includes(optionKey)));
     });
 
@@ -1226,7 +1235,7 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}, s
     (i) => !i.system?.disabled && i.type === "feat" && /\bcritical\s+focus\b/i.test(String(i.name ?? "")),
   );
   const hasCustomCriticalFocus = items.some((item) => {
-    const itemRules = Array.isArray(item.flags?.["pf1-next"]?.rules) ? item.flags["pf1-next"].rules : [];
+    const itemRules = mergeDeduplicatedItemRules(item);
     return itemRules.some((r) => r?.key === "CriticalSpec" && (r?.confirmBonus !== undefined || /critical[- ]?focus/i.test(String(r?.sourceTag ?? r?.label ?? ""))));
   });
   if (hasCriticalFocusFeat && !hasCustomCriticalFocus) {
@@ -1924,6 +1933,20 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}, s
 export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOptions = {}) {
   const sys = actor?.system ?? {};
   const entries = [];
+  // Track Stage-2/Stage-3 rule-driven entries that are NOT natively baked into raw Foundry `actor.system`
+  // (excluding armor/shield equipment and conditions) so residual reconciliation never emits
+  // synthetic negative penalties that cancel authored `system.rules` or active stances.
+  const stage3RuleEntries = new WeakSet();
+  const isNativeBakedStage3Source = (sourceTag) => {
+    const s = String(sourceTag ?? "");
+    return (
+      s.startsWith("armor:")
+      || s.startsWith("armor-enh:")
+      || s.startsWith("shield:")
+      || s.startsWith("shield-enh:")
+      || s.startsWith("condition:")
+    );
+  };
 
   // 1. Pull ALL Stage-3 PF1e-Next ledger entries (including active predicated stances!)
   const stage3Ledger = preparedActor?.stage3?.ledger;
@@ -1941,7 +1964,7 @@ export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOpt
   const stage3Targets = new Set();
   for (const e of stage3Entries) {
     stage3Targets.add(`${e.target}:${e.sourceTag}`);
-    entries.push({
+    const entry = {
       target: e.target,
       value: e.value,
       bonusType: e.bonusType,
@@ -1949,8 +1972,57 @@ export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOpt
       sourceLabel: e.sourceLabel,
       ...(e.abilitySource === undefined ? {} : { abilitySource: e.abilitySource }),
       ...(e.abilityDerivation === undefined ? {} : { abilityDerivation: e.abilityDerivation }),
-    });
+    };
+    if (!isNativeBakedStage3Source(e.sourceTag)) {
+      stage3RuleEntries.add(entry);
+    }
+    entries.push(entry);
   }
+
+  // 1b. Pull active Stage-2 ability FlatModifier entries (resolved in Stage 2, not Stage 3 ledger)
+  // so authored ability-score rules (e.g. `+4 Enhancement STR` in `item.system.rules`) appear
+  // accurately in Modifier Popovers and Stacking Audits without synthetic penalty cancellation.
+  const ABILITY_TARGETS = new Set(["str", "dex", "con", "int", "wis", "cha"]);
+  const survivingEnvelopes = Array.isArray(preparedActor?.stage2?._survivingEnvelopes)
+    ? preparedActor.stage2._survivingEnvelopes
+    : [];
+  if (survivingEnvelopes.length > 0 && preparedActor?.stage3?._stage3Context && preparedActor?.stage3?._rollData) {
+    const stage3Ctx = preparedActor.stage3._stage3Context;
+    const stage3RollData = preparedActor.stage3._rollData;
+    const rulesetVariant = preparedActor.stage1?.rulesetVariant ?? "paizo_1pp";
+    for (let i = 0; i < survivingEnvelopes.length; i += 1) {
+      const env = survivingEnvelopes[i];
+      if (!env?.rule || env.rule.key !== "FlatModifier") continue;
+      if (isDeferredFlatModifier(env.rule)) continue;
+      const sels = Array.isArray(env.rule.selector) ? env.rule.selector : [env.rule.selector];
+      if (!sels.some((s) => ABILITY_TARGETS.has(String(s ?? "").toLowerCase()))) continue;
+      const evaluated = evaluateFlatModifier(env.rule, stage3Ctx, stage3RollData, {
+        rulesetVariant,
+        defaultSourceTag: env.itemTag ?? `stage2-ability:${i}`,
+        defaultSourceLabel: env.itemName ?? env.rule.label ?? "Rule",
+      });
+      for (const ev of evaluated) {
+        if (!ABILITY_TARGETS.has(ev.target)) continue;
+        const key = `${ev.target}:${ev.sourceTag}`;
+        if (stage3Targets.has(key)) continue;
+        stage3Targets.add(key);
+        const entry = {
+          target: ev.target,
+          value: ev.value,
+          bonusType: ev.bonusType,
+          sourceTag: ev.sourceTag,
+          sourceLabel: ev.sourceLabel,
+          ...(ev.abilitySource === undefined ? {} : { abilitySource: ev.abilitySource }),
+          ...(ev.abilityDerivation === undefined ? {} : { abilityDerivation: ev.abilityDerivation }),
+        };
+        stage3RuleEntries.add(entry);
+        entries.push(entry);
+      }
+    }
+  }
+
+  const projectedDeltas = actor?._pf1eNextProjectedDeltas ?? actor?.pf1eNext?.projectedDeltas ?? null;
+  const projectedAblModDelta = (abl) => Number(projectedDeltas?.abilityMods?.[abl] ?? 0) || 0;
 
   const pushIfMissing = (entry) => {
     if (!Number.isFinite(entry.value) || entry.value === 0) return;
@@ -2102,8 +2174,8 @@ export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOpt
   }
 
   // 2b. Ability scores (str..cha) — in PF1, only `drain` reduces `ability.total`; null abilities (e.g. Undead Con —) are skipped.
-  // Residual deltas are reconciled as non-shadowing `untyped` (never typed `enhancement`) so legal Belt/Headband items
-  // never trigger false-positive Shadowed Bonus alerts!
+  // Residual deltas are reconciled strictly against native (non-Stage-3-rule) entries and pre-projection totals
+  // so authored `system.rules` ability boosts are never cancelled by synthetic penalties.
   for (const ab of ["str", "dex", "con", "int", "wis", "cha"]) {
     const data = sys.abilities?.[ab];
     if (!data || data.total === null || data.value === null) continue;
@@ -2117,8 +2189,11 @@ export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOpt
     if (Number(data.drain ?? 0) > 0) {
       pushIfMissing({ target: ab, value: -Number(data.drain), bonusType: "penalty", sourceTag: `ability:${ab}:drain`, sourceLabel: "Ability Drain" });
     }
-    const accountedAb = new BonusLedger(entries.filter((e) => e.target === ab)).resolve(ab).total;
-    const bonusDelta = totalVal - accountedAb;
+    const projectedAbl = Number(projectedDeltas?.abilities?.[ab] ?? 0) || 0;
+    const nativeTargetAb = totalVal - projectedAbl;
+    const nativeAbEntries = entries.filter((e) => e.target === ab && !stage3RuleEntries.has(e));
+    const accountedAb = new BonusLedger(nativeAbEntries).resolve(ab).total;
+    const bonusDelta = nativeTargetAb - accountedAb;
     if (bonusDelta !== 0) {
       pushIfMissing({
         target: ab,
@@ -2134,14 +2209,17 @@ export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOpt
   const dexMod = Number(sys.abilities?.dex?.mod ?? 0);
   const maxDex = sys.attributes?.maxDexBonus;
   const effectiveDex = typeof maxDex === "number" && Number.isFinite(maxDex) ? Math.min(dexMod, maxDex) : dexMod;
-  pushIfMissing({
+  const nativeDexMod = dexMod - projectedAblModDelta("dex");
+  const nativeEffectiveDex = typeof maxDex === "number" && Number.isFinite(maxDex) ? Math.min(nativeDexMod, maxDex) : nativeDexMod;
+  const dexAcEntry = {
     target: "ac",
     value: effectiveDex,
     bonusType: "untyped",
     abilitySource: "dex",
     sourceTag: "ability:dex:ac",
     sourceLabel: "Dexterity",
-  });
+  };
+  pushIfMissing(dexAcEntry);
 
   let armorBonus = 0;
   let shieldBonus = 0;
@@ -2173,18 +2251,22 @@ export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOpt
     pushIfMissing(acEntry);
   }
 
-  // Resolve current AC subtotal (excluding live PF1e-Next token-scoped aura rules that aren't baked into native `sys.attributes.ac`)
+  // Reconcile native AC remainder strictly against native (non-Stage-3-rule, non-aura) entries
+  // and pre-projection AC total so Stage-3 `system.rules` & active stances are never cancelled
+  // by synthetic negative penalties.
   const activeAuraRuleList = Array.isArray(spatialOptions?.spatialState?.activeRules)
     ? spatialOptions.spatialState.activeRules
     : [];
   const auraSourceTags = new Set(activeAuraRuleList.map((r) => String(r?.sourceTag ?? "")).filter(Boolean));
   const acNormalTotal = Number(sys.attributes?.ac?.normal?.total ?? 10);
-  const nonAuraEntries = auraSourceTags.size > 0
-    ? entries.filter((e) => !auraSourceTags.has(String(e?.sourceTag ?? "")))
-    : entries;
-  const currentAcLedger = new BonusLedger(nonAuraEntries).resolve("ac");
+  const projectedAcDelta = Number(projectedDeltas?.ac?.normal ?? 0) || 0;
+  const nativeAcTarget = acNormalTotal - projectedAcDelta;
+  const nativeAcEntriesForDiff = entries
+    .filter((e) => e.target === "ac" && !stage3RuleEntries.has(e) && !auraSourceTags.has(String(e?.sourceTag ?? "")))
+    .map((e) => (e === dexAcEntry ? { ...e, value: nativeEffectiveDex } : e));
+  const currentAcLedger = new BonusLedger(nativeAcEntriesForDiff).resolve("ac");
   const acAccounted = 10 + currentAcLedger.total;
-  const acRemainder = acNormalTotal - acAccounted;
+  const acRemainder = nativeAcTarget - acAccounted;
   if (acRemainder !== 0) {
     pushIfMissing({
       target: "ac",
@@ -2203,14 +2285,21 @@ export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOpt
     const ablKey = String(saveObj.ability || defaultAblKey).trim().toLowerCase();
     const base = Number(saveObj.base ?? 0);
     const ablMod = Number(sys.abilities?.[ablKey]?.mod ?? 0) || 0;
+    const nativeSaveAblMod = ablMod - projectedAblModDelta(ablKey);
     const total = Number(saveObj.total ?? (base + ablMod));
+    const projectedSave = Number(projectedDeltas?.saves?.[saveKey] ?? 0) || 0;
+    const nativeSaveTarget = total - projectedSave;
     pushIfMissing({ target: saveKey, value: base, bonusType: "untyped", sourceTag: `save:${saveKey}:base`, sourceLabel: "Base Save" });
-    pushIfMissing({ target: saveKey, value: ablMod, bonusType: "untyped", sourceTag: `save:${saveKey}:ability`, sourceLabel: ablKey.toUpperCase() });
+    const saveAblEntry = { target: saveKey, value: ablMod, bonusType: "untyped", sourceTag: `save:${saveKey}:ability`, sourceLabel: ablKey.toUpperCase() };
+    pushIfMissing(saveAblEntry);
     for (const saveEntry of nativeSaveEntries[saveKey]) {
       pushIfMissing(saveEntry);
     }
-    const accountedSave = new BonusLedger(entries.filter((e) => e.target === saveKey)).resolve(saveKey).total;
-    const diff = total - accountedSave;
+    const nativeSaveEntriesForDiff = entries
+      .filter((e) => e.target === saveKey && !stage3RuleEntries.has(e))
+      .map((e) => (e === saveAblEntry ? { ...e, value: nativeSaveAblMod } : e));
+    const accountedSave = new BonusLedger(nativeSaveEntriesForDiff).resolve(saveKey).total;
+    const diff = nativeSaveTarget - accountedSave;
     if (diff !== 0) {
       pushIfMissing({
         target: saveKey,
@@ -2228,12 +2317,18 @@ export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOpt
     pushIfMissing({ target: "bab", value: babTotal, bonusType: "untyped", sourceTag: "actor:bab", sourceLabel: "Class BAB" });
   }
   const initTotal = Number(sys.attributes?.init?.total ?? dexMod);
-  pushIfMissing({ target: "init", value: dexMod, bonusType: "untyped", sourceTag: "init:dex", sourceLabel: "Dexterity" });
+  const projectedInit = Number(projectedDeltas?.init ?? 0) || 0;
+  const nativeInitTarget = initTotal - projectedInit;
+  const initDexEntry = { target: "init", value: dexMod, bonusType: "untyped", sourceTag: "init:dex", sourceLabel: "Dexterity" };
+  pushIfMissing(initDexEntry);
   for (const initEntry of nativeInitEntries) {
     pushIfMissing(initEntry);
   }
-  const accountedInit = new BonusLedger(entries.filter((e) => e.target === "init")).resolve("init").total;
-  const initOther = initTotal - accountedInit;
+  const nativeInitEntriesForDiff = entries
+    .filter((e) => e.target === "init" && !stage3RuleEntries.has(e))
+    .map((e) => (e === initDexEntry ? { ...e, value: nativeDexMod } : e));
+  const accountedInit = new BonusLedger(nativeInitEntriesForDiff).resolve("init").total;
+  const initOther = nativeInitTarget - accountedInit;
   if (initOther !== 0) {
     pushIfMissing({ target: "init", value: initOther, bonusType: initOther > 0 ? "untyped" : "penalty", sourceTag: "init:misc", sourceLabel: "Feats / Traits / Misc" });
   }
@@ -2430,6 +2525,17 @@ export function buildPipelineBundleFromActor(
         },
       });
     }
+    else if (enabled && extracted.rules.some((r) => r?.key === "RollOption")) {
+      // Include ANY active owned item carrying a RollOption rule (Wondrous Items `equipment`,
+      // `race`, `implant`, `loot`, `attack`, etc.) so custom toggles surface in the Combat Dock.
+      ownedStanceItems.push({
+        id: String(item.id),
+        name: String(item.name ?? tag),
+        tag,
+        type: String(item.type),
+        enabled: true,
+      });
+    }
 
     if (extracted.equippedArmor) {
       equippedArmors.push(extracted.equippedArmor);
@@ -2579,6 +2685,10 @@ export function buildPipelineBundleFromActor(
     = abpActorKind === "companion" && abpConfig.tweaks.companionAbpMode === "none"
       ? DEFAULT_ABP_RULES_CONFIG
       : abpConfig;
+  const storedChoices = {
+    ...actor?.flags?.pf1?.choices,
+    ...actor?.flags?.["pf1-next"]?.choices,
+  };
 
   const pipelineInput = {
     actorId: String(actor?.id ?? "actor"),
@@ -2625,6 +2735,7 @@ export function buildPipelineBundleFromActor(
     ...(effectivePipelineConditions.length > 0 ? { conditions: effectivePipelineConditions } : {}),
     inAntimagicField: Boolean(resolvedSpatialState?.inAntimagicField),
     rollOptionToggles,
+    storedChoices,
   };
 
   const preparedActor = DEFAULT_ACTOR_PREPARATION_PIPELINE.prepare(pipelineInput);
@@ -2972,6 +3083,42 @@ function classifyTokenDisposition(doc) {
   return "neutral";
 }
 
+function isOpposingDispositionForAutoTarget(attackerDisp, candidateDisp) {
+  // Never auto-target SECRET (-2, e.g. Traps / secret-faction NPCs) or Neutral bystanders!
+  if (candidateDisp === "secret" || candidateDisp === "neutral") return false;
+  if (attackerDisp === "friendly") return candidateDisp === "hostile";
+  // Both Hostile (-1) and Secret (-2, e.g. ambush monsters/traps) oppose Friendly (+1) PCs.
+  if (attackerDisp === "hostile" || attackerDisp === "secret") return candidateDisp === "friendly";
+  // Neutral (0) attackers have no automatic opposing side and require explicit targeting.
+  return false;
+}
+
+function resolveActorTokenDisposition(actor, explicitDisposition = null) {
+  if (explicitDisposition !== null && explicitDisposition !== undefined) {
+    if (typeof explicitDisposition === "string") {
+      const normalized = explicitDisposition.trim().toLowerCase();
+      if (normalized === "friendly" || normalized === "hostile" || normalized === "neutral" || normalized === "secret") {
+        return normalized;
+      }
+    }
+    if (typeof explicitDisposition === "number" && Number.isFinite(explicitDisposition)) {
+      return classifyTokenDisposition({ disposition: explicitDisposition });
+    }
+  }
+  const tokenDoc = actor?.token ?? actor?.getActiveTokens?.()?.[0]?.document ?? null;
+  if (tokenDoc && tokenDoc.disposition !== undefined && tokenDoc.disposition !== null) {
+    return classifyTokenDisposition(tokenDoc);
+  }
+  const protoDisp = actor?.prototypeToken?.disposition;
+  if (protoDisp !== undefined && protoDisp !== null) {
+    return classifyTokenDisposition({ disposition: protoDisp });
+  }
+  if (actor?.type === "npc" && actor?.hasPlayerOwner !== true) {
+    return "hostile";
+  }
+  return "friendly";
+}
+
 /**
  * Zero-Wire-safe visibility guard for injecting target creature types/subtypes into
  * roll options for automatic `Bane` matching:
@@ -3216,11 +3363,7 @@ function isEnemyTokenEligibleForAutoTarget(candidate, attackerToken, attackerDis
   if (!isTokenVisiblyTargetable(candidate, attackerToken, isViewerGM)) return false;
   const doc = candidate.document ?? candidate;
   const candDisp = classifyTokenDisposition(doc);
-  // Never auto-target SECRET (-2, e.g. Traps / secret-faction NPCs) or Neutral bystanders!
-  if (candDisp === "secret" || candDisp === "neutral") return false;
-  return attackerDisposition === "hostile"
-    ? candDisp === "friendly"
-    : candDisp === "hostile";
+  return isOpposingDispositionForAutoTarget(attackerDisposition, candDisp);
 }
 
 /**
@@ -3287,6 +3430,7 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
   let attackerTacticalPre = null;
   if (!targetToken && attackerToken) {
     attackerTacticalPre = adaptFoundryTokenToTactical(attackerToken, gridSizePx, strike, activeStances);
+    const attackerExactDisp = classifyTokenDisposition(attackerToken.document ?? attackerToken);
     const firearmDecision = resolveFirearmRangeDecision({
       isFirearm: Boolean(strike?.isFirearm),
       firearmEra: strike?.firearmEra ?? null,
@@ -3301,7 +3445,7 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
       : Infinity;
 
     const candidates = placeables
-      .filter((t) => isEnemyTokenEligibleForAutoTarget(t, attackerToken, attackerTacticalPre.disposition, isViewerGM))
+      .filter((t) => isEnemyTokenEligibleForAutoTarget(t, attackerToken, attackerExactDisp, isViewerGM))
       .map((t) => {
         const candTact = adaptFoundryTokenToTactical(t, gridSizePx);
         const spatial = evaluateTokenSpatialRelation(attackerToken, t, attackerTacticalPre, candTact, {
@@ -3335,12 +3479,11 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
       }
     }
     else if (isMelee) {
-      // Melee attack with no explicit target AND no eligible hostile enemy within legal reach -> blocked!
+      // Melee attack with no explicit target AND no eligible opposing enemy within legal reach -> blocked!
       // Evaluate viewer diagnostics AND public-audience diagnostics independently so GM-visible invisible
       // tokens NEVER leak into persisted public banners or public Out-of-Reach distance tags!
-      const attackerDisp = attackerTacticalPre.disposition;
-      const sameSideLabel = attackerDisp === "hostile" ? "Hostile" : "Friendly";
-      const targetSideLabel = attackerDisp === "hostile" ? "Friendly" : "Hostile";
+      const attackerDisp = attackerExactDisp;
+      const isHostileOrSecretAttacker = attackerDisp === "hostile" || attackerDisp === "secret";
 
       const computeNoMeleeDiag = (viewerCanSeeInvisible, usePublicNames) => {
         const diagCandidates = viewerCanSeeInvisible === isViewerGM
@@ -3371,6 +3514,10 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
         let adjacentNeutral = null;
         let adjacentSameSide = null;
         let adjacentIncapacitated = null;
+        let adjacentAnyForNeutral = null;
+        let adjacentIncapacitatedAny = null;
+        const quickTargets = [];
+
         if (!deadZoneEnemy) {
           for (const t of placeables) {
             if (!t || t.id === attackerToken?.id) continue;
@@ -3390,18 +3537,54 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
             });
             if (!nSpatial.inReach) continue;
 
-            if (isTokenIncapacitated(t)) {
-              const isHostileSide = attackerDisp === "hostile" ? tDisp === "friendly" : tDisp === "hostile";
-              if (isHostileSide && !adjacentIncapacitated) {
+            const tokId = String(t.id ?? tDoc.id ?? "");
+            const dispLabel = tDisp === "friendly" ? "Friendly" : (tDisp === "hostile" ? "Hostile" : "Neutral");
+            const incapacitated = isTokenIncapacitated(t);
+            const safeViewerName = getViewerSafeTokenName(t, viewerCanSeeInvisible, "a creature");
+            const safePublicName = getViewerSafeTokenName(t, false, "a creature", { publicAudience: true });
+
+            if (!usePublicNames && tokId) {
+              quickTargets.push({
+                tokenId: tokId,
+                name: safeViewerName,
+                distFt: nSpatial.distanceFt,
+                disposition: tDisp,
+                dispositionLabel: dispLabel,
+                incapacitated,
+              });
+            }
+
+            if (incapacitated) {
+              if (!adjacentIncapacitatedAny) {
+                adjacentIncapacitatedAny = {
+                  name: safeViewerName,
+                  publicName: safePublicName,
+                  distFt: nSpatial.distanceFt,
+                };
+              }
+              if (isOpposingDispositionForAutoTarget(attackerDisp, tDisp) && !adjacentIncapacitated) {
                 adjacentIncapacitated = {
-                  name: getViewerSafeTokenName(t, viewerCanSeeInvisible, "a creature"),
-                  publicName: getViewerSafeTokenName(t, false, "a creature", { publicAudience: true }),
+                  name: safeViewerName,
+                  publicName: safePublicName,
                   distFt: nSpatial.distanceFt,
                 };
               }
               continue;
             }
             if (!isTokenVisiblyTargetable(t, attackerToken, viewerCanSeeInvisible)) continue;
+
+            if (attackerDisp === "neutral") {
+              if (!adjacentAnyForNeutral) {
+                adjacentAnyForNeutral = {
+                  name: safeViewerName,
+                  publicName: safePublicName,
+                  distFt: nSpatial.distanceFt,
+                  dispositionLabel: dispLabel,
+                };
+              }
+              continue;
+            }
+
             if (tDisp === "neutral" && !adjacentNeutral) {
               adjacentNeutral = {
                 name: getViewerSafeTokenName(t, viewerCanSeeInvisible, "a neutral creature"),
@@ -3409,8 +3592,8 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
                 distFt: nSpatial.distanceFt,
               };
             }
-            else if (tDisp === attackerDisp && !adjacentSameSide) {
-              const fallbackAlly = attackerDisp === "hostile" ? "a hostile ally" : "a friendly token";
+            else if ((tDisp === attackerDisp || (attackerDisp === "secret" && tDisp === "hostile")) && !adjacentSameSide) {
+              const fallbackAlly = isHostileOrSecretAttacker ? "a hostile creature" : "a friendly token";
               adjacentSameSide = {
                 name: getViewerSafeTokenName(t, viewerCanSeeInvisible, fallbackAlly),
                 publicName: getViewerSafeTokenName(t, false, fallbackAlly, { publicAudience: true }),
@@ -3420,10 +3603,25 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
           }
         }
 
+        quickTargets.sort((a, b) => (Number(a.incapacitated) - Number(b.incapacitated)) || (a.distFt - b.distFt) || a.tokenId.localeCompare(b.tokenId));
+
         let message;
         if (deadZoneEnemy) {
           const dzName = usePublicNames ? deadZoneEnemy.publicName : deadZoneEnemy.name;
           message = `No enemy in reach — ${dzName} is adjacent (${deadZoneEnemy.distFt} ft.), inside your reach weapon's dead zone (threatens ${deadZoneEnemy.spatial.minReachFt}–${effectiveReachFt} ft.). Move or switch weapon.`;
+        }
+        else if (attackerDisp === "neutral") {
+          if (adjacentAnyForNeutral) {
+            const aName = usePublicNames ? adjacentAnyForNeutral.publicName : adjacentAnyForNeutral.name;
+            message = `Attacker is marked Neutral (auto-targeting disabled) — ${aName} is within ${effectiveReachFt} ft. melee reach (${adjacentAnyForNeutral.distFt} ft.). Press T to target it or use Override.`;
+          }
+          else if (adjacentIncapacitatedAny) {
+            const iName = usePublicNames ? adjacentIncapacitatedAny.publicName : adjacentIncapacitatedAny.name;
+            message = `Attacker is marked Neutral (auto-targeting disabled) — ${iName} is adjacent (${adjacentIncapacitatedAny.distFt} ft.) but unconscious or defeated. Press T to target it or use Override.`;
+          }
+          else {
+            message = `Attacker is marked Neutral (auto-targeting disabled) and no visible creature is within ${effectiveReachFt} ft. melee reach. Move closer and press T to target a token.`;
+          }
         }
         else if (adjacentNeutral && nearestEnemy) {
           const nName = usePublicNames ? adjacentNeutral.publicName : adjacentNeutral.name;
@@ -3437,11 +3635,27 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
         else if (adjacentSameSide && nearestEnemy) {
           const fName = usePublicNames ? adjacentSameSide.publicName : adjacentSameSide.name;
           const hName = usePublicNames ? nearestEnemy.publicName : nearestEnemy.name;
-          message = `No opposing enemy within ${effectiveReachFt} ft. melee reach — ${fName} is adjacent (${adjacentSameSide.distFt} ft.) but marked ${sameSideLabel}, and nearest enemy is ${hName} (${nearestEnemy.distFt} ft. away). Press T to target it or set its token Disposition to ${targetSideLabel}.`;
+          if (attackerDisp === "friendly") {
+            message = `No opposing enemy within ${effectiveReachFt} ft. melee reach — ${fName} is adjacent (${adjacentSameSide.distFt} ft.) and also marked Friendly (same side), and nearest enemy is ${hName} (${nearestEnemy.distFt} ft. away). Press T to target it or set its token Disposition to Hostile.`;
+          }
+          else if (attackerDisp === "hostile") {
+            message = `No opposing enemy within ${effectiveReachFt} ft. melee reach — ${fName} is adjacent (${adjacentSameSide.distFt} ft.) and also marked Hostile (same side), and nearest enemy is ${hName} (${nearestEnemy.distFt} ft. away). Press T to target it or use Override.`;
+          }
+          else {
+            message = `No opposing enemy within ${effectiveReachFt} ft. melee reach — ${fName} is adjacent (${adjacentSameSide.distFt} ft.) and marked Hostile, and nearest enemy is ${hName} (${nearestEnemy.distFt} ft. away). Press T to target it or use Override.`;
+          }
         }
         else if (adjacentSameSide) {
           const fName = usePublicNames ? adjacentSameSide.publicName : adjacentSameSide.name;
-          message = `No opposing enemy within ${effectiveReachFt} ft. melee reach — ${fName} is adjacent (${adjacentSameSide.distFt} ft.) but marked ${sameSideLabel}. Press T to target it, or set its token Disposition to ${targetSideLabel} for auto-targeting.`;
+          if (attackerDisp === "friendly") {
+            message = `No opposing enemy within ${effectiveReachFt} ft. melee reach — ${fName} is adjacent (${adjacentSameSide.distFt} ft.) and also marked Friendly (same side). Press T to target it, or set its token Disposition to Hostile for auto-targeting.`;
+          }
+          else if (attackerDisp === "hostile") {
+            message = `No opposing enemy within ${effectiveReachFt} ft. melee reach — ${fName} is adjacent (${adjacentSameSide.distFt} ft.) and also marked Hostile (same side). Press T to target it or use Override.`;
+          }
+          else {
+            message = `No opposing enemy within ${effectiveReachFt} ft. melee reach — ${fName} is adjacent (${adjacentSameSide.distFt} ft.) and marked Hostile. Press T to target it or use Override.`;
+          }
         }
         else if (adjacentIncapacitated) {
           const iName = usePublicNames ? adjacentIncapacitated.publicName : adjacentIncapacitated.name;
@@ -3456,11 +3670,13 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
         }
 
         const distFt = nearestEnemy?.distFt
+          ?? adjacentAnyForNeutral?.distFt
           ?? adjacentNeutral?.distFt
           ?? adjacentSameSide?.distFt
           ?? adjacentIncapacitated?.distFt
+          ?? adjacentIncapacitatedAny?.distFt
           ?? null;
-        return { message, distFt };
+        return { message, distFt, quickTargets: quickTargets.slice(0, 3) };
       };
 
       const viewerDiag = computeNoMeleeDiag(isViewerGM, false);
@@ -3471,6 +3687,7 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
         autoTargeted: false,
         autoTargetTiedCount: 0,
         noMeleeEnemyInReach: true,
+        quickTargetCandidates: viewerDiag.quickTargets,
         attackerToken,
         targetToken: null,
         targetName: null,
@@ -3510,6 +3727,7 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
       autoTargeted: false,
       autoTargetTiedCount: 0,
       noMeleeEnemyInReach: false,
+      quickTargetCandidates: [],
       attackerToken,
       targetToken: null,
       targetName: null,
@@ -3551,6 +3769,7 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
       autoTargeted: false,
       autoTargetTiedCount: 0,
       noMeleeEnemyInReach: false,
+      quickTargetCandidates: [],
       attackerToken: null,
       targetToken,
       targetName,
@@ -3708,6 +3927,7 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
     autoTargeted,
     autoTargetTiedCount,
     noMeleeEnemyInReach: false,
+    quickTargetCandidates: [],
     attackerToken,
     targetToken,
     targetName,
@@ -6407,8 +6627,35 @@ export function getAvailableClassActionsForActor(actor) {
   if (bardLvl >= 8 && hasFeature(/\bdirge\s+of\s+doom\b/i)) {
     add("dirge-of-doom", "Dirge of Doom", "class-mode");
   }
+  if (hasFeature(/\bdazzling\s+display\b/i)) {
+    add("dazzling-display", "Dazzling Display", "area-demoralize");
+  }
+  if (hasFeature(/\bdreadful\s+carnage\b/i)) {
+    add("dreadful-carnage", "Dreadful Carnage", "area-demoralize");
+  }
 
   return actions;
+}
+
+/**
+ * Returns basic universal combat actions available to any actor (such as Intimidate: Demoralize)
+ * plus feat/spell/deed-gated Demoralize & Area-Demoralize actions (Dazzling Display, Dreadful
+ * Carnage, Gory Finish, Violent Display, Blistering Invective, Cornugon Smash, Enforcer,
+ * Menacing Swordplay, Intimidating Glare) when owned.
+ *
+ * @param actor
+ */
+export function getAvailableBasicActionsForActor(actor) {
+  if (!actor) return [];
+  const items = Array.from(actor.items ?? []).filter((i) => i && !i.system?.disabled);
+  return getDemoralizeActionsForActorItems(items).map((spec) => ({
+    kind: spec.mode,
+    label: spec.label,
+    category: spec.area ? "area-demoralize" : (spec.mode === "demoralize" ? "basic-action" : "demoralize-variant"),
+    actionCost: spec.actionCost,
+    rangeFt: spec.radiusFt,
+    area: spec.area,
+  }));
 }
 
 /**
@@ -6716,6 +6963,71 @@ export function evaluateActorClassAction(actor, actionKind, params = {}) {
         mode: "dirge-of-doom",
         bardLevel: Number(params.bardLevel ?? classes.bard ?? 1),
       });
+
+    case "demoralize":
+    case "dazzling-display":
+    case "dreadful-carnage":
+    case "gory-finish":
+    case "violent-display":
+    case "blistering-invective":
+    case "cornugon-smash":
+    case "enforcer":
+    case "menacing-swordplay":
+    case "intimidating-glare":
+    case "area-demoralize": {
+      const detectedMods = detectActorDemoralizeModifiers(items, actor.flags);
+      const actorToken = params.actorToken ?? {
+        id: String(actor.id ?? "actor"),
+        name: String(actor.name ?? "Actor"),
+        x: Number(params.actorX ?? 0),
+        y: Number(params.actorY ?? 0),
+        elevationFt: Number(params.actorElevationFt ?? 0),
+        levelId: params.levelId ?? null,
+        disposition: resolveActorTokenDisposition(actor, params.actorDisposition),
+      };
+      const actorSize = String(params.actorSize ?? sys.traits?.size ?? "med");
+      const checkTotal = Number(
+        params.checkTotal
+        ?? (Number(params.d20Roll ?? 10) + Number(sys.skills?.int?.mod ?? 0)),
+      );
+      const actorInput = {
+        token: actorToken,
+        size: actorSize,
+        checkTotal,
+        sizeModifierAlreadyApplied: Boolean(params.sizeModifierAlreadyApplied),
+        bonusDurationRounds: Number(params.bonusDurationRounds ?? detectedMods.bonusDurationRounds),
+        allowFearEscalation: params.allowFearEscalation === undefined
+          ? detectedMods.allowFearEscalation
+          : Boolean(params.allowFearEscalation),
+        ...(params.nonlethalDamageDealt === undefined ? {} : { nonlethalDamageDealt: Number(params.nonlethalDamageDealt) }),
+        ...(params.isCriticalHit === undefined ? {} : { isCriticalHit: Boolean(params.isCriticalHit) }),
+        ...(params.frightenThresholdRounds === undefined
+          ? (detectedMods.frightenThresholdRounds === null ? {} : { frightenThresholdRounds: detectedMods.frightenThresholdRounds })
+          : { frightenThresholdRounds: params.frightenThresholdRounds }),
+        mode: kind,
+      };
+      const isSingleTargetMode
+        = kind === "demoralize"
+          || kind === "cornugon-smash"
+          || kind === "enforcer"
+          || kind === "menacing-swordplay"
+          || kind === "intimidating-glare";
+      if (isSingleTargetMode && params.target && !Array.isArray(params.candidates)) {
+        return evaluateDemoralizeTarget(actorInput, params.target, {
+          maxRangeFt: Number(params.radiusFt ?? params.maxRangeFt ?? 30),
+          ...(Array.isArray(params.blockers) ? { blockers: params.blockers } : {}),
+          ...(typeof params.checkLineOfEffect === "function" ? { checkLineOfEffect: params.checkLineOfEffect } : {}),
+        });
+      }
+      return evaluateAreaDemoralize(actorInput, Array.isArray(params.candidates) ? params.candidates : [], {
+        radiusFt: Number(params.radiusFt ?? params.maxRangeFt ?? 30),
+        shape: params.shape === "cone" ? "cone" : "emanation",
+        affects: params.affects ?? "enemies",
+        ...(params.placedOrigin ? { placedOrigin: params.placedOrigin } : {}),
+        ...(Array.isArray(params.blockers) ? { blockers: params.blockers } : {}),
+        ...(typeof params.checkLineOfEffect === "function" ? { checkLineOfEffect: params.checkLineOfEffect } : {}),
+      });
+    }
 
     default:
       return null;

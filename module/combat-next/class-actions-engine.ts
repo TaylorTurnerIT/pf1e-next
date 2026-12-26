@@ -1560,6 +1560,10 @@ export function evaluateWeaponEnhancementBudget(
   const finalNumericEnh = effectiveBaseEnh + addedNumericEnh;
   const spentPoints = addedNumericEnh + propCost;
 
+  if (finalNumericEnh > maxNumericEnh && !errors.some((e) => e.startsWith("Numeric enhancement cannot exceed"))) {
+    errors.push(`Numeric enhancement cannot exceed +${maxNumericEnh} (weapon already +${baseEnh}).`);
+  }
+
   if (spentPoints > budget) {
     errors.push(`Enhancement allocation costs ${spentPoints} points, exceeding budget of ${budget}.`);
   }

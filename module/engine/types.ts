@@ -278,6 +278,13 @@ export interface PF1RuleElementBase {
   citation?: RuleCitation;
 }
 
+export type RuleModifierScope = "actor" | "this-item";
+
+export interface RollOptionProhibitions {
+  blocksSpellcasting?: boolean;
+  blocksConcentration?: boolean;
+}
+
 export interface FlatModifierRule extends PF1RuleElementBase {
   key: "FlatModifier";
   selector: string | string[];
@@ -290,6 +297,9 @@ export interface FlatModifierRule extends PF1RuleElementBase {
   maxCap?: number | null;
   minFloor?: number | null;
   deferred?: boolean;
+  scope?: RuleModifierScope;
+  enhancementDelta?: number;
+  drBypass?: "all" | string[];
 }
 
 export interface StatReplacementRule extends PF1RuleElementBase {
@@ -324,6 +334,8 @@ export interface RollOptionRule extends PF1RuleElementBase {
   placement?: "combat-dock" | "sheet-actions" | "roll-dialog" | "hidden";
   suboptions?: Array<{ value: string; label: string; predicate?: PredicateStatement[] }>;
   mutuallyExclusiveWith?: string[];
+  exclusiveGroup?: string;
+  prohibitions?: RollOptionProhibitions;
   actionCost?: "passive" | "free" | "swift" | "move" | "standard";
   resourceCost?: { poolTag: string; amount: number; per: "round" | "use" | "minute" } | null;
 }
@@ -410,10 +422,18 @@ export interface DamageDiceRule extends PF1RuleElementBase {
   diceNumber?: number | FormulaString | BracketedValue<number>;
   dieSize?: "d2" | "d3" | "d4" | "d6" | "d8" | "d10" | "d12" | null;
   damageType: string;
-  category: "weapon-base" | "precision" | "elemental" | "energy" | "bleed" | "vital-strike";
+  category:
+    | "weapon-base"
+    | "weapon-extra"
+    | "precision"
+    | "elemental"
+    | "energy"
+    | "bleed"
+    | "vital-strike";
   multiplyOnCrit?: boolean;
   sizeStepDelta?: { steps: number; kind: "actual" | "effective" } | null;
   overrideBaseDie?: string | null;
+  scope?: RuleModifierScope;
 }
 
 export interface CriticalSpecRule extends PF1RuleElementBase {
