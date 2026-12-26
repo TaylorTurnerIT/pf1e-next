@@ -41,52 +41,65 @@ export const OVERLAP_FAMILIES = [
 
 let _tsOverlapHookRegistered = false;
 let _overlapExtraModulesPromise = null;
+let _pureTsPf1eNextPromise = null;
+
+function ensureTsRegisterHooks() {
+  if (_tsOverlapHookRegistered) return;
+  _tsOverlapHookRegistered = true;
+}
+
+async function registerTsNodeHooks() {
+  if (_tsOverlapHookRegistered) return;
+  const tsMod = await import("typescript");
+  const ts = tsMod.default ?? tsMod;
+  registerHooks({
+    resolve(specifier, context, nextResolve) {
+      if (
+        (specifier.startsWith("./") || specifier.startsWith("../"))
+        && context.parentURL?.startsWith("file://")
+        && !/\.[a-z]+$/i.test(specifier)
+      ) {
+        const baseDir = path.dirname(fileURLToPath(context.parentURL));
+        const tsCandidate = path.resolve(baseDir, `${specifier}.ts`);
+        if (fs.existsSync(tsCandidate)) {
+          return { url: pathToFileURL(tsCandidate).href, shortCircuit: true };
+        }
+        const idxCandidate = path.resolve(baseDir, specifier, "index.ts");
+        if (fs.existsSync(idxCandidate)) {
+          return { url: pathToFileURL(idxCandidate).href, shortCircuit: true };
+        }
+      }
+      return nextResolve(specifier, context);
+    },
+    load(url, context, nextLoad) {
+      if (url.startsWith("file://") && url.endsWith(".ts")) {
+        const source = fs.readFileSync(fileURLToPath(url), "utf8");
+        const out = ts.transpileModule(source, {
+          compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+        });
+        return { format: "module", source: out.outputText, shortCircuit: true };
+      }
+      if (url.startsWith("file://") && url.endsWith(".json")) {
+        const source = fs.readFileSync(fileURLToPath(url), "utf8");
+        return { format: "json", source, shortCircuit: true };
+      }
+      return nextLoad(url, context);
+    },
+  });
+  ensureTsRegisterHooks();
+}
 
 /**
  * Load pure-TS combat-next modules that are not re-exported by `module/combat-next/index.ts`
  * (`hp-adjustment.ts`, `hp-state-machine.ts`, `class-actions-engine.ts`) inside plain Node 24
  * so Wave C overlap evaluators always execute the real `pf1e-next` TypeScript engines.
  *
- * @returns {Promise<{ hpAdjustment: object, hpStateMachine: object, classActions: object }>} Loaded namespaces.
+ * @returns {Promise<object>} Loaded namespaces.
  */
 async function loadOverlapCombatNextModules() {
   if (_overlapExtraModulesPromise) return _overlapExtraModulesPromise;
   _overlapExtraModulesPromise = (async () => {
-    if (!_tsOverlapHookRegistered) {
-      const tsMod = await import("typescript");
-      const ts = tsMod.default ?? tsMod;
-      registerHooks({
-        resolve(specifier, context, nextResolve) {
-          if (
-            (specifier.startsWith("./") || specifier.startsWith("../"))
-            && context.parentURL?.startsWith("file://")
-            && !/\.[a-z]+$/i.test(specifier)
-          ) {
-            const baseDir = path.dirname(fileURLToPath(context.parentURL));
-            const tsCandidate = path.resolve(baseDir, `${specifier}.ts`);
-            if (fs.existsSync(tsCandidate)) {
-              return { url: pathToFileURL(tsCandidate).href, shortCircuit: true };
-            }
-            const idxCandidate = path.resolve(baseDir, specifier, "index.ts");
-            if (fs.existsSync(idxCandidate)) {
-              return { url: pathToFileURL(idxCandidate).href, shortCircuit: true };
-            }
-          }
-          return nextResolve(specifier, context);
-        },
-        load(url, context, nextLoad) {
-          if (url.startsWith("file://") && url.endsWith(".ts")) {
-            const source = fs.readFileSync(fileURLToPath(url), "utf8");
-            const out = ts.transpileModule(source, {
-              compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
-            });
-            return { format: "module", source: out.outputText, shortCircuit: true };
-          }
-          return nextLoad(url, context);
-        },
-      });
-      _tsOverlapHookRegistered = true;
-    }
+    await registerTsNodeHooks();
     const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
     const [hpAdjustment, hpStateMachine, classActions, abpEngine, companionEngine, rulesPipeline] = await Promise.all([
       import(pathToFileURL(path.join(repoRoot, "module/combat-next/hp-adjustment.ts")).href),
@@ -99,6 +112,50 @@ async function loadOverlapCombatNextModules() {
     return { hpAdjustment, hpStateMachine, classActions, abpEngine, companionEngine, rulesPipeline };
   })();
   return _overlapExtraModulesPromise;
+}
+
+/**
+ * Load the pure-TS `pf1eNext` bundle directly in plain Node 24 without requiring a local
+ * Foundry VTT installation (used when `--foundry-sample-rate 0`, e.g., CI / Linux / HPC).
+ *
+ * @returns {Promise<object>} Pure-TS `pf1eNext` namespace bag.
+ */
+async function loadPureTsPf1eNext() {
+  if (_pureTsPf1eNextPromise) return _pureTsPf1eNextPromise;
+  _pureTsPf1eNextPromise = (async () => {
+    await registerTsNodeHooks();
+    const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+    const [engine, rules, combat, ux, compat, extraMods] = await Promise.all([
+      import(pathToFileURL(path.join(repoRoot, "module/engine/index.ts")).href),
+      import(pathToFileURL(path.join(repoRoot, "module/rules/index.ts")).href),
+      import(pathToFileURL(path.join(repoRoot, "module/combat-next/index.ts")).href),
+      import(pathToFileURL(path.join(repoRoot, "module/ux-next/index.ts")).href),
+      import(pathToFileURL(path.join(repoRoot, "module/compat/index.ts")).href),
+      loadOverlapCombatNextModules(),
+    ]);
+    if (typeof rules.loadCompiledRuleIndex === "function" && typeof rules.setDefaultCompiledRuleIndex === "function") {
+      const nextOverridesDir = path.join(repoRoot, "packs/next-overrides");
+      const compiledIndex = await rules.loadCompiledRuleIndex(async (filename) => {
+        const fp = path.join(nextOverridesDir, filename);
+        return fs.existsSync(fp) ? JSON.parse(fs.readFileSync(fp, "utf8")) : null;
+      });
+      rules.setDefaultCompiledRuleIndex(compiledIndex);
+    }
+    return {
+      engine,
+      rules,
+      combat,
+      ux,
+      compat,
+      hpAdjustment: extraMods.hpAdjustment,
+      hpStateMachine: extraMods.hpStateMachine,
+      classActions: extraMods.classActions,
+      abpEngine: extraMods.abpEngine,
+      companionEngine: extraMods.companionEngine,
+      rulesPipeline: extraMods.rulesPipeline,
+    };
+  })();
+  return _pureTsPf1eNextPromise;
 }
 
 /**
@@ -180,23 +237,39 @@ export async function runDifferentialCampaign(options = {}) {
   const quiet = Boolean(options.quiet);
   const startWall = performance.now();
 
-  // Boot real Headless-Node Foundry v14 ONCE for both Tier 1 (`pf1eNext` + compiled packs)
-  // and Tier 2 (real `ActorPF` execution).
-  const foundryEval = await createFoundryEvaluator({
-    preloadPacks: ["classes"],
-  });
-  const needsOverlapModules = overlap || resolvedFamilies.some((f) => f.startsWith("overlap_"));
-  let pf1eNext = foundryEval.pf1eNext;
-  if (needsOverlapModules) {
-    const extraMods = await loadOverlapCombatNextModules();
-    pf1eNext = {
-      ...foundryEval.pf1eNext,
-      hpAdjustment: extraMods.hpAdjustment,
-      hpStateMachine: extraMods.hpStateMachine,
-      classActions: extraMods.classActions,
-      abpEngine: extraMods.abpEngine,
-      companionEngine: extraMods.companionEngine,
-      rulesPipeline: extraMods.rulesPipeline,
+  // Boot real Headless-Node Foundry v14 when sampling > 0; otherwise load pure-TS
+  // `pf1eNext` directly so CI and headless Linux/HPC environments need no Foundry app.
+  let foundryEval;
+  let pf1eNext;
+  if (foundrySampleRate > 0) {
+    foundryEval = await createFoundryEvaluator({
+      preloadPacks: ["classes"],
+    });
+    const needsOverlapModules = overlap || resolvedFamilies.some((f) => f.startsWith("overlap_"));
+    pf1eNext = foundryEval.pf1eNext;
+    if (needsOverlapModules) {
+      const extraMods = await loadOverlapCombatNextModules();
+      pf1eNext = {
+        ...foundryEval.pf1eNext,
+        hpAdjustment: extraMods.hpAdjustment,
+        hpStateMachine: extraMods.hpStateMachine,
+        classActions: extraMods.classActions,
+        abpEngine: extraMods.abpEngine,
+        companionEngine: extraMods.companionEngine,
+        rulesPipeline: extraMods.rulesPipeline,
+      };
+    }
+  }
+  else {
+    pf1eNext = await loadPureTsPf1eNext();
+    foundryEval = {
+      pf1eNext,
+      getStats: () => ({
+        bootMs: 0,
+        foundryVersion: "disabled",
+        actorsCreated: 0,
+        totalEvalMs: 0,
+      }),
     };
   }
 
@@ -548,9 +621,12 @@ export async function runDifferentialCampaign(options = {}) {
     });
 
     if (
-      minimalRecord.family === "derived_sheet"
-      || minimalRecord.family === "stateful_mutation"
-      || minimalRecord.family === "legality"
+      foundrySampleRate > 0
+      && (
+        minimalRecord.family === "derived_sheet"
+        || minimalRecord.family === "stateful_mutation"
+        || minimalRecord.family === "legality"
+      )
     ) {
       foundryVerifyIndices.push(shrunkEntries.length - 1);
       foundryVerifyQueue.push(minimalRecord);
