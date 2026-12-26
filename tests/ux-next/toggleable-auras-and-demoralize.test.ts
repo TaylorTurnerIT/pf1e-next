@@ -828,5 +828,34 @@ describe("Keyword-Audited Generalized Auras, Placed Zone Presets & Demoralize Va
     expect(thugRes.applied).toBe(true);
     expect(thugRes.conditionId).toBe("frightened");
     expect(thugRes.durationRounds).toBe(1);
+
+    // Hostile NPC actor resolves its own Hostile token disposition for area-demoralize instead of defaulting to Friendly
+    const hostileDragon = {
+      id: "dragon-1",
+      name: "Red Dragon",
+      type: "npc",
+      token: { disposition: -1 },
+      items: [],
+      system: { traits: { size: "huge" }, skills: { int: { mod: 18 } } },
+    };
+    const pcTarget = {
+      token: { id: "pc-1", name: "Kaelen", x: 1, y: 0, elevationFt: 0, levelId: null, disposition: "friendly" as const },
+      hitDice: 10,
+      wisMod: 1,
+      size: "med",
+    };
+    const hostileAlly = {
+      token: { id: "fg-1", name: "Fire Giant", x: 1, y: 1, elevationFt: 0, levelId: null, disposition: "hostile" as const },
+      hitDice: 10,
+      wisMod: 1,
+      size: "lg",
+    };
+    const dragonDemoralize: any = evaluateActorClassAction(hostileDragon, "area-demoralize", {
+      checkTotal: 30,
+      candidates: [pcTarget, hostileAlly],
+    });
+    expect(dragonDemoralize.affectedTargets).toHaveLength(1);
+    expect(dragonDemoralize.targets.map((t: any) => t.targetTokenId)).toEqual(["pc-1"]);
+    expect(dragonDemoralize.targets[0]?.applied).toBe(true);
   });
 });
