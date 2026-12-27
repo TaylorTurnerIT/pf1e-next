@@ -1,11 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-25T19:35:53Z",
-  "prover_commit": "e136d0b",
+  "generated_at_utc": "2026-12-27T01:44:02Z",
+  "prover_commit": "302c4cd",
   "original_book_verified": false,
   "build_count": 10,
   "negative_trap_count": 15,
-  "overlap_golden_vector_count": 18,
+  "overlap_golden_vector_count": 20,
+  "abp_golden_vector_count": 8,
   "builds": [
     {
       "build_id": "alchemist12_fast_bombs_eitr",
@@ -2503,7 +2504,7 @@
   ],
   "formal_prover_self_test": {
     "solver": "z3-5.5.0 + lean-4.31.0-v1.2.0",
-    "tracked_axioms_count": 67,
+    "tracked_axioms_count": 72,
     "legal_total": 20,
     "legal_passed_z3_and_lean": 20,
     "traps_total": 135,
@@ -3816,7 +3817,7 @@
     "original_book_verified": false
   },
   "lean_theorem_witnesses": {
-    "theorem_count": 305,
+    "theorem_count": 319,
     "sorry_count": 0,
     "sorry_locations": [],
     "theorems": [
@@ -3874,6 +3875,71 @@
         "module": "PF1e.AbilityTypes",
         "theorem": "amf_exception_preserves_exempt_effects",
         "full_name": "PF1e.AbilityTypes.amf_exception_preserves_exempt_effects"
+      },
+      {
+        "module": "PF1e.AutomaticBonusProgression",
+        "theorem": "abp_citation_provenance_unverified",
+        "full_name": "PF1e.AutomaticBonusProgression.abp_citation_provenance_unverified"
+      },
+      {
+        "module": "PF1e.AutomaticBonusProgression",
+        "theorem": "abp_disabled_zero_delta",
+        "full_name": "PF1e.AutomaticBonusProgression.abp_disabled_zero_delta"
+      },
+      {
+        "module": "PF1e.AutomaticBonusProgression",
+        "theorem": "abp_disabled_preserves_1pp_equipment",
+        "full_name": "PF1e.AutomaticBonusProgression.abp_disabled_preserves_1pp_equipment"
+      },
+      {
+        "module": "PF1e.AutomaticBonusProgression",
+        "theorem": "abp_no_magic_items_plus_two_levels",
+        "full_name": "PF1e.AutomaticBonusProgression.abp_no_magic_items_plus_two_levels"
+      },
+      {
+        "module": "PF1e.AutomaticBonusProgression",
+        "theorem": "abp_table_monotone_all_tracks",
+        "full_name": "PF1e.AutomaticBonusProgression.abp_table_monotone_all_tracks"
+      },
+      {
+        "module": "PF1e.AutomaticBonusProgression",
+        "theorem": "abp_table_milestones_exact",
+        "full_name": "PF1e.AutomaticBonusProgression.abp_table_milestones_exact"
+      },
+      {
+        "module": "PF1e.AutomaticBonusProgression",
+        "theorem": "abp_big_six_join_idempotent",
+        "full_name": "PF1e.AutomaticBonusProgression.abp_big_six_join_idempotent"
+      },
+      {
+        "module": "PF1e.AutomaticBonusProgression",
+        "theorem": "abp_prowess_budget_conserved",
+        "full_name": "PF1e.AutomaticBonusProgression.abp_prowess_budget_conserved"
+      },
+      {
+        "module": "PF1e.AutomaticBonusProgression",
+        "theorem": "abp_legendary_gift_budget_conserved",
+        "full_name": "PF1e.AutomaticBonusProgression.abp_legendary_gift_budget_conserved"
+      },
+      {
+        "module": "PF1e.AutomaticBonusProgression",
+        "theorem": "abp_legendary_ability_inherent_capped_at_five",
+        "full_name": "PF1e.AutomaticBonusProgression.abp_legendary_ability_inherent_capped_at_five"
+      },
+      {
+        "module": "PF1e.AutomaticBonusProgression",
+        "theorem": "abp_effective_weapon_and_armor_caps",
+        "full_name": "PF1e.AutomaticBonusProgression.abp_effective_weapon_and_armor_caps"
+      },
+      {
+        "module": "PF1e.AutomaticBonusProgression",
+        "theorem": "abp_special_tax_mode_contrast",
+        "full_name": "PF1e.AutomaticBonusProgression.abp_special_tax_mode_contrast"
+      },
+      {
+        "module": "PF1e.AutomaticBonusProgression",
+        "theorem": "abp_community_parity_toggles_l8_plus",
+        "full_name": "PF1e.AutomaticBonusProgression.abp_community_parity_toggles_l8_plus"
       },
       {
         "module": "PF1e.BonusAlgebra",
@@ -5344,6 +5410,11 @@
         "module": "PF1e.Tier5Unified",
         "theorem": "endurance_conservation_bounds_spend_and_uptime",
         "full_name": "PF1e.Tier5Unified.endurance_conservation_bounds_spend_and_uptime"
+      },
+      {
+        "module": "PF1e.Tier5Unified",
+        "theorem": "tier5_abp_invariants_unified",
+        "full_name": "PF1e.Tier5Unified.tier5_abp_invariants_unified"
       }
     ],
     "original_book_verified": false
@@ -6231,6 +6302,756 @@
         "secondaryFlag": true,
         "original_book_verified": false
       }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "seed": 20261225,
+      "caseId": "golden_overlap_abp_standard_attunement",
+      "family": "overlap_abp_attunement",
+      "subfamily": "standard_raw_subtract",
+      "profiles": [
+        "core_stats",
+        "amf_stacking"
+      ],
+      "original_book_verified": false,
+      "input": {
+        "characterLevel": 14,
+        "mode": "standard",
+        "specialAbilityTaxMode": "raw_subtract",
+        "weaponScope": "raw_single_or_split",
+        "weaponSplit": false,
+        "weaponSpecialEquiv": 2,
+        "armorScope": "raw_single_or_split",
+        "armorSplit": true,
+        "armorSpecialEquiv": 1,
+        "isLegendaryWeapon": false,
+        "isLegendaryArmor": false,
+        "companionAbpMode": "edl_minus_4",
+        "companionEdl": 14,
+        "bigSixPolicy": "stacking_only",
+        "cloakResistanceBonus": 4,
+        "ringDeflectionBonus": 3,
+        "amuletNaturalArmorBonus": 2,
+        "baseWblGp": 185000
+      },
+      "expected": {
+        "effectiveAbpLevel": 14,
+        "resistance": 5,
+        "deflection": 2,
+        "toughening": 2,
+        "rawWeaponAttunement": 3,
+        "rawArmorAttunement": 2,
+        "effectiveWeaponEnhancement": 1,
+        "effectiveArmorEnhancement": 1,
+        "weaponLegalUnderAbp": true,
+        "armorLegalUnderAbp": true,
+        "physicalProwessMaxSingle": 4,
+        "mentalProwessMaxSingle": 4,
+        "legendaryGiftSlots": 0,
+        "effectiveResistanceBonus": 5,
+        "effectiveDeflectionBonus": 3,
+        "effectiveNaturalArmorEnhancement": 2,
+        "companionEffectiveAbpLevel": 10,
+        "abpAdjustedWblGp": 92500,
+        "original_book_verified": false
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "seed": 20261225,
+      "caseId": "golden_overlap_abp_no_magic_items_legendary",
+      "family": "overlap_abp_attunement",
+      "subfamily": "no_magic_items_separate_budget",
+      "profiles": [
+        "core_stats",
+        "amf_stacking"
+      ],
+      "original_book_verified": false,
+      "input": {
+        "characterLevel": 18,
+        "mode": "no_magic_items",
+        "specialAbilityTaxMode": "separate_budget",
+        "weaponScope": "twf_full_parity",
+        "weaponSplit": true,
+        "weaponSpecialEquiv": 3,
+        "armorScope": "shield_full_parity",
+        "armorSplit": true,
+        "armorSpecialEquiv": 2,
+        "isLegendaryWeapon": true,
+        "isLegendaryArmor": true,
+        "companionAbpMode": "shared_master_attunement",
+        "companionEdl": 18,
+        "bigSixPolicy": "suppress_big_six_bonuses",
+        "cloakResistanceBonus": 5,
+        "ringDeflectionBonus": 5,
+        "amuletNaturalArmorBonus": 5,
+        "baseWblGp": 530000
+      },
+      "expected": {
+        "effectiveAbpLevel": 20,
+        "resistance": 5,
+        "deflection": 5,
+        "toughening": 5,
+        "rawWeaponAttunement": 6,
+        "rawArmorAttunement": 6,
+        "effectiveWeaponEnhancement": 5,
+        "effectiveArmorEnhancement": 5,
+        "weaponLegalUnderAbp": true,
+        "armorLegalUnderAbp": true,
+        "physicalProwessMaxSingle": 6,
+        "mentalProwessMaxSingle": 6,
+        "legendaryGiftSlots": 8,
+        "effectiveResistanceBonus": 5,
+        "effectiveDeflectionBonus": 5,
+        "effectiveNaturalArmorEnhancement": 5,
+        "companionEffectiveAbpLevel": 20,
+        "abpAdjustedWblGp": 0,
+        "original_book_verified": false
+      }
     }
-  ]
+  ],
+  "abp_golden_vectors": {
+    "schema_version": "1.0.0",
+    "original_book_verified": false,
+    "table_5_2_levels_1_to_22": [
+      {
+        "effective_level": 1,
+        "resistance": 0,
+        "armor_attunement_single": 0,
+        "armor_attunement_split": 0,
+        "weapon_attunement_single": 0,
+        "weapon_attunement_split": 0,
+        "deflection": 0,
+        "toughening": 0,
+        "mental_prowess_slots": 0,
+        "mental_prowess_cap": 0,
+        "physical_prowess_slots": 0,
+        "physical_prowess_cap": 0,
+        "legendary_gifts_total": 0
+      },
+      {
+        "effective_level": 2,
+        "resistance": 0,
+        "armor_attunement_single": 0,
+        "armor_attunement_split": 0,
+        "weapon_attunement_single": 0,
+        "weapon_attunement_split": 0,
+        "deflection": 0,
+        "toughening": 0,
+        "mental_prowess_slots": 0,
+        "mental_prowess_cap": 0,
+        "physical_prowess_slots": 0,
+        "physical_prowess_cap": 0,
+        "legendary_gifts_total": 0
+      },
+      {
+        "effective_level": 3,
+        "resistance": 1,
+        "armor_attunement_single": 0,
+        "armor_attunement_split": 0,
+        "weapon_attunement_single": 0,
+        "weapon_attunement_split": 0,
+        "deflection": 0,
+        "toughening": 0,
+        "mental_prowess_slots": 0,
+        "mental_prowess_cap": 0,
+        "physical_prowess_slots": 0,
+        "physical_prowess_cap": 0,
+        "legendary_gifts_total": 0
+      },
+      {
+        "effective_level": 4,
+        "resistance": 1,
+        "armor_attunement_single": 1,
+        "armor_attunement_split": 0,
+        "weapon_attunement_single": 1,
+        "weapon_attunement_split": 0,
+        "deflection": 0,
+        "toughening": 0,
+        "mental_prowess_slots": 0,
+        "mental_prowess_cap": 0,
+        "physical_prowess_slots": 0,
+        "physical_prowess_cap": 0,
+        "legendary_gifts_total": 0
+      },
+      {
+        "effective_level": 5,
+        "resistance": 1,
+        "armor_attunement_single": 1,
+        "armor_attunement_split": 0,
+        "weapon_attunement_single": 1,
+        "weapon_attunement_split": 0,
+        "deflection": 1,
+        "toughening": 0,
+        "mental_prowess_slots": 0,
+        "mental_prowess_cap": 0,
+        "physical_prowess_slots": 0,
+        "physical_prowess_cap": 0,
+        "legendary_gifts_total": 0
+      },
+      {
+        "effective_level": 6,
+        "resistance": 1,
+        "armor_attunement_single": 1,
+        "armor_attunement_split": 0,
+        "weapon_attunement_single": 1,
+        "weapon_attunement_split": 0,
+        "deflection": 1,
+        "toughening": 0,
+        "mental_prowess_slots": 1,
+        "mental_prowess_cap": 2,
+        "physical_prowess_slots": 0,
+        "physical_prowess_cap": 0,
+        "legendary_gifts_total": 0
+      },
+      {
+        "effective_level": 7,
+        "resistance": 1,
+        "armor_attunement_single": 1,
+        "armor_attunement_split": 0,
+        "weapon_attunement_single": 1,
+        "weapon_attunement_split": 0,
+        "deflection": 1,
+        "toughening": 0,
+        "mental_prowess_slots": 1,
+        "mental_prowess_cap": 2,
+        "physical_prowess_slots": 1,
+        "physical_prowess_cap": 2,
+        "legendary_gifts_total": 0
+      },
+      {
+        "effective_level": 8,
+        "resistance": 2,
+        "armor_attunement_single": 1,
+        "armor_attunement_split": 1,
+        "weapon_attunement_single": 1,
+        "weapon_attunement_split": 1,
+        "deflection": 1,
+        "toughening": 1,
+        "mental_prowess_slots": 1,
+        "mental_prowess_cap": 2,
+        "physical_prowess_slots": 1,
+        "physical_prowess_cap": 2,
+        "legendary_gifts_total": 0
+      },
+      {
+        "effective_level": 9,
+        "resistance": 2,
+        "armor_attunement_single": 2,
+        "armor_attunement_split": 1,
+        "weapon_attunement_single": 2,
+        "weapon_attunement_split": 1,
+        "deflection": 1,
+        "toughening": 1,
+        "mental_prowess_slots": 1,
+        "mental_prowess_cap": 2,
+        "physical_prowess_slots": 1,
+        "physical_prowess_cap": 2,
+        "legendary_gifts_total": 0
+      },
+      {
+        "effective_level": 10,
+        "resistance": 3,
+        "armor_attunement_single": 2,
+        "armor_attunement_split": 1,
+        "weapon_attunement_single": 2,
+        "weapon_attunement_split": 1,
+        "deflection": 2,
+        "toughening": 1,
+        "mental_prowess_slots": 1,
+        "mental_prowess_cap": 2,
+        "physical_prowess_slots": 1,
+        "physical_prowess_cap": 2,
+        "legendary_gifts_total": 0
+      },
+      {
+        "effective_level": 11,
+        "resistance": 3,
+        "armor_attunement_single": 2,
+        "armor_attunement_split": 1,
+        "weapon_attunement_single": 2,
+        "weapon_attunement_split": 1,
+        "deflection": 2,
+        "toughening": 1,
+        "mental_prowess_slots": 2,
+        "mental_prowess_cap": 4,
+        "physical_prowess_slots": 1,
+        "physical_prowess_cap": 2,
+        "legendary_gifts_total": 0
+      },
+      {
+        "effective_level": 12,
+        "resistance": 3,
+        "armor_attunement_single": 2,
+        "armor_attunement_split": 1,
+        "weapon_attunement_single": 2,
+        "weapon_attunement_split": 1,
+        "deflection": 2,
+        "toughening": 1,
+        "mental_prowess_slots": 2,
+        "mental_prowess_cap": 4,
+        "physical_prowess_slots": 2,
+        "physical_prowess_cap": 4,
+        "legendary_gifts_total": 0
+      },
+      {
+        "effective_level": 13,
+        "resistance": 4,
+        "armor_attunement_single": 2,
+        "armor_attunement_split": 1,
+        "weapon_attunement_single": 2,
+        "weapon_attunement_split": 1,
+        "deflection": 2,
+        "toughening": 2,
+        "mental_prowess_slots": 3,
+        "mental_prowess_cap": 4,
+        "physical_prowess_slots": 3,
+        "physical_prowess_cap": 4,
+        "legendary_gifts_total": 0
+      },
+      {
+        "effective_level": 14,
+        "resistance": 5,
+        "armor_attunement_single": 3,
+        "armor_attunement_split": 2,
+        "weapon_attunement_single": 3,
+        "weapon_attunement_split": 2,
+        "deflection": 2,
+        "toughening": 2,
+        "mental_prowess_slots": 3,
+        "mental_prowess_cap": 4,
+        "physical_prowess_slots": 3,
+        "physical_prowess_cap": 4,
+        "legendary_gifts_total": 0
+      },
+      {
+        "effective_level": 15,
+        "resistance": 5,
+        "armor_attunement_single": 4,
+        "armor_attunement_split": 3,
+        "weapon_attunement_single": 4,
+        "weapon_attunement_split": 3,
+        "deflection": 2,
+        "toughening": 3,
+        "mental_prowess_slots": 3,
+        "mental_prowess_cap": 4,
+        "physical_prowess_slots": 3,
+        "physical_prowess_cap": 4,
+        "legendary_gifts_total": 0
+      },
+      {
+        "effective_level": 16,
+        "resistance": 5,
+        "armor_attunement_single": 4,
+        "armor_attunement_split": 3,
+        "weapon_attunement_single": 4,
+        "weapon_attunement_split": 3,
+        "deflection": 3,
+        "toughening": 4,
+        "mental_prowess_slots": 4,
+        "mental_prowess_cap": 6,
+        "physical_prowess_slots": 3,
+        "physical_prowess_cap": 4,
+        "legendary_gifts_total": 0
+      },
+      {
+        "effective_level": 17,
+        "resistance": 5,
+        "armor_attunement_single": 5,
+        "armor_attunement_split": 4,
+        "weapon_attunement_single": 5,
+        "weapon_attunement_split": 4,
+        "deflection": 4,
+        "toughening": 4,
+        "mental_prowess_slots": 4,
+        "mental_prowess_cap": 6,
+        "physical_prowess_slots": 4,
+        "physical_prowess_cap": 6,
+        "legendary_gifts_total": 0
+      },
+      {
+        "effective_level": 18,
+        "resistance": 5,
+        "armor_attunement_single": 5,
+        "armor_attunement_split": 4,
+        "weapon_attunement_single": 5,
+        "weapon_attunement_split": 4,
+        "deflection": 5,
+        "toughening": 5,
+        "mental_prowess_slots": 5,
+        "mental_prowess_cap": 6,
+        "physical_prowess_slots": 5,
+        "physical_prowess_cap": 6,
+        "legendary_gifts_total": 0
+      },
+      {
+        "effective_level": 19,
+        "resistance": 5,
+        "armor_attunement_single": 5,
+        "armor_attunement_split": 4,
+        "weapon_attunement_single": 5,
+        "weapon_attunement_split": 4,
+        "deflection": 5,
+        "toughening": 5,
+        "mental_prowess_slots": 5,
+        "mental_prowess_cap": 6,
+        "physical_prowess_slots": 5,
+        "physical_prowess_cap": 6,
+        "legendary_gifts_total": 3
+      },
+      {
+        "effective_level": 20,
+        "resistance": 5,
+        "armor_attunement_single": 5,
+        "armor_attunement_split": 4,
+        "weapon_attunement_single": 5,
+        "weapon_attunement_split": 4,
+        "deflection": 5,
+        "toughening": 5,
+        "mental_prowess_slots": 5,
+        "mental_prowess_cap": 6,
+        "physical_prowess_slots": 5,
+        "physical_prowess_cap": 6,
+        "legendary_gifts_total": 8
+      },
+      {
+        "effective_level": 21,
+        "resistance": 5,
+        "armor_attunement_single": 5,
+        "armor_attunement_split": 4,
+        "weapon_attunement_single": 5,
+        "weapon_attunement_split": 4,
+        "deflection": 5,
+        "toughening": 5,
+        "mental_prowess_slots": 5,
+        "mental_prowess_cap": 6,
+        "physical_prowess_slots": 5,
+        "physical_prowess_cap": 6,
+        "legendary_gifts_total": 10
+      },
+      {
+        "effective_level": 22,
+        "resistance": 5,
+        "armor_attunement_single": 5,
+        "armor_attunement_split": 4,
+        "weapon_attunement_single": 5,
+        "weapon_attunement_split": 4,
+        "deflection": 5,
+        "toughening": 5,
+        "mental_prowess_slots": 5,
+        "mental_prowess_cap": 6,
+        "physical_prowess_slots": 5,
+        "physical_prowess_cap": 6,
+        "legendary_gifts_total": 12
+      }
+    ],
+    "legendary_gift_costs": {
+      "legendary_ability": 1,
+      "legendary_armor": 1,
+      "legendary_weapon": 1,
+      "legendary_shieldmaster": 1,
+      "legendary_twin_weapons": 2,
+      "legendary_body": 1,
+      "legendary_body_2": 1,
+      "legendary_mind": 1,
+      "legendary_mind_2": 1
+    },
+    "progression_vectors": [
+      {
+        "caseId": "abp_disabled_1pp_isolation",
+        "input": {
+          "mode": "disabled",
+          "charLevel": 12,
+          "taxMode": "raw_subtract",
+          "isSplit": false,
+          "specialEquiv": 1,
+          "itemBaseEnh": 2
+        },
+        "expected": {
+          "effective_level": 0,
+          "raw_attunement": 0,
+          "effective_flat_enhancement": 2,
+          "special_abilities_active": true,
+          "effective_total_equivalent": 3
+        },
+        "original_book_verified": false
+      },
+      {
+        "caseId": "abp_standard_l9_raw_subtract_flaming",
+        "input": {
+          "mode": "standard",
+          "charLevel": 9,
+          "taxMode": "raw_subtract",
+          "isSplit": false,
+          "specialEquiv": 1
+        },
+        "expected": {
+          "effective_level": 9,
+          "raw_attunement": 2,
+          "effective_flat_enhancement": 1,
+          "special_abilities_active": true,
+          "effective_total_equivalent": 2
+        },
+        "original_book_verified": false
+      },
+      {
+        "caseId": "abp_standard_l9_raw_subtract_suppressed",
+        "input": {
+          "mode": "standard",
+          "charLevel": 9,
+          "taxMode": "raw_subtract",
+          "isSplit": false,
+          "specialEquiv": 3
+        },
+        "expected": {
+          "effective_level": 9,
+          "raw_attunement": 2,
+          "effective_flat_enhancement": 0,
+          "special_abilities_active": false,
+          "effective_total_equivalent": 0
+        },
+        "original_book_verified": false
+      },
+      {
+        "caseId": "abp_standard_l9_separate_budget_plus3_special",
+        "input": {
+          "mode": "standard",
+          "charLevel": 9,
+          "taxMode": "separate_budget",
+          "isSplit": false,
+          "specialEquiv": 3
+        },
+        "expected": {
+          "effective_level": 9,
+          "raw_attunement": 2,
+          "effective_flat_enhancement": 2,
+          "special_abilities_active": true,
+          "effective_total_equivalent": 5
+        },
+        "original_book_verified": false
+      },
+      {
+        "caseId": "abp_standard_l9_twf_raw_split_vs_parity",
+        "input": {
+          "mode": "standard",
+          "charLevel": 9,
+          "taxMode": "raw_subtract",
+          "isSplit": true,
+          "specialEquiv": 0,
+          "twfParity": true
+        },
+        "expected": {
+          "rawSplit": {
+            "effective_level": 9,
+            "raw_attunement": 1,
+            "effective_flat_enhancement": 1,
+            "special_abilities_active": true,
+            "effective_total_equivalent": 1
+          },
+          "twfFullParity": {
+            "effective_level": 9,
+            "raw_attunement": 2,
+            "effective_flat_enhancement": 2,
+            "special_abilities_active": true,
+            "effective_total_equivalent": 2
+          }
+        },
+        "original_book_verified": false
+      },
+      {
+        "caseId": "abp_standard_l17_shield_raw_split_vs_parity",
+        "input": {
+          "mode": "standard",
+          "charLevel": 17,
+          "taxMode": "raw_subtract",
+          "isSplit": true,
+          "specialEquiv": 0,
+          "shieldParity": true,
+          "isArmor": true
+        },
+        "expected": {
+          "rawSplit": {
+            "effective_level": 17,
+            "raw_attunement": 4,
+            "effective_flat_enhancement": 4,
+            "special_abilities_active": true,
+            "effective_total_equivalent": 4
+          },
+          "shieldFullParity": {
+            "effective_level": 17,
+            "raw_attunement": 5,
+            "effective_flat_enhancement": 5,
+            "special_abilities_active": true,
+            "effective_total_equivalent": 5
+          }
+        },
+        "original_book_verified": false
+      },
+      {
+        "caseId": "abp_no_magic_items_l18_to_l20_plus2_shift",
+        "input": {
+          "mode": "no_magic_items",
+          "levels": [
+            1,
+            18,
+            19,
+            20
+          ]
+        },
+        "expected": {
+          "1": {
+            "effective_level": 3,
+            "row": {
+              "effective_level": 3,
+              "resistance": 1,
+              "armor_attunement_single": 0,
+              "armor_attunement_split": 0,
+              "weapon_attunement_single": 0,
+              "weapon_attunement_split": 0,
+              "deflection": 0,
+              "toughening": 0,
+              "mental_prowess_slots": 0,
+              "mental_prowess_cap": 0,
+              "physical_prowess_slots": 0,
+              "physical_prowess_cap": 0,
+              "legendary_gifts_total": 0
+            }
+          },
+          "18": {
+            "effective_level": 20,
+            "row": {
+              "effective_level": 20,
+              "resistance": 5,
+              "armor_attunement_single": 5,
+              "armor_attunement_split": 4,
+              "weapon_attunement_single": 5,
+              "weapon_attunement_split": 4,
+              "deflection": 5,
+              "toughening": 5,
+              "mental_prowess_slots": 5,
+              "mental_prowess_cap": 6,
+              "physical_prowess_slots": 5,
+              "physical_prowess_cap": 6,
+              "legendary_gifts_total": 8
+            }
+          },
+          "19": {
+            "effective_level": 21,
+            "row": {
+              "effective_level": 21,
+              "resistance": 5,
+              "armor_attunement_single": 5,
+              "armor_attunement_split": 4,
+              "weapon_attunement_single": 5,
+              "weapon_attunement_split": 4,
+              "deflection": 5,
+              "toughening": 5,
+              "mental_prowess_slots": 5,
+              "mental_prowess_cap": 6,
+              "physical_prowess_slots": 5,
+              "physical_prowess_cap": 6,
+              "legendary_gifts_total": 10
+            }
+          },
+          "20": {
+            "effective_level": 22,
+            "row": {
+              "effective_level": 22,
+              "resistance": 5,
+              "armor_attunement_single": 5,
+              "armor_attunement_split": 4,
+              "weapon_attunement_single": 5,
+              "weapon_attunement_split": 4,
+              "deflection": 5,
+              "toughening": 5,
+              "mental_prowess_slots": 5,
+              "mental_prowess_cap": 6,
+              "physical_prowess_slots": 5,
+              "physical_prowess_cap": 6,
+              "legendary_gifts_total": 12
+            }
+          }
+        },
+        "original_book_verified": false
+      },
+      {
+        "caseId": "abp_big_four_only_no_weapon_armor_abp",
+        "input": {
+          "mode": "standard",
+          "charLevel": 10,
+          "taxMode": "no_weapon_armor_abp",
+          "isSplit": false,
+          "specialEquiv": 1,
+          "itemBaseEnh": 2
+        },
+        "expected": {
+          "effective_level": 10,
+          "raw_attunement": 0,
+          "effective_flat_enhancement": 2,
+          "special_abilities_active": true,
+          "effective_total_equivalent": 3
+        },
+        "original_book_verified": false
+      }
+    ],
+    "z3_legal_boundaries": [
+      {
+        "caseId": "abp_legal_l13_prowess_and_special_only_weapon",
+        "z3_status": "PROVEN_LEGAL",
+        "original_book_verified": false
+      },
+      {
+        "caseId": "abp_legal_l20_no_magic_items_12_legendary_gifts",
+        "z3_status": "PROVEN_LEGAL",
+        "original_book_verified": false
+      }
+    ],
+    "z3_negative_traps": [
+      {
+        "trapId": "abp_trap_prowess_budget_overflow",
+        "expected_axiom": "A_ABP_PROWESS_BUDGET",
+        "z3_status": "PROVEN_ILLEGAL_UNSAT",
+        "unsat_axioms": [
+          "A_ABP_PROWESS_BUDGET"
+        ],
+        "original_book_verified": false
+      },
+      {
+        "trapId": "abp_trap_attunement_cap_overflow",
+        "expected_axiom": "A_ABP_ATTUNEMENT_CAP",
+        "z3_status": "PROVEN_ILLEGAL_UNSAT",
+        "unsat_axioms": [
+          "A_ABP_ATTUNEMENT_CAP"
+        ],
+        "original_book_verified": false
+      },
+      {
+        "trapId": "abp_trap_raw_subtract_special_tax",
+        "expected_axiom": "A_ABP_SPECIAL_TAX",
+        "z3_status": "PROVEN_ILLEGAL_UNSAT",
+        "unsat_axioms": [
+          "A_ABP_SPECIAL_TAX"
+        ],
+        "original_book_verified": false
+      },
+      {
+        "trapId": "abp_trap_legendary_gifts_budget_l19",
+        "expected_axiom": "A_ABP_LEGENDARY_GIFTS",
+        "z3_status": "PROVEN_ILLEGAL_UNSAT",
+        "unsat_axioms": [
+          "A_ABP_LEGENDARY_GIFTS"
+        ],
+        "original_book_verified": false
+      },
+      {
+        "trapId": "abp_trap_big_six_cloak_forbidden",
+        "expected_axiom": "A_ABP_BIG_SIX_FORBIDDEN",
+        "z3_status": "PROVEN_ILLEGAL_UNSAT",
+        "unsat_axioms": [
+          "A_ABP_BIG_SIX_FORBIDDEN"
+        ],
+        "original_book_verified": false
+      }
+    ]
+  }
 }

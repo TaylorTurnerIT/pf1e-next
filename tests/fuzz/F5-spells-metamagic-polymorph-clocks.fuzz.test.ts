@@ -178,11 +178,15 @@ describe("F5 — Spells, Metamagic, Shadow Magic, Polymorph & Buff Clocks Fuzz",
             expect(res.violations.some((v) => v.code === "LONG_CAST_QUICKEN_FORBIDDEN")).toBe(true);
           }
 
-          // Spell Perfection 9th-level cap (total raw metamagic + base > 9 is illegal even with free feat)
-          if (useSpellPerfection && appliedMetamagic.length > 0) {
+          // Spell Perfection 9th-level cap (APG p. 170 + Paizo Magical Lineage FAQ):
+          // pre-waiver level after non-Perfection reductions (rods/traits) MUST NOT exceed 9th.
+          if (res.spellPerfectionActive && res.spellPerfectionAdjustmentSaved > 0 && !isSpellLike && !isAlchemyExtract) {
             const rawSum = appliedMetamagic.reduce((s, k) => s + (METAMAGIC_ADJUSTMENTS[k] ?? 0), 0);
-            if (baseSpellLevel + rawSum > 9 && !isSpellLike && !isAlchemyExtract) {
+            const prePerfectionLevel =
+              baseSpellLevel + Math.max(0, rawSum - res.rodAdjustmentSaved - res.effectiveReducerApplied);
+            if (prePerfectionLevel > 9) {
               expect(res.legal).toBe(false);
+              expect(res.violations.some((v) => v.code === "SPELL_PERFECTION_EXCEEDS_9TH")).toBe(true);
             }
           }
         },

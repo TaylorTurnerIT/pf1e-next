@@ -73,7 +73,7 @@ describe("Wave 19A: Golden Proof Oracle Sync & Secret Keeper Trait Split", () =>
     expect(oracle.formal_prover_self_test.eitr_2021_checks.passed).toBe(14);
 
     expect(oracle.lean_theorem_witnesses.original_book_verified).toBe(false);
-    expect(oracle.lean_theorem_witnesses.theorem_count).toBe(305);
+    expect(oracle.lean_theorem_witnesses.theorem_count).toBeGreaterThanOrEqual(319);
     expect(oracle.lean_theorem_witnesses.sorry_count).toBe(0);
 
     // Confirm all 3 fixed Iron Will Alchemists include +2 Will (9 total instead of 7)

@@ -959,6 +959,43 @@ class BridgeDelayReadyCmd implements fc.AsyncCommand<BridgeModel, BridgeReal> {
 
     m.turn = Math.max(0, m.combatants.findIndex((c) => c.id === activeIdBefore));
     r.combat.turn = m.turn;
+
+    // CRB p. 178: If a Delay/Ready initiative change moves either the active combatant
+    // or a buff's caster across `originInitiative` on the expiry round, reconcile expiry
+    // immediately so the real bridge and shadow model remain synchronized before any rerun.
+    const active = m.combatants[m.turn]!;
+    await expireCasterAnchoredEffects(active.actorUuid, {
+      gameObj: r.gameObj,
+      canvasObj: r.canvasObj,
+      combat: r.combat,
+      worldTime: m.worldTime,
+      round: m.round,
+      activeCombatantId: active.id,
+      activeTokenId: active.tokenId,
+      activeInitiative: active.initiative,
+    });
+    await expireSpellRegions({
+      gameObj: r.gameObj,
+      canvasObj: r.canvasObj,
+      combat: r.combat,
+      activeCasterActorUuid: active.actorUuid,
+      activeCombatantId: active.id,
+      activeTokenId: active.tokenId,
+      activeInitiative: active.initiative,
+      round: m.round,
+      event: "turnStart",
+      worldTime: m.worldTime,
+    });
+    for (const [id, reg] of [...m.regions]) {
+      if (shouldCombatAnchoredExpireOnTurnStart(reg, active, m.round, m.combatants)) {
+        m.regions.delete(id);
+      }
+    }
+    for (const [id, eff] of [...m.casterEffects]) {
+      if (shouldCombatAnchoredExpireOnTurnStart(eff, active, m.round, m.combatants)) {
+        m.casterEffects.delete(id);
+      }
+    }
   }
 
   toString(): string {

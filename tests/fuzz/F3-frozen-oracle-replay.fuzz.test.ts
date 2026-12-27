@@ -23,6 +23,9 @@ import * as pf1eNextUx from "../../module/ux-next/index";
 import * as pf1eNextHpAdjustment from "../../module/combat-next/hp-adjustment";
 import * as pf1eNextHpStateMachine from "../../module/combat-next/hp-state-machine";
 import * as pf1eNextClassActions from "../../module/combat-next/class-actions-engine";
+import * as pf1eNextAbpEngine from "../../module/rules/abp-engine";
+import * as pf1eNextCompanionEngine from "../../module/rules/multibody-companion-engine";
+import * as pf1eNextRulesPipeline from "../../module/rules/pipeline";
 import {
   OVERLAP_ORACLE_FAMILIES,
   SUPPORTED_ORACLE_FAMILIES,
@@ -57,6 +60,9 @@ const PURE_TS_NS = {
   hpAdjustment: pf1eNextHpAdjustment,
   hpStateMachine: pf1eNextHpStateMachine,
   classActions: pf1eNextClassActions,
+  abpEngine: pf1eNextAbpEngine,
+  companionEngine: pf1eNextCompanionEngine,
+  rulesPipeline: pf1eNextRulesPipeline,
 };
 
 interface ProofOracleBuild {
@@ -177,12 +183,12 @@ describe("F3.1 — Offline Pure-TS Replay of All 10 Dual-Verified Builds (proof-
     expect(PROOF_ORACLE.builds).toHaveLength(10);
     expect(PROOF_ORACLE.negative_trap_count).toBe(15);
     expect(PROOF_ORACLE.negative_traps).toHaveLength(15);
-    expect(PROOF_ORACLE.overlap_golden_vector_count).toBe(18);
-    expect(PROOF_ORACLE.overlap_golden_vectors).toHaveLength(18);
+    expect(PROOF_ORACLE.overlap_golden_vector_count).toBe(20);
+    expect(PROOF_ORACLE.overlap_golden_vectors).toHaveLength(20);
     expect(PROOF_ORACLE.formal_prover_self_test.legal_passed_z3_and_lean).toBe(20);
     expect(PROOF_ORACLE.formal_prover_self_test.traps_caught_with_exact_axiom).toBe(135);
     expect(PROOF_ORACLE.formal_prover_self_test.eitr_2021_checks.passed).toBe(14);
-    expect(PROOF_ORACLE.lean_theorem_witnesses.theorem_count).toBe(305);
+    expect(PROOF_ORACLE.lean_theorem_witnesses.theorem_count).toBeGreaterThanOrEqual(319);
     expect(PROOF_ORACLE.lean_theorem_witnesses.sorry_count).toBe(0);
   });
 

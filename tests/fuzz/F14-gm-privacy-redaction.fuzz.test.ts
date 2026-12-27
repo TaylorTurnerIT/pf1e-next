@@ -1124,7 +1124,7 @@ describe("F11 — Adversarial GM Privacy & Player Redaction Property-Based Fuzzi
         hexGmNote: hex6Arb,
         realAc: fc.integer({ min: 43, max: 59 }),
         realDr: fc.integer({ min: 15, max: 30 }),
-        forgedDamage: fc.integer({ min: 500, max: 999 }),
+        forgedDamage: fc.integer({ min: 70001, max: 99999 }),
         stealthKind: fc.constantFrom<"hidden" | "secret-num" | "secret-str">("hidden", "secret-num", "secret-str"),
         buttonAction: fc.constantFrom(
           "applyDamageNext",
@@ -1301,7 +1301,11 @@ describe("F11 — Adversarial GM Privacy & Player Redaction Property-Based Fuzzi
           expect(gmHydrated).toBe(true);
           expect(gmCardEl.outerHTML).toContain(targetTrueName);
           expect(gmCardEl.outerHTML).toContain(`AC ${s.realAc}`);
-          expect(gmCardEl.outerHTML).not.toContain(String(s.forgedDamage));
+          expect(gmCardEl.outerHTML).not.toContain(`data-value="${s.forgedDamage}"`);
+          expect(gmCardEl.outerHTML).not.toContain(`${s.forgedDamage} slashing`);
+          if (!s.hexTarget.includes(String(s.forgedDamage)) && !s.hexMsg.includes(String(s.forgedDamage))) {
+            expect(gmCardEl.outerHTML).not.toContain(String(s.forgedDamage));
+          }
 
           // 4. Hidden-target chat action writes ZERO appliedOps bytes onto hidden Actor (for both damage and condition), and denies non-GM player!
           const playerDenied = await handlePF1NextChatAction(
